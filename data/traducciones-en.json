@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-11-30T22:33:57Z",
+  "actualizado": "2026-12-01T11:50:11Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -376,7 +376,7 @@
       "categoria": "Salud",
       "ingles": "Anemia",
       "aliases": [],
-      "definicionIngles": "A health problem in which the blood has low hemoglobin or few healthy red blood cells."
+      "definicionIngles": "A health problem in which the blood has little hemoglobin or few healthy red blood cells."
     },
     {
       "fuente": "diccionario",
@@ -848,7 +848,7 @@
       "categoria": "Ciudad",
       "ingles": "Neighborhood",
       "aliases": [],
-      "definicionIngles": "It's the part of the city where a person lives, along with their neighbors.\n\nExample: In my neighborhood, everyone knows each other."
+      "definicionIngles": "It's the part of the city where a person lives, along with their neighbors.\n\nExample: Everyone knows each other in my neighborhood."
     },
     {
       "fuente": "diccionario",
@@ -1248,7 +1248,7 @@
       "categoria": "Trámites",
       "ingles": "Cadastre",
       "aliases": [],
-      "definicionIngles": "Organized record of properties, land and their characteristics."
+      "definicionIngles": "Organized register of properties, land and their characteristics."
     },
     {
       "fuente": "diccionario",
@@ -1376,7 +1376,7 @@
       "categoria": "Tecnología",
       "ingles": "Electrical circuit",
       "aliases": [],
-      "definicionIngles": "A closed path through which electric current can flow."
+      "definicionIngles": "A closed path through which an electric current can flow."
     },
     {
       "fuente": "diccionario",
@@ -1384,7 +1384,7 @@
       "categoria": "Tiempo",
       "ingles": "Appointment",
       "aliases": [],
-      "definicionIngles": "It's an agreed-upon time to meet someone, for example, a doctor or someone in an office, at a specific time.\n\nExample: I have a dentist appointment tomorrow at three."
+      "definicionIngles": "It's an agreed-upon time to meet someone, for example, a doctor or someone in an office, at a specific hour.\n\nExample: I have a dentist appointment tomorrow at three."
     },
     {
       "fuente": "diccionario",
@@ -2376,7 +2376,7 @@
       "categoria": "Salud",
       "ingles": "Rest",
       "aliases": [],
-      "definicionIngles": "This is the time when the body relaxes and recovers energy.\n\nExample: I need rest because I worked a lot this week."
+      "definicionIngles": "It's the time when the body relaxes and recovers energy.\n\nExample: I need rest because I worked a lot this week."
     },
     {
       "fuente": "diccionario",
@@ -4576,7 +4576,7 @@
       "categoria": "Salud",
       "ingles": "Hospital",
       "aliases": [],
-      "definicionIngles": "It's a large place where doctors treat and care for sick or injured people.\n\nExample: They took my grandfather to the hospital because he wasn't feeling well."
+      "definicionIngles": "It's a large place where doctors treat and heal sick or injured people.\n\nExample: They took my grandfather to the hospital because he wasn't feeling well."
     },
     {
       "fuente": "diccionario",
@@ -5232,7 +5232,7 @@
       "categoria": "Tecnología",
       "ingles": "Logo",
       "aliases": [],
-      "definicionIngles": "Graphic representation based primarily on letters or words that identifies a brand or project."
+      "definicionIngles": "A graphic representation based primarily on letters or words that identifies a brand or project."
     },
     {
       "fuente": "diccionario",
@@ -6408,7 +6408,7 @@
       "categoria": "Ciencia",
       "ingles": "Technical drawing",
       "aliases": [],
-      "definicionIngles": "A drawing with measurements and details used to manufacture, build, or install something."
+      "definicionIngles": "Drawing with measurements and details used to manufacture, build or install something."
     },
     {
       "fuente": "diccionario",
@@ -6568,7 +6568,7 @@
       "categoria": "Comunicación",
       "ingles": "Ask",
       "aliases": [],
-      "definicionIngles": "It's asking someone for information about something you don't know.\n\nExample: I asked the teacher about the homework."
+      "definicionIngles": "It's asking someone else for information about something you don't know.\n\nExample: I asked the teacher about the homework."
     },
     {
       "fuente": "diccionario",
@@ -7928,7 +7928,7 @@
       "categoria": "Psicología",
       "ingles": "Therapist",
       "aliases": [],
-      "definicionIngles": "Professional who accompanies a person in a process of treatment or therapeutic support."
+      "definicionIngles": "Professional who accompanies a person in a treatment or therapeutic support process."
     },
     {
       "fuente": "diccionario",
