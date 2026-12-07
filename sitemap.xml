@@ -916,6 +916,16 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://lspedia.site/vocabulario/capital-geografia/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://lspedia.site/vocabulario/pais-geografia/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://lspedia.site/vocabulario/como-preguntas/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -1452,6 +1462,11 @@
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/familia-y-relaciones-personales/</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://lspedia.site/categoria/vocabulario/geografia/</loc>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
