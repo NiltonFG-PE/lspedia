@@ -1,9 +1,31 @@
 {
-  "generadoEn": "2026-11-11T16:40:51Z",
+  "generadoEn": "2026-12-07T23:42:26Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 265,
+  "maxItems": 267,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Capital",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/capital.webp",
+      "fecha": "2026-12-07T23:40:43Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-07T23:40:43Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "País",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/pais.webp",
+      "fecha": "2026-12-07T23:34:08Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-07T23:34:08Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "eficiencia",
       "palabra": "Eficiencia",

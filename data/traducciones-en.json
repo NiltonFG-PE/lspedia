@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-07T21:53:17Z",
+  "actualizado": "2026-12-07T23:42:27Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -1761,6 +1761,14 @@
       "ingles": "Password",
       "aliases": [],
       "definicionIngles": "It's a secret set of letters or numbers used to access an account or device.\n\nExample: I forgot my email password."
+    },
+    {
+      "fuente": "diccionario",
+      "palabra": "Contraste visual",
+      "categoria": "Tecnología",
+      "ingles": "Visual contrast",
+      "aliases": [],
+      "definicionIngles": "Difference between elements of a design, for example in color, size or shape, to distinguish them better."
     },
     {
       "fuente": "diccionario",
@@ -3945,6 +3953,14 @@
       "ingles": "Flexible",
       "aliases": [],
       "definicionIngles": "Flexible means that a person or thing can easily change or adapt.\n\nFor example, a person is walking along a path and encounters a problem that prevents them from continuing. Instead of getting angry and staying there, they find another path and move on.\n\nThis can also happen at work. A person normally starts at a certain time, but one day their boss asks them to arrive earlier. If they can, they adjust their schedule and adapt to the new situation.\n\nA flexible object can also bend without breaking."
+    },
+    {
+      "fuente": "diccionario",
+      "palabra": "Flujo",
+      "categoria": "Ciencia",
+      "ingles": "Flow",
+      "aliases": [],
+      "definicionIngles": "Continuous movement of something (liquid, energy, information)."
     },
     {
       "fuente": "diccionario",
