@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T12:00:12Z",
+  "generadoEn": "2026-12-08T12:02:55Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 285,
+  "maxItems": 286,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Puno",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/puno.webp",
+      "fecha": "2026-12-08T12:02:25Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T12:02:25Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Huánuco",
