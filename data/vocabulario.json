@@ -2237,6 +2237,36 @@
     "definicionIngles": ""
   },
   {
+    "palabra": "Provincia",
+    "variantes": "",
+    "video": "OaQZ539xqHs",
+    "categoria": "Geografía",
+    "etiquetas": [],
+    "nivel": "Medio",
+    "idQuiz": "Q5852448D56",
+    "imagen": "img/vocabulario/provincia.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-08T01:45:38.488Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
+    "palabra": "Región",
+    "variantes": "Regiones naturales",
+    "video": "0eNWfcXBIQ0",
+    "categoria": "Geografía",
+    "etiquetas": [],
+    "nivel": "Fácil",
+    "idQuiz": "Q1DA713CF64",
+    "imagen": "img/vocabulario/region.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-08T01:49:38.525Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
     "palabra": "Sierra",
     "variantes": "",
     "video": "qkSipQa-fW4",
@@ -2250,6 +2280,39 @@
     "definicion": "",
     "fechaPublicacion": "07/12/2026",
     "publicadoEn": "2026-12-07T23:55:39.805Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
+    "palabra": "Perú",
+    "variantes": "República del Perú",
+    "video": "_WKqHyuxIcY",
+    "categoria": "Geografía",
+    "etiquetas": [
+      "País",
+      "América del Sur"
+    ],
+    "nivel": "Fácil",
+    "idQuiz": "Q5E55A462BA",
+    "imagen": "img/vocabulario/peru.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-08T02:04:50.272Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
+    "palabra": "Lima",
+    "variantes": "",
+    "video": "ECmuRSCFUIc",
+    "categoria": "Geografía",
+    "etiquetas": [],
+    "nivel": "Medio",
+    "idQuiz": "Q3E7DFCC788",
+    "imagen": "img/vocabulario/lima.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-08T02:10:15.007Z",
     "ingles": "",
     "definicionIngles": ""
   },
