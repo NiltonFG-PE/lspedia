@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T12:19:43Z",
+  "generadoEn": "2026-12-08T12:32:47Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 288,
+  "maxItems": 289,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Cusco",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/cusco.webp",
+      "fecha": "2026-12-08T12:32:20Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T12:32:20Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Chimbote",
