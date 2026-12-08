@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T02:16:54Z",
+  "generadoEn": "2026-12-08T02:22:16Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 275,
+  "maxItems": 276,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Chiclayo",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/chiclayo.webp",
+      "fecha": "2026-12-08T02:21:50Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:21:50Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Cajamarca",
