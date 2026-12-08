@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T12:02:55Z",
+  "generadoEn": "2026-12-08T12:15:16Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 286,
+  "maxItems": 287,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Jaén",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/jaen.webp",
+      "fecha": "2026-12-08T12:14:43Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T12:14:43Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Puno",
