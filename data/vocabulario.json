@@ -3750,8 +3750,7 @@
     "video": "426AxHTMC8o",
     "categoria": "Geografía",
     "etiquetas": [
-      "Ciudades del Perú",
-      "Departamentos del Perú"
+      "Ciudades del Perú"
     ],
     "nivel": "Medio",
     "idQuiz": "Q555EF17D58",
@@ -3759,6 +3758,24 @@
     "definicion": "",
     "fechaPublicacion": "07/12/2026",
     "publicadoEn": "2026-12-08T02:21:50.475Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
+    "palabra": "Lambayeque",
+    "variantes": "",
+    "video": "YqEwUsTK37g",
+    "categoria": "Geografía",
+    "etiquetas": [
+      "Ciudades del Perú",
+      "Departamentos del Perú"
+    ],
+    "nivel": "Medio",
+    "idQuiz": "QD48334CCE8",
+    "imagen": "img/vocabulario/lambayeque.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-08T02:39:51.445Z",
     "ingles": "",
     "definicionIngles": ""
   }
