@@ -1,9 +1,42 @@
 {
-  "generadoEn": "2026-12-08T02:22:16Z",
+  "generadoEn": "2026-12-08T02:34:34Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 276,
+  "maxItems": 279,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Pueblo",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/pueblo.webp",
+      "fecha": "2026-12-08T02:33:41Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:33:41Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Ciudad",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/ciudad.webp",
+      "fecha": "2026-12-08T02:31:53Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:31:53Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Distrito",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/distrito.webp",
+      "fecha": "2026-12-08T02:29:41Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:29:41Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Chiclayo",
