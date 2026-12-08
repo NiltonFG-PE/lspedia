@@ -1,9 +1,53 @@
 {
-  "generadoEn": "2026-12-08T00:02:08Z",
+  "generadoEn": "2026-12-08T02:12:12Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 270,
+  "maxItems": 274,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Lima",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/lima.webp",
+      "fecha": "2026-12-08T02:10:15Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:10:15Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Perú",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/peru.webp",
+      "fecha": "2026-12-08T02:04:50Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:04:50Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Región",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/region.webp",
+      "fecha": "2026-12-08T01:49:38Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T01:49:38Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Provincia",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/provincia.webp",
+      "fecha": "2026-12-08T01:45:38Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T01:45:38Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Selva",
