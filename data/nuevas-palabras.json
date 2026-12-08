@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T12:32:47Z",
+  "generadoEn": "2026-12-08T12:34:59Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 289,
+  "maxItems": 290,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Tacna",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/tacna.webp",
+      "fecha": "2026-12-08T12:34:29Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T12:34:29Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Cusco",
