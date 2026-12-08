@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T12:15:16Z",
+  "generadoEn": "2026-12-08T12:19:43Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 287,
+  "maxItems": 288,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Chimbote",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/chimbote.webp",
+      "fecha": "2026-12-08T12:19:15Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T12:19:15Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Jaén",
