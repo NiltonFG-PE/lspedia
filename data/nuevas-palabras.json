@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T11:54:10Z",
+  "generadoEn": "2026-12-08T11:56:31Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 283,
+  "maxItems": 284,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Tumbes",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/tumbes.webp",
+      "fecha": "2026-12-08T11:56:02Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T11:56:02Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Piura",
