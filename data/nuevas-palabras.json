@@ -1,9 +1,42 @@
 {
-  "generadoEn": "2026-12-07T23:42:26Z",
+  "generadoEn": "2026-12-08T00:02:08Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 267,
+  "maxItems": 270,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Selva",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/selva.webp",
+      "fecha": "2026-12-08T00:01:14Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T00:01:14Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Sierra",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/sierra.webp",
+      "fecha": "2026-12-07T23:55:39Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-07T23:55:39Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Costa",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/costa.webp",
+      "fecha": "2026-12-07T23:50:28Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-07T23:50:28Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Capital",
