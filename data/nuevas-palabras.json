@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T02:46:01Z",
+  "generadoEn": "2026-12-08T02:56:27Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 281,
+  "maxItems": 282,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Trujillo",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/trujillo.webp",
+      "fecha": "2026-12-08T02:55:58Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:55:58Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Iquitos",
