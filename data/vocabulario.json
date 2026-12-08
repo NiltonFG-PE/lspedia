@@ -2306,7 +2306,10 @@
     "variantes": "",
     "video": "ECmuRSCFUIc",
     "categoria": "Geografía",
-    "etiquetas": [],
+    "etiquetas": [
+      "Ciudades del Perú",
+      "Departamentos del Perú"
+    ],
     "nivel": "Medio",
     "idQuiz": "Q3E7DFCC788",
     "imagen": "img/vocabulario/lima.webp",
