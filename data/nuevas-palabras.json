@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T11:56:31Z",
+  "generadoEn": "2026-12-08T12:00:12Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 284,
+  "maxItems": 285,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Huánuco",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/huanuco.webp",
+      "fecha": "2026-12-08T11:59:41Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T11:59:41Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Tumbes",
