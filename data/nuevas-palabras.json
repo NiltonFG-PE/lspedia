@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T02:56:27Z",
+  "generadoEn": "2026-12-08T11:54:10Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 282,
+  "maxItems": 283,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Piura",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/piura.webp",
+      "fecha": "2026-12-08T11:53:37Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T11:53:37Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Trujillo",
