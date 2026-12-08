@@ -2205,6 +2205,23 @@
     "definicionIngles": ""
   },
   {
+    "palabra": "Costa",
+    "variantes": "",
+    "video": "BeikjEuDCRI",
+    "categoria": "Geografía",
+    "etiquetas": [
+      "Región natural"
+    ],
+    "nivel": "Fácil",
+    "idQuiz": "QD0429BCC87",
+    "imagen": "img/vocabulario/costa.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-07T23:50:28.248Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
     "palabra": "País",
     "variantes": "Nación, Estado soberano,",
     "video": "55R3IXvuTps",
@@ -2216,6 +2233,40 @@
     "definicion": "",
     "fechaPublicacion": "07/12/2026",
     "publicadoEn": "2026-12-07T23:34:08.090Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
+    "palabra": "Sierra",
+    "variantes": "",
+    "video": "qkSipQa-fW4",
+    "categoria": "Geografía",
+    "etiquetas": [
+      "Región natural"
+    ],
+    "nivel": "Fácil",
+    "idQuiz": "Q87DDEDD08A",
+    "imagen": "img/vocabulario/sierra.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-07T23:55:39.805Z",
+    "ingles": "",
+    "definicionIngles": ""
+  },
+  {
+    "palabra": "Selva",
+    "variantes": "",
+    "video": "mjPaXbdkR1I",
+    "categoria": "Geografía",
+    "etiquetas": [
+      "Región natural"
+    ],
+    "nivel": "Fácil",
+    "idQuiz": "QFAF8D35785",
+    "imagen": "img/vocabulario/selva.webp",
+    "definicion": "",
+    "fechaPublicacion": "07/12/2026",
+    "publicadoEn": "2026-12-08T00:01:14.825Z",
     "ingles": "",
     "definicionIngles": ""
   },
