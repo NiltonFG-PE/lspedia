@@ -2101,11 +2101,13 @@
 
 <body>
 
-<h1>🛠️ Panel LSPedia <span style="font-size:.62em;font-weight:800;color:#64748b;white-space:nowrap">v30.0</span></h1>
-
-<div class="subtitulo">
-  Publica contenido sin subir imágenes ni copiar rutas manualmente.
-</div>
+<header class="lsp-cabecera">
+  <img class="lsp-logo" src="https://lspedia.site/img/icons/icon-192-v20261018-white.png" alt="" width="48" height="48" decoding="async" onerror="this.remove()">
+  <div>
+    <h1>Panel LSPedia <span class="lsp-version">v30.0</span></h1>
+    <div class="subtitulo">Publica contenido sin subir imágenes ni copiar rutas manualmente.</div>
+  </div>
+</header>
 
 <div class="version-movil">📱 Panel LSPedia v30.0 · interfaz Premium adaptable</div>
 
@@ -2184,6 +2186,14 @@
     data-tipo="web"
     onclick="cambiarTipo('web', this)">
     🌐 WEB
+  </button>
+
+  <button
+    type="button"
+    class="tipo"
+    data-tipo="libros"
+    onclick="cambiarTipo('libros', this)">
+    📚 Libros
   </button>
 
   <button
@@ -2816,6 +2826,43 @@
 
 
   <!-- =======================================================
+       LIBROS DIGITALES: ocultar / publicar
+       ======================================================= -->
+  <section id="libros" class="oculto" aria-labelledby="lbTitulo">
+    <div class="lb-cabecera">
+      <div>
+        <h2 id="lbTitulo" class="subseccion">📚 Libros digitales</h2>
+        <p class="lb-ayuda">Elige qué libros puede abrir el público. Un libro <b>oculto</b> sigue apareciendo en la biblioteca, pero en gris y sin poder abrirse. Puedes publicarlo otra vez cuando quieras.</p>
+      </div>
+      <button type="button" id="lbActualizar" class="accion-secundaria">Actualizar lista</button>
+    </div>
+
+    <div class="lb-resumen" id="lbResumen" aria-live="polite"></div>
+    <div id="lbMensaje" class="lb-mensaje" role="status" hidden></div>
+
+    <h3 class="lb-subtitulo">En la biblioteca</h3>
+    <ul id="lbLista" class="lb-lista" aria-busy="true"></ul>
+
+    <div id="lbNuevosBloque" hidden>
+      <h3 class="lb-subtitulo">Subidos, todavía sin registrar</h3>
+      <p class="lb-ayuda">Estos libros ya están en GitHub pero no figuran en la biblioteca. Si los registras ocultos, aparecerán en gris sin poder abrirse; o publícalos de una vez.</p>
+      <ul id="lbNuevos" class="lb-lista"></ul>
+    </div>
+
+    <details class="lb-como">
+      <summary>¿Cómo agrego un libro nuevo?</summary>
+      <p>Desde este panel puedes mostrar u ocultar libros, pero todavía no convertir un PDF. Convertir el PDF se hace una vez por libro, fuera del panel:</p>
+      <ol>
+        <li><b>Convierte el PDF.</b> Un programa del proyecto (<code>scripts/pdf_a_libro.py</code>) lo parte en imágenes de cada página y crea una carpeta con el nombre del libro.</li>
+        <li><b>Sube esa carpeta a GitHub</b>, dentro de la carpeta <code>libros</code>.</li>
+        <li><b>Vuelve aquí y pulsa «Actualizar lista».</b> El libro aparecerá abajo, en «Subidos, todavía sin registrar». Elige «Registrar oculto» (se verá en gris) o «Publicar ahora».</li>
+      </ol>
+      <p>Si no sabes hacer los pasos 1 y 2, pide ayuda para hacerlos una vez; el paso 3 sí lo haces tú desde aquí.</p>
+    </details>
+  </section>
+
+
+  <!-- =======================================================
        ESTADO / PENDIENTES DEL DICCIONARIO
        ======================================================= -->
   <section id="pendientes" class="oculto">
@@ -3265,333 +3312,287 @@
   <!-- =======================================================
        WEB — CONTENIDO GENERAL DEL SITIO
        ======================================================= -->
-  <section id="web" class="oculto">
-    <div class="web-admin-intro">
-      <div class="web-admin-intro-icono" aria-hidden="true">🌐</div>
-      <div>
-        <b>Editor de la web LSPedia</b>
-        <small>Cambia textos, enlaces e imágenes sin editar el HTML. Los campos de archivo son opcionales: si no eliges uno, se conserva el recurso actual.</small>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">🧭 Identidad y barra de menú</h2>
-      <div class="campo-ayuda">El logo puede ser una imagen o un video WEBM/MP4. Los iconos del menú se convierten automáticamente a WebP.</div>
-      <div class="web-grid-2">
-        <div><label>Logo de la barra</label><div id="webLogoActual" class="web-media-actual">Cargando recurso actual...</div><input id="webLogoArchivo" type="file" accept="image/*,video/webm,video/mp4"></div>
-        <div><label>Logo para modo oscuro <small>(opcional)</small></label><div id="webLogoOscuroActual" class="web-media-actual">Si queda vacío se usa el logo principal.</div><input id="webLogoOscuroArchivo" type="file" accept="image/*,video/webm,video/mp4"></div>
-      </div>
-
-      <h3 class="subseccion" style="margin-top:20px">Botones del menú</h3>
-      <div class="web-nav-editor">
-        <div class="web-nav-item" data-web-menu="diccionario">
-          <b>📖 Diccionario</b>
-          <label>Texto</label><input id="webMenuDicTexto" type="text">
-          <label>Nuevo icono <small>(opcional)</small></label><div id="webMenuDicIconoActual" class="web-media-actual"></div><input id="webMenuDicIcono" type="file" accept="image/*">
-        </div>
-        <div class="web-nav-item" data-web-menu="vocabulario">
-          <b>🗂️ Vocabulario</b>
-          <label>Texto</label><input id="webMenuVocTexto" type="text">
-          <label>Nuevo icono <small>(opcional)</small></label><div id="webMenuVocIconoActual" class="web-media-actual"></div><input id="webMenuVocIcono" type="file" accept="image/*">
-        </div>
-        <div class="web-nav-item" data-web-menu="herramientas">
-          <b>🛠️ Herramientas</b>
-          <label>Texto</label><input id="webMenuHerTexto" type="text">
-          <label>Nuevo icono <small>(opcional)</small></label><div id="webMenuHerIconoActual" class="web-media-actual"></div><input id="webMenuHerIcono" type="file" accept="image/*">
-        </div>
-        <div class="web-nav-item" data-web-menu="nosotros">
-          <b>🤟 Sobre nosotros</b>
-          <label>Texto</label><input id="webMenuNosTexto" type="text">
-          <label>Nuevo icono <small>(opcional)</small></label><div id="webMenuNosIconoActual" class="web-media-actual"></div><input id="webMenuNosIcono" type="file" accept="image/*">
-        </div>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">✨ Portadas: Diccionario y Vocabulario</h2>
-      <div class="campo-ayuda">Aquí puedes editar el texto principal y también parte del estilo visual: fuente, colores, emoji del bloque y palabras o frases que quieres resaltar en negrita.</div>
-      <div class="web-grid-2">
-        <div class="web-card">
-          <h3>📖 Diccionario</h3>
-          <label>Título</label><input id="webDicTitulo" type="text">
-          <label>Subtítulo / explicación</label><textarea id="webDicSubtitulo" placeholder="Puedes usar varias líneas."></textarea>
-          <details class="web-advanced" open><summary>🎨 Estilo del texto</summary><div class="web-advanced-body">
-            <div class="web-hero-style-grid">
-              <div><label>Fuente</label><select id="webDicFuente"><option value="inherit">Usar fuente actual</option><option value="Poppins, sans-serif">Poppins</option><option value="Nunito, sans-serif">Nunito</option><option value="Arial, sans-serif">Arial</option></select></div>
-              <div><label>Emoji / icono de apoyo</label><input id="webDicEmoji" type="text" placeholder="🤟 o 📘"></div>
-              <div><label>Color principal del título</label><input id="webDicTituloColor" type="color"></div>
-              <div><label>Color de acento / resaltado</label><input id="webDicAcentoColor" type="color"></div>
-              <div><label>Color del subtítulo</label><input id="webDicSubtituloColor" type="color"></div>
-              <div><label>Partes en negrita <small>(separadas por |)</small></label><input id="webDicNegrita" type="text" placeholder="Diccionario visual|Lengua de Señas Peruana"></div>
-            </div>
-            <div id="webDicHeroPreview" class="web-hero-preview"></div>
-          </div></details>
-          <label>Avatar diferente <small>(opcional)</small></label>
-          <div id="webDicAvatarActual" class="web-media-actual"></div>
-          <input id="webDicAvatar" type="file" accept="image/*,video/webm,video/mp4">
-        </div>
-        <div class="web-card">
-          <h3>🗂️ Vocabulario</h3>
-          <label>Título</label><input id="webVocTitulo" type="text">
-          <label>Subtítulo / explicación</label><textarea id="webVocSubtitulo" placeholder="Puedes usar varias líneas."></textarea>
-          <details class="web-advanced" open><summary>🎨 Estilo del texto</summary><div class="web-advanced-body">
-            <div class="web-hero-style-grid">
-              <div><label>Fuente</label><select id="webVocFuente"><option value="inherit">Usar fuente actual</option><option value="Poppins, sans-serif">Poppins</option><option value="Nunito, sans-serif">Nunito</option><option value="Arial, sans-serif">Arial</option></select></div>
-              <div><label>Emoji / icono de apoyo</label><input id="webVocEmoji" type="text" placeholder="📚 o 🔎"></div>
-              <div><label>Color principal del título</label><input id="webVocTituloColor" type="color"></div>
-              <div><label>Color de acento / resaltado</label><input id="webVocAcentoColor" type="color"></div>
-              <div><label>Color del subtítulo</label><input id="webVocSubtituloColor" type="color"></div>
-              <div><label>Partes en negrita <small>(separadas por |)</small></label><input id="webVocNegrita" type="text" placeholder="referencia|conceptos|variantes regionales"></div>
-            </div>
-            <div id="webVocHeroPreview" class="web-hero-preview"></div>
-          </div></details>
-          <label>Avatar diferente <small>(opcional)</small></label>
-          <div id="webVocAvatarActual" class="web-media-actual"></div>
-          <input id="webVocAvatar" type="file" accept="image/*,video/webm,video/mp4">
-        </div>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">🔎 Inicio y buscadores</h2>
-      <div class="campo-ayuda">Controla textos frecuentes del Diccionario y Vocabulario. Las palabras sugeridas del Diccionario se seleccionan automáticamente al azar desde las palabras publicadas.</div>
-      <div class="web-grid-2">
-        <div class="web-card">
-          <h3>📖 Diccionario</h3>
-          <label>Texto del buscador</label><input id="webDicBuscarPlaceholder" type="text" placeholder="Buscar palabra y significado">
-          <label>Etiqueta de sugerencias</label><input id="webDicSugerenciasLabel" type="text" placeholder="⭐ Palabras sugeridas">
-          <label>Categorías visibles antes de “Ver más”</label><input id="webDicCategoriasIniciales" type="number" min="4" max="18" step="1" value="10"><div class="web-helper-text">En escritorio recomiendo 10. En móvil LSPedia adapta automáticamente la cantidad visible.</div>
-          <div style="margin-top:12px;padding:14px 15px;border:1px solid #bfdbfe;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f8fbff);color:#1e3a5f;box-shadow:0 7px 20px rgba(37,99,235,.06)">
-            <div style="display:flex;align-items:center;gap:9px;font-weight:800;color:#0f3f77;margin-bottom:5px"><span aria-hidden="true">🎲</span><span>Selección aleatoria automática</span><span style="margin-left:auto;font-size:11px;padding:3px 8px;border-radius:999px;background:#dbeafe;color:#1d4ed8">5 palabras</span></div>
-            <div style="font-size:12.5px;line-height:1.5">LSPedia elige 5 palabras distintas desde el Diccionario publicado y vuelve a sortearlas cada vez que el usuario regresa a Diccionario. No necesitas escribir una lista manual.</div>
-          </div>
-          <input id="webDicSugerencias" type="hidden" value="">
-          <div class="web-toggle-row"><label for="webDicMostrarSugerencias">Mostrar palabras sugeridas aleatorias</label><input id="webDicMostrarSugerencias" type="checkbox"></div>
-          <div class="web-toggle-row"><label for="webDicMostrarSenalDia">Mostrar Seña del día / Descubre</label><input id="webDicMostrarSenalDia" type="checkbox"></div>
-          <div class="web-toggle-row"><label for="webDicMostrarProgreso">Mostrar progreso personal</label><input id="webDicMostrarProgreso" type="checkbox"></div>
-          <div class="web-toggle-row"><label for="webDicMostrarEstadisticas">Mostrar estadísticas</label><input id="webDicMostrarEstadisticas" type="checkbox"></div>
-        </div>
-        <div class="web-card">
-          <h3>🗂️ Vocabulario</h3>
-          <label>Texto del buscador</label><input id="webVocBuscarPlaceholder" type="text" placeholder="Buscar palabra del vocabulario">
-          <label>Categorías visibles antes de “Ver más”</label><input id="webVocCategoriasIniciales" type="number" min="4" max="18" step="1" value="10"><div class="web-helper-text">Controla cuántas tarjetas se muestran antes del botón “Ver más”.</div>
-          <label>Categorías primero <small>(separadas por coma)</small></label><textarea id="webVocCategoriasOrden" placeholder="Preguntas, Estaciones, ..."></textarea>
-          <label>Categorías ocultas temporalmente</label><textarea id="webVocCategoriasOcultas" placeholder="Escribe nombres separados por coma"></textarea>
-        </div>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">📱 Redes sociales</h2>
-      <div class="campo-ayuda">Los cambios se aplican a todos los accesos que usan estas redes en la web.</div>
-      <div class="web-grid-2">
-        <div><label>TikTok</label><input id="webSocialTiktok" type="url" placeholder="https://..."></div>
-        <div><label>Instagram</label><input id="webSocialInstagram" type="url" placeholder="https://..."></div>
-        <div><label>YouTube</label><input id="webSocialYoutube" type="url" placeholder="https://..."></div>
-        <div><label>Facebook</label><input id="webSocialFacebook" type="url" placeholder="https://..."></div>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">☎️ Footer y contacto central</h2>
-      <div class="campo-ayuda">Estos datos pueden reutilizarse en distintos botones para evitar cambiar el mismo correo o WhatsApp en varios lugares.</div>
-      <div class="web-grid-2">
-        <div><label>Correo general</label><input id="webContactoCorreo" type="email" placeholder="proyectolspedia@gmail.com"></div>
-        <div><label>WhatsApp <small>(solo números, con código de país)</small></label><input id="webContactoWhatsapp" type="text" placeholder="51928789623"></div>
-        <div><label>Copyright / derechos</label><input id="webFooterCopyright" type="text"></div>
-        <div><label>Texto del botón legal</label><input id="webFooterLegalTexto" type="text" placeholder="Legal y privacidad"></div>
-      </div>
-      <div class="web-toggle-row"><label for="webFooterAnioAutomatico">Actualizar el año del copyright automáticamente</label><input id="webFooterAnioAutomatico" type="checkbox"></div>
-      <h3 class="subseccion" style="margin-top:18px">Visibilidad y orden de redes</h3>
-      <div class="web-inline-3">
-        <div><label>Orden <small>(coma)</small></label><input id="webSocialOrden" type="text" placeholder="tiktok,instagram,youtube,facebook"></div>
-        <div class="web-toggle-row"><label for="webSocialTiktokVisible">TikTok visible</label><input id="webSocialTiktokVisible" type="checkbox"></div>
-        <div class="web-toggle-row"><label for="webSocialInstagramVisible">Instagram visible</label><input id="webSocialInstagramVisible" type="checkbox"></div>
-        <div class="web-toggle-row"><label for="webSocialYoutubeVisible">YouTube visible</label><input id="webSocialYoutubeVisible" type="checkbox"></div>
-        <div class="web-toggle-row"><label for="webSocialFacebookVisible">Facebook visible</label><input id="webSocialFacebookVisible" type="checkbox"></div>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">💡 Botones de participación y apoyo</h2>
-      <div class="campo-ayuda">Edita el nombre, la explicación y el enlace. Si el enlace queda vacío se conserva la acción/modal actual de LSPedia.</div>
-      <div class="web-grid-4">
-        <div class="web-card web-accion-card">
-          <h3>💡 Sugerir palabra</h3>
-          <label>Nombre</label><input id="webAccSugerirNombre" type="text">
-          <label>Contenido</label><textarea id="webAccSugerirContenido"></textarea>
-          <label>Enlace</label><input id="webAccSugerirUrl" type="text" placeholder="https://... o vacío"><label>Icono</label><input id="webAccSugerirIcono" type="text" placeholder="💡"><div class="web-toggle-row"><label for="webAccSugerirVisible">Visible</label><input id="webAccSugerirVisible" type="checkbox"></div><div class="web-toggle-row"><label for="webAccSugerirNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccSugerirNuevaPestana" type="checkbox"></div>
-        </div>
-        <div class="web-card web-accion-card">
-          <h3>💬 Enviar una idea</h3>
-          <label>Nombre</label><input id="webAccIdeaNombre" type="text">
-          <label>Contenido</label><textarea id="webAccIdeaContenido"></textarea>
-          <label>Enlace</label><input id="webAccIdeaUrl" type="text" placeholder="https://... o vacío"><label>Icono</label><input id="webAccIdeaIcono" type="text" placeholder="💬"><div class="web-toggle-row"><label for="webAccIdeaVisible">Visible</label><input id="webAccIdeaVisible" type="checkbox"></div><div class="web-toggle-row"><label for="webAccIdeaNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccIdeaNuevaPestana" type="checkbox"></div>
-        </div>
-        <div class="web-card web-accion-card">
-          <h3>❤️ Apoyar LSPedia</h3>
-          <label>Nombre</label><input id="webAccApoyarNombre" type="text">
-          <label>Contenido</label><textarea id="webAccApoyarContenido"></textarea>
-          <label>Enlace</label><input id="webAccApoyarUrl" type="text" placeholder="https://... o vacío"><label>Icono</label><input id="webAccApoyarIcono" type="text" placeholder="❤️"><div class="web-toggle-row"><label for="webAccApoyarVisible">Visible</label><input id="webAccApoyarVisible" type="checkbox"></div><div class="web-toggle-row"><label for="webAccApoyarNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccApoyarNuevaPestana" type="checkbox"></div>
-        </div>
-        <div class="web-card web-accion-card">
-          <h3>🎤 Contratar un intérprete</h3>
-          <label>Nombre</label><input id="webAccInterpreteNombre" type="text">
-          <label>Contenido</label><textarea id="webAccInterpreteContenido"></textarea>
-          <label>Enlace</label><input id="webAccInterpreteUrl" type="text" placeholder="https://... o vacío"><label>Icono</label><input id="webAccInterpreteIcono" type="text" placeholder="🎤"><div class="web-toggle-row"><label for="webAccInterpreteVisible">Visible</label><input id="webAccInterpreteVisible" type="checkbox"></div><div class="web-toggle-row"><label for="webAccInterpreteNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccInterpreteNuevaPestana" type="checkbox"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">🤟 Sobre nosotros</h2>
-      <div class="web-grid-2"><div><label>Título principal</label><input id="webNosotrosTitulo" type="text" placeholder="Sobre nosotros"></div><div class="web-toggle-row"><label for="webNosotrosVisible">Mostrar sección</label><input id="webNosotrosVisible" type="checkbox"></div></div>
-      <label>Video de YouTube</label>
-      <input id="webNosotrosVideo" type="text" placeholder="https://youtu.be/... o ID">
-      <div class="campo-ayuda">Puedes cambiar el video sin modificar los controles del reproductor.</div>
-
-      <h3 class="subseccion" style="margin-top:20px">Contenido del texto</h3>
-      <div class="campo-ayuda">Cada bloque puede estar sincronizado con un segundo del video. Escribe párrafos separados por una línea en blanco.</div>
-      <div id="webAboutSections"></div>
-      <button type="button" class="web-about-add" onclick="agregarSeccionSobreNosotrosWeb()">＋ Agregar otro bloque de texto</button>
-    </div>
+<section class="oculto" id="web"><div class="web-admin-intro">
+<div aria-hidden="true" class="web-admin-intro-icono">🌐</div>
+<div>
+<b>Editor de la web LSPedia</b>
+<small>Edita la configuración de LSPedia por secciones. Los cambios se guardan juntos; no se publican al cambiar de pestaña. Si no eliges un archivo, se conserva el recurso actual.</small>
+</div>
+</div><div class="web32-toolbar"><div class="web32-load" id="web32Load" role="status">Configuración aún no cargada.</div><a href="https://lspedia.site/" rel="noopener noreferrer" target="_blank">Abrir web pública ↗</a><button id="web32Reload" type="button">Cargar configuración</button></div><div class="web32-find"><label for="web32Buscar">🔎 Buscar en toda la sección WEB</label><input autocomplete="off" id="web32Buscar" placeholder="Ej. Carlos, Nilton, foto, libros, sopa de señas…" type="search"/><div class="campo-ayuda">Busca por nombre, sección o ajuste. Selecciona un resultado para editarlo.</div><div hidden id="web32Results" role="region" aria-label="Resultados de búsqueda" aria-live="polite"></div></div><div aria-label="Ajustes de la WEB" class="web32-nav" role="tablist"><button aria-controls="web32-identidad" aria-selected="true" data-web32="identidad" id="web32-tab-identidad" role="tab" tabindex="0" type="button">Identidad</button><button aria-controls="web32-diccionario" aria-selected="false" data-web32="diccionario" id="web32-tab-diccionario" role="tab" tabindex="-1" type="button">Diccionario</button><button aria-controls="web32-vocabulario" aria-selected="false" data-web32="vocabulario" id="web32-tab-vocabulario" role="tab" tabindex="-1" type="button">Vocabulario</button><button aria-controls="web32-avisos" aria-selected="false" data-web32="avisos" id="web32-tab-avisos" role="tab" tabindex="-1" type="button">Avisos</button><button aria-controls="web32-herramientas" aria-selected="false" data-web32="herramientas" id="web32-tab-herramientas" role="tab" tabindex="-1" type="button">Recursos</button><button aria-controls="web32-equipo" aria-selected="false" data-web32="equipo" id="web32-tab-equipo" role="tab" tabindex="-1" type="button">Equipo</button><button aria-controls="web32-contacto" aria-selected="false" data-web32="contacto" id="web32-tab-contacto" role="tab" tabindex="-1" type="button">Contacto</button><button aria-controls="web32-nosotros" aria-selected="false" data-web32="nosotros" id="web32-tab-nosotros" role="tab" tabindex="-1" type="button">Sobre nosotros</button><button aria-controls="web32-seo" aria-selected="false" data-web32="seo" id="web32-tab-seo" role="tab" tabindex="-1" type="button">SEO y privacidad</button><button aria-controls="web32-avanzado" aria-selected="false" data-web32="avanzado" id="web32-tab-avanzado" role="tab" tabindex="-1" type="button">Avanzado</button></div><div id="web32Panels"><div aria-labelledby="web32-tab-identidad" class="web32-panel" data-desc="Logo y menú" id="web32-identidad" role="tabpanel"><div class="editor-bloque">
+<h2 class="subseccion">🧭 Identidad y barra de menú</h2>
+<div class="campo-ayuda">El logo puede ser una imagen o un video WEBM/MP4. Los iconos del menú se convierten automáticamente a WebP.</div>
+<div class="web-grid-2">
+<div><label>Logo de la barra</label><div class="web-media-actual" id="webLogoActual">Cargando recurso actual...</div><input accept="image/*,video/webm,video/mp4" id="webLogoArchivo" type="file"/></div>
+<div><label>Logo para modo oscuro <small>(opcional)</small></label><div class="web-media-actual" id="webLogoOscuroActual">Si queda vacío se usa el logo principal.</div><input accept="image/*,video/webm,video/mp4" id="webLogoOscuroArchivo" type="file"/></div>
+</div>
+<h3 class="subseccion" style="margin-top:20px">Botones del menú</h3>
+<div class="web-nav-editor">
+<div class="web-nav-item" data-web-menu="diccionario">
+<b>📖 Diccionario</b>
+<label>Texto</label><input id="webMenuDicTexto" type="text"/>
+<label>Nuevo icono <small>(opcional)</small></label><div class="web-media-actual" id="webMenuDicIconoActual"></div><input accept="image/*" id="webMenuDicIcono" type="file"/>
+</div>
+<div class="web-nav-item" data-web-menu="vocabulario">
+<b>🗂️ Vocabulario</b>
+<label>Texto</label><input id="webMenuVocTexto" type="text"/>
+<label>Nuevo icono <small>(opcional)</small></label><div class="web-media-actual" id="webMenuVocIconoActual"></div><input accept="image/*" id="webMenuVocIcono" type="file"/>
+</div>
+<div class="web-nav-item" data-web-menu="herramientas">
+<b>🛠️ Recursos</b>
+<label>Texto</label><input id="webMenuHerTexto" type="text"/>
+<label>Nuevo icono <small>(opcional)</small></label><div class="web-media-actual" id="webMenuHerIconoActual"></div><input accept="image/*" id="webMenuHerIcono" type="file"/>
+</div>
+<div class="web-nav-item" data-web-menu="nosotros">
+<b>🤟 Sobre nosotros</b>
+<label>Texto</label><input id="webMenuNosTexto" type="text"/>
+<label>Nuevo icono <small>(opcional)</small></label><div class="web-media-actual" id="webMenuNosIconoActual"></div><input accept="image/*" id="webMenuNosIcono" type="file"/>
+</div>
+</div>
+<div class="web-card">
+<h3>🧭 Menú superior</h3>
+<label>Orden de secciones</label><input id="webMenuOrden" placeholder="diccionario,vocabulario,herramientas,nosotros" type="text"/>
+<label>Tamaño del logo (%)</label><input id="webLogoEscala" max="130" min="70" step="5" type="number"/>
+<div class="web-toggle-row"><label for="webMenuNosVisible">Mostrar “Sobre nosotros”</label><input id="webMenuNosVisible" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webMenuHerVisible">Mostrar “Recursos”</label><input id="webMenuHerVisible" type="checkbox"/></div>
+</div></div></div><div aria-labelledby="web32-tab-diccionario" class="web32-panel" data-desc="Portada, buscador y categorías" hidden="" id="web32-diccionario" role="tabpanel"><div class="editor-bloque"><h2 class="subseccion">Diccionario</h2><div class="web-card">
+<h3>Portada y estilo</h3>
+<label>Título</label><input id="webDicTitulo" type="text"/>
+<label>Subtítulo / explicación</label><textarea id="webDicSubtitulo" placeholder="Puedes usar varias líneas."></textarea>
+<details class="web-advanced"><summary>🎨 Estilo del texto</summary><div class="web-advanced-body">
+<div class="web-hero-style-grid">
+<div><label>Fuente</label><select id="webDicFuente"><option value="inherit">Usar fuente actual</option><option value="Poppins, sans-serif">Poppins</option><option value="Nunito, sans-serif">Nunito</option><option value="Arial, sans-serif">Arial</option></select></div>
+<div><label>Emoji / icono de apoyo</label><input id="webDicEmoji" placeholder="🤟 o 📘" type="text"/></div>
+<div><label>Color principal del título</label><input id="webDicTituloColor" type="color"/></div>
+<div><label>Color de acento / resaltado</label><input id="webDicAcentoColor" type="color"/></div>
+<div><label>Color del subtítulo</label><input id="webDicSubtituloColor" type="color"/></div>
+<div><label>Partes en negrita <small>(separadas por |)</small></label><input id="webDicNegrita" placeholder="Diccionario visual|Lengua de Señas Peruana" type="text"/></div>
+</div>
+<div class="web-hero-preview" id="webDicHeroPreview"></div>
+</div></details>
+<label>Avatar diferente <small>(opcional)</small></label>
+<div class="web-media-actual" id="webDicAvatarActual"></div>
+<input accept="image/*,video/webm,video/mp4" id="webDicAvatar" type="file"/>
+</div><div class="web-card">
+<h3>Buscador y categorías</h3>
+<label>Texto del buscador</label><input id="webDicBuscarPlaceholder" placeholder="Buscar palabra y significado" type="text"/>
+<label>Etiqueta de sugerencias</label><input id="webDicSugerenciasLabel" placeholder="⭐ Palabras sugeridas" type="text"/>
+<label>Categorías visibles antes de “Ver más”</label><input id="webDicCategoriasIniciales" max="18" min="4" step="1" type="number" value="10"/><div class="web-helper-text">En escritorio recomiendo 10. En móvil LSPedia adapta automáticamente la cantidad visible.</div>
+<div style="margin-top:12px;padding:14px 15px;border:1px solid #bfdbfe;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f8fbff);color:#1e3a5f;box-shadow:0 7px 20px rgba(37,99,235,.06)">
+<div style="display:flex;align-items:center;gap:9px;font-weight:800;color:#0f3f77;margin-bottom:5px"><span aria-hidden="true">🎲</span><span>Selección aleatoria automática</span><span style="margin-left:auto;font-size:11px;padding:3px 8px;border-radius:999px;background:#dbeafe;color:#1d4ed8">5 palabras</span></div>
+<div style="font-size:12.5px;line-height:1.5">LSPedia elige 5 palabras distintas desde el Diccionario publicado y vuelve a sortearlas cada vez que el usuario regresa a Diccionario. No necesitas escribir una lista manual.</div>
+</div>
+<input id="webDicSugerencias" type="hidden" value=""/>
+<div class="web-toggle-row"><label for="webDicMostrarSugerencias">Mostrar palabras sugeridas aleatorias</label><input id="webDicMostrarSugerencias" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webDicMostrarSenalDia">Mostrar Seña del día / Descubre</label><input id="webDicMostrarSenalDia" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webDicMostrarProgreso">Mostrar progreso personal</label><input id="webDicMostrarProgreso" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webDicMostrarEstadisticas">Mostrar estadísticas</label><input id="webDicMostrarEstadisticas" type="checkbox"/></div>
+</div></div></div><div aria-labelledby="web32-tab-vocabulario" class="web32-panel" data-desc="Portada, buscador y categorías" hidden="" id="web32-vocabulario" role="tabpanel"><div class="editor-bloque"><h2 class="subseccion">Vocabulario</h2><div class="web-card">
+<h3>Portada y estilo</h3>
+<label>Título</label><input id="webVocTitulo" type="text"/>
+<label>Subtítulo / explicación</label><textarea id="webVocSubtitulo" placeholder="Puedes usar varias líneas."></textarea>
+<details class="web-advanced"><summary>🎨 Estilo del texto</summary><div class="web-advanced-body">
+<div class="web-hero-style-grid">
+<div><label>Fuente</label><select id="webVocFuente"><option value="inherit">Usar fuente actual</option><option value="Poppins, sans-serif">Poppins</option><option value="Nunito, sans-serif">Nunito</option><option value="Arial, sans-serif">Arial</option></select></div>
+<div><label>Emoji / icono de apoyo</label><input id="webVocEmoji" placeholder="📚 o 🔎" type="text"/></div>
+<div><label>Color principal del título</label><input id="webVocTituloColor" type="color"/></div>
+<div><label>Color de acento / resaltado</label><input id="webVocAcentoColor" type="color"/></div>
+<div><label>Color del subtítulo</label><input id="webVocSubtituloColor" type="color"/></div>
+<div><label>Partes en negrita <small>(separadas por |)</small></label><input id="webVocNegrita" placeholder="referencia|conceptos|variantes regionales" type="text"/></div>
+</div>
+<div class="web-hero-preview" id="webVocHeroPreview"></div>
+</div></details>
+<label>Avatar diferente <small>(opcional)</small></label>
+<div class="web-media-actual" id="webVocAvatarActual"></div>
+<input accept="image/*,video/webm,video/mp4" id="webVocAvatar" type="file"/>
+</div><div class="web-card">
+<h3>Buscador y categorías</h3>
+<label>Texto del buscador</label><input id="webVocBuscarPlaceholder" placeholder="Buscar palabra del vocabulario" type="text"/>
+<label>Categorías visibles antes de “Ver más”</label><input id="webVocCategoriasIniciales" max="18" min="4" step="1" type="number" value="10"/><div class="web-helper-text">Controla cuántas tarjetas se muestran antes del botón “Ver más”.</div>
+<label>Categorías primero <small>(separadas por coma)</small></label><textarea id="webVocCategoriasOrden" placeholder="Preguntas, Estaciones, ..."></textarea>
+<label>Categorías ocultas temporalmente</label><textarea id="webVocCategoriasOcultas" placeholder="Escribe nombres separados por coma"></textarea>
+</div></div></div><div aria-labelledby="web32-tab-avisos" class="web32-panel" data-desc="Banner y novedades" hidden="" id="web32-avisos" role="tabpanel"><div class="editor-bloque">
+<h2 class="subseccion">📣 Avisos y novedades</h2>
+<div class="web-grid-2">
+<div class="web-card">
+<h3>📢 Banner temporal</h3>
+<div class="web-toggle-row"><label for="webAvisoActivo">Activar aviso</label><input id="webAvisoActivo" type="checkbox"/></div>
+<label>Tipo</label><select id="webAvisoTipo"><option value="info">Información</option><option value="nuevo">Novedad</option><option value="aviso">Advertencia</option></select>
+<label>Título</label><input id="webAvisoTitulo" type="text"/>
+<div class="web-grid-2">
+<div class="web-toggle-row"><label for="webAvisoTituloNegrita"><b>Título en negrita</b></label><input checked="" id="webAvisoTituloNegrita" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webAvisoTituloCursiva"><i>Título en cursiva</i></label><input id="webAvisoTituloCursiva" type="checkbox"/></div>
+</div>
+<label>Mensaje</label><textarea id="webAvisoMensaje"></textarea>
+<div class="web-grid-2">
+<div class="web-toggle-row"><label for="webAvisoMensajeNegrita"><b>Mensaje en negrita</b></label><input id="webAvisoMensajeNegrita" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webAvisoMensajeCursiva"><i>Mensaje en cursiva</i></label><input id="webAvisoMensajeCursiva" type="checkbox"/></div>
+</div>
+<label>Texto del botón</label><input id="webAvisoBoton" placeholder="Ver más" type="text"/>
+<label>Enlace del botón</label><input id="webAvisoUrl" placeholder="https://... o /ruta" type="text"/>
+<div class="web-grid-2"><div><label>Inicio <small>(opcional)</small></label><input id="webAvisoInicio" type="datetime-local"/></div><div><label>Fin <small>(opcional)</small></label><input id="webAvisoFin" type="datetime-local"/></div></div>
+<label>Frecuencia</label><select id="webAvisoFrecuencia"><option value="siempre">Siempre</option><option value="sesion">Una vez por sesión</option></select>
+</div>
+<div class="web-card">
+<h3>✨ Lo nuevo</h3>
+<div class="campo-ayuda">La web pública mostrará automáticamente un botón <b>“Últimos 30 días”</b> para consultar las publicaciones recientes.</div>
+<div class="web-toggle-row"><label for="webNovedadesActivo">Mostrar bloque “Lo nuevo”</label><input id="webNovedadesActivo" type="checkbox"/></div>
+<label>Título del bloque</label><input id="webNovedadesTitulo" placeholder="Lo nuevo en LSPedia" type="text"/>
+<div id="webNovedadesItems">
 
 
 
-    <div class="editor-bloque">
-      <h2 class="subseccion">📣 Avisos y novedades</h2>
-      <div class="web-grid-2">
-        <div class="web-card">
-          <h3>📢 Banner temporal</h3>
-          <div class="web-toggle-row"><label for="webAvisoActivo">Activar aviso</label><input id="webAvisoActivo" type="checkbox"></div>
-          <label>Tipo</label><select id="webAvisoTipo"><option value="info">Información</option><option value="nuevo">Novedad</option><option value="aviso">Advertencia</option></select>
-          <label>Título</label><input id="webAvisoTitulo" type="text">
-          <div class="web-grid-2">
-            <div class="web-toggle-row"><label for="webAvisoTituloNegrita"><b>Título en negrita</b></label><input id="webAvisoTituloNegrita" type="checkbox" checked></div>
-            <div class="web-toggle-row"><label for="webAvisoTituloCursiva"><i>Título en cursiva</i></label><input id="webAvisoTituloCursiva" type="checkbox"></div>
-          </div>
-          <label>Mensaje</label><textarea id="webAvisoMensaje"></textarea>
-          <div class="web-grid-2">
-            <div class="web-toggle-row"><label for="webAvisoMensajeNegrita"><b>Mensaje en negrita</b></label><input id="webAvisoMensajeNegrita" type="checkbox"></div>
-            <div class="web-toggle-row"><label for="webAvisoMensajeCursiva"><i>Mensaje en cursiva</i></label><input id="webAvisoMensajeCursiva" type="checkbox"></div>
-          </div>
-          <label>Texto del botón</label><input id="webAvisoBoton" type="text" placeholder="Ver más">
-          <label>Enlace del botón</label><input id="webAvisoUrl" type="text" placeholder="https://... o /ruta">
-          <div class="web-grid-2"><div><label>Inicio <small>(opcional)</small></label><input id="webAvisoInicio" type="datetime-local"></div><div><label>Fin <small>(opcional)</small></label><input id="webAvisoFin" type="datetime-local"></div></div>
-          <label>Frecuencia</label><select id="webAvisoFrecuencia"><option value="siempre">Siempre</option><option value="sesion">Una vez por sesión</option></select>
-        </div>
-        <div class="web-card">
-          <h3>✨ Lo nuevo</h3>
-          <div class="campo-ayuda">La web pública mostrará automáticamente un botón <b>“Últimos 30 días”</b> para consultar las publicaciones recientes.</div>
-          <div class="web-toggle-row"><label for="webNovedadesActivo">Mostrar bloque “Lo nuevo”</label><input id="webNovedadesActivo" type="checkbox"></div>
-          <label>Título del bloque</label><input id="webNovedadesTitulo" type="text" placeholder="Lo nuevo en LSPedia">
-          <div id="webNovedadesItems">
-            <label>Novedad 1</label><input id="webNovedad1Titulo" type="text" placeholder="Título"><textarea id="webNovedad1Texto" placeholder="Descripción breve"></textarea><input id="webNovedad1Url" type="text" placeholder="Enlace opcional">
-            <label>Novedad 2</label><input id="webNovedad2Titulo" type="text" placeholder="Título"><textarea id="webNovedad2Texto" placeholder="Descripción breve"></textarea><input id="webNovedad2Url" type="text" placeholder="Enlace opcional">
-            <label>Novedad 3</label><input id="webNovedad3Titulo" type="text" placeholder="Título"><textarea id="webNovedad3Texto" placeholder="Descripción breve"></textarea><input id="webNovedad3Url" type="text" placeholder="Enlace opcional">
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">🧰 Herramientas y juegos</h2>
-      <div class="campo-ayuda">Puedes cambiar nombre, descripción, orden y visibilidad. El icono acepta un emoji o una ruta de imagen ya existente.</div>
-      <h3 class="subseccion">Herramientas</h3>
-      <div id="webHerramientasLista">
-        <div class="web-list-row web-list-row-5"><div><label>Alfabeto y números</label><input id="webHerAlfabetoNombre" type="text"></div><div><label>Descripción</label><input id="webHerAlfabetoDesc" type="text"></div><div><label>Icono / emoji</label><input id="webHerAlfabetoIcono" type="text"><input id="webHerAlfabetoArchivo" type="file" accept="image/*" title="Subir icono"><div id="webHerAlfabetoActual" class="web-icon-actual"></div></div><div><label>Orden</label><input id="webHerAlfabetoOrden" type="number" min="1" max="9"></div><div class="web-toggle-row"><label for="webHerAlfabetoActivo">Activo</label><input id="webHerAlfabetoActivo" type="checkbox"></div></div>
-        <div class="web-list-row web-list-row-5"><div><label>Jugar</label><input id="webHerJugarNombre" type="text"></div><div><label>Descripción</label><input id="webHerJugarDesc" type="text"></div><div><label>Icono / emoji</label><input id="webHerJugarIcono" type="text"><input id="webHerJugarArchivo" type="file" accept="image/*" title="Subir icono"><div id="webHerJugarActual" class="web-icon-actual"></div></div><div><label>Orden</label><input id="webHerJugarOrden" type="number" min="1" max="9"></div><div class="web-toggle-row"><label for="webHerJugarActivo">Activo</label><input id="webHerJugarActivo" type="checkbox"></div></div>
-        <div class="web-list-row web-list-row-5"><div><label>Subtítulos</label><input id="webHerSubtitulosNombre" type="text"></div><div><label>Descripción</label><input id="webHerSubtitulosDesc" type="text"></div><div><label>Icono / emoji</label><input id="webHerSubtitulosIcono" type="text"><input id="webHerSubtitulosArchivo" type="file" accept="image/*" title="Subir icono"><div id="webHerSubtitulosActual" class="web-icon-actual"></div></div><div><label>Orden</label><input id="webHerSubtitulosOrden" type="number" min="1" max="9"></div><div class="web-toggle-row"><label for="webHerSubtitulosActivo">Activo</label><input id="webHerSubtitulosActivo" type="checkbox"></div></div>
-      </div>
-      <details class="web-advanced" open><summary>🎮 Configurar juegos y orden interno de Jugar</summary><div class="web-advanced-body" id="webJuegosLista">
-        <div class="campo-ayuda">Aquí puedes cambiar el orden en que aparecen las tarjetas dentro de <b>Herramientas → Jugar</b>. La etiqueta puede ser “Nuevo”, “Beta” o quedar vacía.</div>
-      </div></details>
-    </div>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">🔎 SEO y vista previa al compartir</h2>
-      <div class="web-grid-2">
-        <div><label>Título principal para Google</label><input id="webSeoTitulo" type="text" maxlength="70"></div>
-        <div><label>Nombre del sitio</label><input id="webSeoSitio" type="text" maxlength="70"></div>
-      </div>
-      <label>Descripción para buscadores</label><textarea id="webSeoDescripcion" maxlength="180"></textarea>
-      <label>Nueva imagen para compartir <small>(opcional)</small></label><div id="webSeoImagenActual" class="web-media-actual"></div><input id="webSeoImagen" type="file" accept="image/*">
-    </div>
-
-    <details class="web-advanced">
-      <summary>⚙️ Configuración avanzada</summary>
-      <div class="web-advanced-body">
-        <div class="web-grid-2">
-          <div class="web-card">
-            <h3>📲 Instalación PWA</h3>
-            <div class="web-toggle-row"><label for="webPwaActivo">Mostrar invitación para instalar</label><input id="webPwaActivo" type="checkbox"></div>
-            <label>Título</label><input id="webPwaTitulo" type="text" placeholder="Instalar LSPedia">
-            <label>Subtítulo</label><input id="webPwaSubtitulo" type="text" placeholder="Usar como app">
-            <label>Ayuda manual</label><textarea id="webPwaAyuda"></textarea>
-          </div>
-          <div class="web-card web-danger-box">
-            <h3>🚧 Modo mantenimiento</h3>
-            <label>Estado</label><select id="webMantenimientoModo"><option value="normal">Web normal</option><option value="parcial">Aviso de mantenimiento</option><option value="total">Mantenimiento total</option></select>
-            <label>Título</label><input id="webMantenimientoTitulo" type="text" placeholder="Estamos mejorando LSPedia">
-            <label>Mensaje</label><textarea id="webMantenimientoMensaje"></textarea>
-          </div>
-        </div>
-        <div class="web-grid-2" style="margin-top:12px">
-          <div class="web-card">
-            <h3>🧪 Funciones experimentales</h3>
-            <div class="web-toggle-row"><label for="webExpSenasIA">Buscador por señas IA</label><input id="webExpSenasIA" type="checkbox"></div>
-            <label>Etiqueta</label><input id="webExpSenasIABadge" type="text" placeholder="Beta">
-          </div>
-          <div class="web-card">
-            <h3>🧭 Menú superior</h3>
-            <label>Orden de secciones</label><input id="webMenuOrden" type="text" placeholder="diccionario,vocabulario,herramientas,nosotros">
-            <label>Tamaño del logo (%)</label><input id="webLogoEscala" type="number" min="70" max="130" step="5">
-            <div class="web-toggle-row"><label for="webMenuNosVisible">Mostrar “Sobre nosotros”</label><input id="webMenuNosVisible" type="checkbox"></div>
-            <div class="web-toggle-row"><label for="webMenuHerVisible">Mostrar “Herramientas”</label><input id="webMenuHerVisible" type="checkbox"></div>
-          </div>
-        </div>
-      </div>
-    </details>
-
-    <div class="editor-bloque">
-      <h2 class="subseccion">🛡️ Legal y privacidad</h2>
-      <div class="campo-ayuda">
+<div class="web32-news"><label>Novedad 1</label><input id="webNovedad1Titulo" placeholder="Título" type="text"/><textarea id="webNovedad1Texto" placeholder="Descripción breve"></textarea><input id="webNovedad1Url" placeholder="Enlace opcional" type="text"/></div><div class="web32-news"><label>Novedad 2</label><input id="webNovedad2Titulo" placeholder="Título" type="text"/><textarea id="webNovedad2Texto" placeholder="Descripción breve"></textarea><input id="webNovedad2Url" placeholder="Enlace opcional" type="text"/></div><div class="web32-news"><label>Novedad 3</label><input id="webNovedad3Titulo" placeholder="Título" type="text"/><textarea id="webNovedad3Texto" placeholder="Descripción breve"></textarea><input id="webNovedad3Url" placeholder="Enlace opcional" type="text"/></div></div>
+</div>
+</div>
+</div></div><div aria-labelledby="web32-tab-herramientas" class="web32-panel" data-desc="Juegos y funciones" hidden="" id="web32-herramientas" role="tabpanel"><div class="editor-bloque">
+<h2 class="subseccion">🧰 Recursos</h2>
+<div class="campo-ayuda">Puedes cambiar nombre, descripción, orden y visibilidad. El icono acepta un emoji o una ruta de imagen ya existente.</div>
+<h3 class="subseccion">Tarjetas de Recursos</h3>
+<div id="webHerramientasLista">
+<div class="web-list-row web-list-row-5"><div><label>Alfabeto y números</label><input id="webHerAlfabetoNombre" type="text"/></div><div><label>Descripción</label><input id="webHerAlfabetoDesc" type="text"/></div><div><label>Icono / emoji</label><input id="webHerAlfabetoIcono" type="text"/><input accept="image/*" id="webHerAlfabetoArchivo" title="Subir icono" type="file"/><div class="web-icon-actual" id="webHerAlfabetoActual"></div></div><div><label>Orden</label><input id="webHerAlfabetoOrden" max="9" min="1" type="number"/></div><div class="web-toggle-row"><label for="webHerAlfabetoActivo">Activo</label><input id="webHerAlfabetoActivo" type="checkbox"/></div></div>
+<div class="web-list-row web-list-row-5"><div><label>Jugar</label><input id="webHerJugarNombre" type="text"/></div><div><label>Descripción</label><input id="webHerJugarDesc" type="text"/></div><div><label>Icono / emoji</label><input id="webHerJugarIcono" type="text"/><input accept="image/*" id="webHerJugarArchivo" title="Subir icono" type="file"/><div class="web-icon-actual" id="webHerJugarActual"></div></div><div><label>Orden</label><input id="webHerJugarOrden" max="9" min="1" type="number"/></div><div class="web-toggle-row"><label for="webHerJugarActivo">Activo</label><input id="webHerJugarActivo" type="checkbox"/></div></div>
+<div class="web-list-row web-list-row-5"><div><label>Subtítulos</label><input id="webHerSubtitulosNombre" type="text"/></div><div><label>Descripción</label><input id="webHerSubtitulosDesc" type="text"/></div><div><label>Icono / emoji</label><input id="webHerSubtitulosIcono" type="text"/><input accept="image/*" id="webHerSubtitulosArchivo" title="Subir icono" type="file"/><div class="web-icon-actual" id="webHerSubtitulosActual"></div></div><div><label>Orden</label><input id="webHerSubtitulosOrden" max="9" min="1" type="number"/></div><div class="web-toggle-row"><label for="webHerSubtitulosActivo">Activo</label><input id="webHerSubtitulosActivo" type="checkbox"/></div></div>
+<div class="web-list-row web-list-row-5 web33-resource"><div><label for="webRecChatNombre">Chat en Español</label><input id="webRecChatNombre" type="text" maxlength="100"/></div><div><label for="webRecChatDesc">Descripción</label><input id="webRecChatDesc" type="text" maxlength="240"/></div><div><label for="webRecChatIcono">Icono / ruta de imagen</label><input id="webRecChatIcono" type="text"/><input id="webRecChatArchivo" type="file" accept="image/png,image/jpeg,image/webp" title="Subir icono"/><div id="webRecChatActual" class="web-icon-actual"></div></div><div><label for="webRecChatOrden">Orden</label><input id="webRecChatOrden" type="number" min="1" max="30"/></div><div class="web-toggle-row"><label for="webRecChatActivo">Visible</label><input id="webRecChatActivo" type="checkbox"/></div></div><div class="web-list-row web-list-row-5 web33-resource"><div><label for="webRecLibrosNombre">Libros digitales</label><input id="webRecLibrosNombre" type="text" maxlength="100"/></div><div><label for="webRecLibrosDesc">Descripción</label><input id="webRecLibrosDesc" type="text" maxlength="240"/></div><div><label for="webRecLibrosIcono">Icono / ruta de imagen</label><input id="webRecLibrosIcono" type="text"/><input id="webRecLibrosArchivo" type="file" accept="image/png,image/jpeg,image/webp" title="Subir icono"/><div id="webRecLibrosActual" class="web-icon-actual"></div></div><div><label for="webRecLibrosOrden">Orden</label><input id="webRecLibrosOrden" type="number" min="1" max="30"/></div><div class="web-toggle-row"><label for="webRecLibrosActivo">Visible</label><input id="webRecLibrosActivo" type="checkbox"/></div></div><div class="web-list-row web-list-row-5 web33-resource"><div><label for="webRecSenasvozNombre">Señas a texto y voz</label><input id="webRecSenasvozNombre" type="text" maxlength="100"/></div><div><label for="webRecSenasvozDesc">Descripción</label><input id="webRecSenasvozDesc" type="text" maxlength="240"/><label for="webRecSenasvozEtiqueta">Estado visible</label><input id="webRecSenasvozEtiqueta" type="text" maxlength="80"/><small>Solo cambia el texto, no habilita funciones nuevas.</small></div><div><label for="webRecSenasvozIcono">Icono / ruta de imagen</label><input id="webRecSenasvozIcono" type="text"/><input id="webRecSenasvozArchivo" type="file" accept="image/png,image/jpeg,image/webp" title="Subir icono"/><div id="webRecSenasvozActual" class="web-icon-actual"></div></div><div><label for="webRecSenasvozOrden">Orden</label><input id="webRecSenasvozOrden" type="number" min="1" max="30"/></div><div class="web-toggle-row"><label for="webRecSenasvozActivo">Visible</label><input id="webRecSenasvozActivo" type="checkbox"/></div></div><div class="web-list-row web-list-row-5 web33-resource"><div><label for="webRecMiembrosNombre">Zona de miembros</label><input id="webRecMiembrosNombre" type="text" maxlength="100"/></div><div><label for="webRecMiembrosEtiqueta">Estado visible</label><input id="webRecMiembrosEtiqueta" type="text" maxlength="80"/><small>Solo cambia el texto, no habilita funciones nuevas.</small></div><div><label for="webRecMiembrosIcono">Icono / ruta de imagen</label><input id="webRecMiembrosIcono" type="text"/><input id="webRecMiembrosArchivo" type="file" accept="image/png,image/jpeg,image/webp" title="Subir icono"/><div id="webRecMiembrosActual" class="web-icon-actual"></div></div><div><label for="webRecMiembrosOrden">Orden</label><input id="webRecMiembrosOrden" type="number" min="1" max="30"/></div><div class="web-toggle-row"><label for="webRecMiembrosActivo">Visible</label><input id="webRecMiembrosActivo" type="checkbox"/></div></div></div>
+<details class="web-advanced"><summary>🎮 Configurar juegos y orden interno de Jugar</summary><div class="web-advanced-body" id="webJuegosLista">
+<div class="campo-ayuda">Aquí puedes cambiar el orden en que aparecen las tarjetas dentro de <b>Recursos → Jugar</b>. La etiqueta puede ser “Nuevo”, “Beta” o quedar vacía.</div>
+</div></details>
+</div></div><div aria-labelledby="web32-tab-equipo" class="web32-panel" data-desc="Equipo creador colaborador fotos perfiles personas Nilton Carlos" hidden id="web32-equipo" role="tabpanel"><div class="editor-bloque"><h2 class="subseccion">Equipo de LSPedia</h2><p class="campo-ayuda">Edita las fichas que aparecen en Diccionario y Vocabulario. La foto anterior se conserva si no eliges otra.</p><div class="web-card web33-persona"><h3>Nilton Fernández G. · Diccionario</h3><div class="web33-perfil-grid"><div><label for="webPerfilNiltonArchivo">Foto de Nilton</label><div class="web-media-actual" id="webPerfilNiltonActual"></div><input id="webPerfilNiltonArchivo" type="file" accept="image/png,image/jpeg,image/webp"/></div><div><label for="webPerfilNiltonNombre">Nombre</label><input id="webPerfilNiltonNombre" maxlength="160" type="text"/><label for="webPerfilNiltonEtiqueta">Etiqueta de la ficha</label><input id="webPerfilNiltonEtiqueta" maxlength="160" type="text"/><label for="webPerfilNiltonCargo">Cargo principal</label><input id="webPerfilNiltonCargo" maxlength="160" type="text"/><label for="webPerfilNiltonDetalle">Segundo cargo</label><input id="webPerfilNiltonDetalle" maxlength="160" type="text"/></div></div></div><div class="web-card web33-persona"><h3>Carlos Díaz · Vocabulario</h3><div class="web33-perfil-grid"><div><label for="webPerfilCarlosArchivo">Foto de Carlos</label><div class="web-media-actual" id="webPerfilCarlosActual"></div><input id="webPerfilCarlosArchivo" type="file" accept="image/png,image/jpeg,image/webp"/></div><div><label for="webPerfilCarlosNombre">Nombre</label><input id="webPerfilCarlosNombre" maxlength="160" type="text"/><label for="webPerfilCarlosEtiqueta">Etiqueta de la ficha</label><input id="webPerfilCarlosEtiqueta" maxlength="160" type="text"/><label for="webPerfilCarlosCargo">Cargo principal</label><input id="webPerfilCarlosCargo" maxlength="160" type="text"/><label for="webPerfilCarlosDetalle">Texto complementario</label><input id="webPerfilCarlosDetalle" maxlength="160" type="text"/><label for="webPerfilCarlosDescripcion">Descripción</label><textarea id="webPerfilCarlosDescripcion" maxlength="1000"></textarea></div></div></div></div></div><div aria-labelledby="web32-tab-contacto" class="web32-panel" data-desc="Redes, pie y participación" hidden="" id="web32-contacto" role="tabpanel"><div class="editor-bloque">
+<h2 class="subseccion">📱 Redes sociales</h2>
+<div class="campo-ayuda">Los cambios se aplican a todos los accesos que usan estas redes en la web.</div>
+<div class="web-grid-2">
+<div><label>TikTok</label><input id="webSocialTiktok" placeholder="https://..." type="url"/></div>
+<div><label>Instagram</label><input id="webSocialInstagram" placeholder="https://..." type="url"/></div>
+<div><label>YouTube</label><input id="webSocialYoutube" placeholder="https://..." type="url"/></div>
+<div><label>Facebook</label><input id="webSocialFacebook" placeholder="https://..." type="url"/></div>
+</div>
+</div><div class="editor-bloque">
+<h2 class="subseccion">☎️ Footer y contacto central</h2>
+<div class="campo-ayuda">Estos datos pueden reutilizarse en distintos botones para evitar cambiar el mismo correo o WhatsApp en varios lugares.</div>
+<div class="web-grid-2">
+<div><label>Correo general</label><input id="webContactoCorreo" placeholder="proyectolspedia@gmail.com" type="email"/></div>
+<div><label>WhatsApp <small>(solo números, con código de país)</small></label><input id="webContactoWhatsapp" placeholder="51928789623" type="text"/></div>
+<div><label>Copyright / derechos</label><input id="webFooterCopyright" type="text"/></div>
+<div><label>Texto del botón legal</label><input id="webFooterLegalTexto" placeholder="Legal y privacidad" type="text"/></div>
+</div>
+<div class="web-toggle-row"><label for="webFooterAnioAutomatico">Actualizar el año del copyright automáticamente</label><input id="webFooterAnioAutomatico" type="checkbox"/></div>
+<h3 class="subseccion" style="margin-top:18px">Visibilidad y orden de redes</h3>
+<div class="web-inline-3">
+<div><label>Orden <small>(coma)</small></label><input id="webSocialOrden" placeholder="tiktok,instagram,youtube,facebook" type="text"/></div>
+<div class="web-toggle-row"><label for="webSocialTiktokVisible">TikTok visible</label><input id="webSocialTiktokVisible" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webSocialInstagramVisible">Instagram visible</label><input id="webSocialInstagramVisible" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webSocialYoutubeVisible">YouTube visible</label><input id="webSocialYoutubeVisible" type="checkbox"/></div>
+<div class="web-toggle-row"><label for="webSocialFacebookVisible">Facebook visible</label><input id="webSocialFacebookVisible" type="checkbox"/></div>
+</div>
+</div><div class="editor-bloque">
+<h2 class="subseccion">💡 Botones de participación y apoyo</h2>
+<div class="campo-ayuda">Edita el nombre, la explicación y el enlace. Si el enlace queda vacío se conserva la acción/modal actual de LSPedia.</div>
+<div class="web-grid-4">
+<div class="web-card web-accion-card">
+<h3>💡 Sugerir palabra</h3>
+<label>Nombre</label><input id="webAccSugerirNombre" type="text"/>
+<label>Contenido</label><textarea id="webAccSugerirContenido"></textarea>
+<label>Enlace</label><input id="webAccSugerirUrl" placeholder="https://... o vacío" type="text"/><label>Icono</label><input id="webAccSugerirIcono" placeholder="💡" type="text"/><div class="web-toggle-row"><label for="webAccSugerirVisible">Visible</label><input id="webAccSugerirVisible" type="checkbox"/></div><div class="web-toggle-row"><label for="webAccSugerirNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccSugerirNuevaPestana" type="checkbox"/></div>
+</div>
+<div class="web-card web-accion-card">
+<h3>💬 Enviar una idea</h3>
+<label>Nombre</label><input id="webAccIdeaNombre" type="text"/>
+<label>Contenido</label><textarea id="webAccIdeaContenido"></textarea>
+<label>Enlace</label><input id="webAccIdeaUrl" placeholder="https://... o vacío" type="text"/><label>Icono</label><input id="webAccIdeaIcono" placeholder="💬" type="text"/><div class="web-toggle-row"><label for="webAccIdeaVisible">Visible</label><input id="webAccIdeaVisible" type="checkbox"/></div><div class="web-toggle-row"><label for="webAccIdeaNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccIdeaNuevaPestana" type="checkbox"/></div>
+</div>
+<div class="web-card web-accion-card">
+<h3>❤️ Apoyar LSPedia</h3>
+<label>Nombre</label><input id="webAccApoyarNombre" type="text"/>
+<label>Contenido</label><textarea id="webAccApoyarContenido"></textarea>
+<label>Enlace</label><input id="webAccApoyarUrl" placeholder="https://... o vacío" type="text"/><label>Icono</label><input id="webAccApoyarIcono" placeholder="❤️" type="text"/><div class="web-toggle-row"><label for="webAccApoyarVisible">Visible</label><input id="webAccApoyarVisible" type="checkbox"/></div><div class="web-toggle-row"><label for="webAccApoyarNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccApoyarNuevaPestana" type="checkbox"/></div>
+</div>
+<div class="web-card web-accion-card">
+<h3>🎤 Contratar un intérprete</h3>
+<label>Nombre</label><input id="webAccInterpreteNombre" type="text"/>
+<label>Contenido</label><textarea id="webAccInterpreteContenido"></textarea>
+<label>Enlace</label><input id="webAccInterpreteUrl" placeholder="https://... o vacío" type="text"/><label>Icono</label><input id="webAccInterpreteIcono" placeholder="🎤" type="text"/><div class="web-toggle-row"><label for="webAccInterpreteVisible">Visible</label><input id="webAccInterpreteVisible" type="checkbox"/></div><div class="web-toggle-row"><label for="webAccInterpreteNuevaPestana">Abrir enlace en nueva pestaña</label><input id="webAccInterpreteNuevaPestana" type="checkbox"/></div>
+</div>
+</div>
+</div></div><div aria-labelledby="web32-tab-nosotros" class="web32-panel" data-desc="Video y contenido" hidden="" id="web32-nosotros" role="tabpanel"><div class="editor-bloque">
+<h2 class="subseccion">🤟 Sobre nosotros</h2>
+<div class="web-grid-2"><div><label>Título principal</label><input id="webNosotrosTitulo" placeholder="Sobre nosotros" type="text"/></div><div class="web-toggle-row"><label for="webNosotrosVisible">Mostrar sección</label><input id="webNosotrosVisible" type="checkbox"/></div></div>
+<label>Video de YouTube</label>
+<input id="webNosotrosVideo" placeholder="https://youtu.be/... o ID" type="text"/>
+<div class="campo-ayuda">Puedes cambiar el video sin modificar los controles del reproductor.</div>
+<h3 class="subseccion" style="margin-top:20px">Contenido del texto</h3>
+<div class="campo-ayuda">Cada bloque puede estar sincronizado con un segundo del video. Escribe párrafos separados por una línea en blanco.</div>
+<div id="webAboutSections"></div>
+<button class="web-about-add" onclick="agregarSeccionSobreNosotrosWeb()" type="button">＋ Agregar otro bloque de texto</button>
+</div></div><div aria-labelledby="web32-tab-seo" class="web32-panel" data-desc="Buscadores y legal" hidden="" id="web32-seo" role="tabpanel"><div class="editor-bloque">
+<h2 class="subseccion">🔎 SEO y vista previa al compartir</h2>
+<div class="web-grid-2">
+<div><label>Título principal para Google</label><input id="webSeoTitulo" maxlength="70" type="text"/></div>
+<div><label>Nombre del sitio</label><input id="webSeoSitio" maxlength="70" type="text"/></div>
+</div>
+<label>Descripción para buscadores</label><textarea id="webSeoDescripcion" maxlength="180"></textarea>
+<label>Nueva imagen para compartir <small>(opcional)</small></label><div class="web-media-actual" id="webSeoImagenActual"></div><input accept="image/*" id="webSeoImagen" type="file"/>
+</div><div class="editor-bloque">
+<h2 class="subseccion">🛡️ Legal y privacidad</h2>
+<div class="campo-ayuda">
         Edita el contenido de <b>Legal y privacidad</b> sin tocar licencia.html. Los textos se guardan en
         <code>data/web-config.json</code>. Usa una línea que empiece con <b>-</b> para crear una viñeta.
       </div>
-      <div class="web-grid-2">
-        <div>
-          <label>Responsable / administrador</label>
-          <input id="webLegalResponsable" type="text" placeholder="Nilton L. F. G.">
-        </div>
-        <div>
-          <label>Correo para privacidad</label>
-          <input id="webLegalCorreo" type="email" placeholder="proyectolspedia@gmail.com">
-        </div>
-      </div>
-      <label>Introducción</label>
-      <textarea id="webLegalIntro" placeholder="Explica de forma breve qué encontrará el usuario en esta sección."></textarea>
-      <h3 class="subseccion" style="margin-top:20px">Contenido legal</h3>
-      <div id="webLegalSections"></div>
-      <div class="nota" style="margin-top:14px">
+<div class="web-grid-2">
+<div>
+<label>Responsable / administrador</label>
+<input id="webLegalResponsable" placeholder="Nilton L. F. G." type="text"/>
+</div>
+<div>
+<label>Correo para privacidad</label>
+<input id="webLegalCorreo" placeholder="proyectolspedia@gmail.com" type="email"/>
+</div>
+</div>
+<label>Introducción</label>
+<textarea id="webLegalIntro" placeholder="Explica de forma breve qué encontrará el usuario en esta sección."></textarea>
+<h3 class="subseccion" style="margin-top:20px">Contenido legal</h3>
+<div id="webLegalSections"></div>
+<div class="nota" style="margin-top:14px">
         💡 Recomendación: conserva textos claros y específicos. Si cambias la forma en que LSPedia recopila datos,
         revisa también estos apartados.
       </div>
-    </div>
+</div></div><div aria-labelledby="web32-tab-avanzado" class="web32-panel" data-desc="Instalación y mantenimiento" hidden="" id="web32-avanzado" role="tabpanel"><details class="web-advanced">
+<summary>⚙️ Configuración avanzada</summary>
+<div class="web-advanced-body">
+<div class="web-grid-2">
+<div class="web-card">
+<h3>📲 Instalación PWA</h3>
+<div class="web-toggle-row"><label for="webPwaActivo">Mostrar invitación para instalar</label><input id="webPwaActivo" type="checkbox"/></div>
+<label>Título</label><input id="webPwaTitulo" placeholder="Instalar LSPedia" type="text"/>
+<label>Subtítulo</label><input id="webPwaSubtitulo" placeholder="Usar como app" type="text"/>
+<label>Ayuda manual</label><textarea id="webPwaAyuda"></textarea>
+</div>
+<div class="web-card web-danger-box">
+<h3>🚧 Modo mantenimiento</h3>
+<label>Estado</label><select id="webMantenimientoModo"><option value="normal">Web normal</option><option value="parcial">Aviso de mantenimiento</option><option value="total">Mantenimiento total</option></select>
+<label>Título</label><input id="webMantenimientoTitulo" placeholder="Estamos mejorando LSPedia" type="text"/>
+<label>Mensaje</label><textarea id="webMantenimientoMensaje"></textarea>
+</div>
+</div>
+<div class="web-grid-2" style="margin-top:12px">
+<div class="web-card">
+<h3>🧪 Funciones experimentales</h3>
+<div class="web-toggle-row"><label for="webExpSenasIA">Buscador por señas IA</label><input id="webExpSenasIA" type="checkbox"/></div>
+<label>Etiqueta</label><input id="webExpSenasIABadge" placeholder="Beta" type="text"/>
+</div>
 
-    <div class="web-save-bar" id="webSaveBarV283">
-      <div class="web-save-main-v283">
-        <button id="btnGuardarWeb" type="button" class="publicar web-save-primary-v283" onclick="guardarConfiguracionWebPublicador()">💾 Guardar cambios de la WEB</button>
-        <button id="btnWebMasAccionesV283" type="button" class="accion-secundaria web-save-more-btn-v283" onclick="alternarMasAccionesWebV283(event)" aria-expanded="false" aria-controls="webSaveMoreMenuV283">••• Más acciones</button>
-        <div id="webSaveMoreMenuV283" class="web-save-more-menu-v283" role="menu" aria-hidden="true">
-          <button type="button" class="web-save-menu-item-v283" role="menuitem" onclick="cerrarMasAccionesWebV283();vistaPreviaWebPublicador26()">👁️ <span><b>Revisar cambios</b><small>Resumen antes de guardar</small></span></button>
-          <button id="btnRestaurarWeb" type="button" class="web-save-menu-item-v283" role="menuitem" onclick="cerrarMasAccionesWebV283();restaurarWebAnteriorPublicador26()">↶ <span><b>Restaurar versión anterior</b><small>Volver al último respaldo</small></span></button>
-          <button id="btnSaludWeb28" type="button" class="web-save-menu-item-v283" role="menuitem" onclick="cerrarMasAccionesWebV283();verificarSaludWebPublicador28()">🩺 <span><b>Comprobar salud WEB</b><small>Verificar configuración y módulos</small></span></button>
-        </div>
-      </div>
-      <div id="webConfigEstado" class="estado web-config-estado" aria-live="polite"></div>
-    </div>
-  </section>
+</div>
+</div>
+</details></div></div><div class="web-save-bar" id="webSaveBarV283"><div hidden="" id="web32Progress" role="status"><progress aria-label="Progreso de guardado WEB" max="100" value="0"></progress><span></span></div>
+<div class="web-save-main-v283">
+<button class="publicar web-save-primary-v283" id="btnGuardarWeb" onclick="guardarConfiguracionWebPublicador()" type="button">💾 Guardar cambios de la WEB</button>
+<button aria-controls="webSaveMoreMenuV283" aria-expanded="false" class="accion-secundaria web-save-more-btn-v283" id="btnWebMasAccionesV283" onclick="alternarMasAccionesWebV283(event)" type="button">••• Más acciones</button>
+<div aria-hidden="true" class="web-save-more-menu-v283" id="webSaveMoreMenuV283" role="menu">
+<button class="web-save-menu-item-v283" onclick="cerrarMasAccionesWebV283();vistaPreviaWebPublicador26()" role="menuitem" type="button">👁️ <span><b>Revisar cambios</b><small>Resumen antes de guardar</small></span></button>
+<button class="web-save-menu-item-v283" id="btnRestaurarWeb" onclick="cerrarMasAccionesWebV283();restaurarWebAnteriorPublicador26()" role="menuitem" type="button">↶ <span><b>Restaurar versión anterior</b><small>Volver al último respaldo</small></span></button>
+<button class="web-save-menu-item-v283" id="btnSaludWeb28" onclick="cerrarMasAccionesWebV283();verificarSaludWebPublicador28()" role="menuitem" type="button">🩺 <span><b>Comprobar salud WEB</b><small>Verificar configuración y módulos</small></span></button>
+</div>
+</div>
+<div aria-live="polite" class="estado web-config-estado" id="webConfigEstado"></div>
+</div></section>
 
   <!-- =======================================================
        PUBLICADOR 22 — CENTRO DE CONTROL
@@ -3756,22 +3757,55 @@ let solicitudesCategoria = { diccionario: 0, vocabulario: 0 };
    CARGAR DATOS EXISTENTES
    ============================================================ */
 
-google.script.run
-  .withSuccessHandler(cargarDatos)
-  .withFailureHandler(function(error) {
-    mostrarEstado(
-      'error',
-      '❌ No pude cargar los datos: ' +
-      error.message
-    );
-  })
-  .obtenerDatosPublicadorLigero26();
+// Apps Script a veces falla en el primer arranque ("servidor no disponible",
+// tiempo de espera). Se reintenta solo hasta 3 veces antes de mostrar el error.
+function iniciarCargaPublicador(intento) {
+  intento = intento || 1;
+
+  if (intento === 1) {
+    ['dicCategoria', 'vocCategoria'].forEach(function(id) {
+      const campo = document.getElementById(id);
+      if (campo && campo.options.length <= 1) campo.innerHTML = '<option value="">Cargando categorías...</option>';
+    });
+  }
+
+  google.script.run
+    .withSuccessHandler(cargarDatos)
+    .withFailureHandler(function(error) {
+      const mensaje = (error && error.message) ? error.message : String(error || 'Error desconocido');
+
+      if (intento < 3) {
+        mostrarEstado(
+          'cargando',
+          '⏳ El servidor tardó en responder. Reintentando (' + (intento + 1) + ' de 3)…'
+        );
+        setTimeout(function() { iniciarCargaPublicador(intento + 1); }, 1500 * intento);
+        return;
+      }
+
+      mostrarEstado(
+        'error',
+        '❌ No pude cargar las categorías y los datos: ' + mensaje +
+        ' <button type="button" onclick="iniciarCargaPublicador(1)" style="width:auto;margin-left:6px;padding:6px 14px;min-height:0">Reintentar</button>'
+      );
+      ['dicCategoria', 'vocCategoria'].forEach(function(id) {
+        const campo = document.getElementById(id);
+        if (campo) campo.innerHTML = '<option value="">⚠️ No cargaron — pulsa «Reintentar» arriba</option>';
+      });
+    })
+    .obtenerDatosPublicadorLigero26();
+}
+
+iniciarCargaPublicador(1);
 
 
 
 function cargarDatos(datos) {
 
-  datosPublicadorCache = datos || {};
+  // Corrección: las recargas no deben borrar el nivel elegido.
+  const nivelAnterior = document.getElementById('vocNivel').value;
+  datos = datos || {};
+  datosPublicadorCache = datos;
 
   llenarCategorias(
     'dicCategoria',
@@ -3802,7 +3836,9 @@ function cargarDatos(datos) {
 
       nivel.appendChild(option);
     });
-
+  if (Array.from(nivel.options).some(function(o) { return o.value === nivelAnterior; })) {
+    nivel.value = nivelAnterior;
+  }
 
   cargarEditorContenido();
   cargarCategoriasBorradorPublicador();
@@ -3811,6 +3847,7 @@ function cargarDatos(datos) {
   cargarEditorEliminar();
   activarAsistenteCategorias();
   cargarTaxonomiaPublicador23();
+  actualizarEstadoPrevioPublicacion();
 }
 
 
@@ -4033,6 +4070,7 @@ function usarCategoriaSugerida(tipo, categoria) {
   if (encontrada) {
     refs.categoria.value = encontrada.value;
     if (refs.bloqueNueva) refs.bloqueNueva.classList.add('oculto');
+    refs.categoria.dispatchEvent(new Event('change', {bubbles:true}));
   } else {
     crearCategoriaSugerida(tipo, categoria);
   }
@@ -4047,6 +4085,7 @@ function crearCategoriaSugerida(tipo, categoria) {
   refs.campoNueva.value = String(categoria || '').trim();
   if (refs.bloqueNueva) refs.bloqueNueva.classList.remove('oculto');
   refs.campoNueva.focus();
+  refs.categoria.dispatchEvent(new Event('change', {bubbles:true}));
 }
 
 
@@ -4059,6 +4098,7 @@ function llenarCategorias(id, categorias) {
   const select =
     document.getElementById(id);
 
+  const anterior = select.value;
   select.innerHTML =
     '<option value="">Seleccionar categoría...</option>';
 
@@ -4082,6 +4122,10 @@ function llenarCategorias(id, categorias) {
   nueva.textContent = '➕ Nueva categoría';
 
   select.appendChild(nueva);
+  if (Array.from(select.options).some(function(o) { return o.value === anterior; })) {
+    select.value = anterior;
+  }
+  mostrarNuevaCategoria(select, id === 'dicCategoria' ? 'dicNuevaCategoria' : 'vocNuevaCategoria');
 }
 
 
@@ -7103,14 +7147,16 @@ async function publicar() {
     }
 
 
+    datos.progresoId31 = window.LSPProgreso31.iniciar();
+
     google.script.run
 
       .withSuccessHandler(
-        publicacionCorrecta
+        function(r){ window.LSPProgreso31.detener(); if(!r||r.ok!==true){publicacionFallida(new Error('El servidor no confirmó el guardado.'));return;} publicacionCorrecta(r); }
       )
 
       .withFailureHandler(
-        publicacionFallida
+        function(e){ window.LSPProgreso31.detener(); publicacionFallida(e); }
       )
 
       .publicarContenidoLSPedia(
@@ -7119,6 +7165,7 @@ async function publicar() {
 
 
   } catch (error) {
+    if(window.LSPProgreso31)window.LSPProgreso31.detener();
 
     publicacionFallida(
       error
@@ -7341,10 +7388,9 @@ function publicacionCorrecta(
   }
 
 
-  mostrarEstado(
-    'ok',
-    mensaje
-  );
+  if(resultado.sincronizacion && resultado.sincronizacion.ok === false){
+    mostrarEstado('error','⚠️ Guardado en Sheets, pero falta sincronizar. No vuelvas a crear la ficha. Usa Sincronizar todo.<br><br>'+mensaje.replace(encabezado,''));
+  } else { mostrarEstado('ok', mensaje); }
 }
 
 
@@ -7656,7 +7702,10 @@ function activarAutoguardadoPublicador() {
   ['diccionario','vocabulario','alfabetizacion'].forEach(function(idSeccion) {
     const seccion = document.getElementById(idSeccion);
     if (!seccion) return;
-    seccion.addEventListener('input', programarGuardadoBorrador, true);
+    seccion.addEventListener('input', function() {
+      programarGuardadoBorrador();
+      actualizarEstadoPrevioPublicacion();
+    }, true);
     seccion.addEventListener('change', function(evento) {
       if (evento.target && evento.target.type !== 'file') programarGuardadoBorrador();
       actualizarEstadoPrevioPublicacion();
@@ -7685,6 +7734,7 @@ function crearEstadoPrevioItem(texto, estado) {
   return '<div class="estado-previo-item ' + (estado || '') + '">' + escaparHtmlPublicador(texto) + '</div>';
 }
 
+var firmaEstadoPrevioPublicador = '';
 function actualizarEstadoPrevioPublicacion() {
   const contenedor = document.getElementById('estadoPrevioPublicacion');
   const grid = document.getElementById('estadoPrevioGrid');
@@ -7735,6 +7785,13 @@ function actualizarEstadoPrevioPublicacion() {
   }
 
   grid.innerHTML = items.join('');
+  const firma = JSON.stringify(payloadPreflightPublicador22());
+  if (firmaEstadoPrevioPublicador !== firma) {
+    const revision = document.getElementById('preflightServidorPublicador22');
+    if (revision) revision.innerHTML = '';
+    firmaEstadoPrevioPublicador = firma;
+  }
+  if (typeof window.p26ActualizarEstado === 'function') window.p26ActualizarEstado();
 }
 
 function imagenPreviewActualPorTipo(tipo) {
@@ -8152,6 +8209,7 @@ publicacionCorrecta = function(resultado) {
 
 const _publicacionFallidaPublicador20 = publicacionFallida;
 publicacionFallida = function(error) {
+  if (typeof window.p26FinalizarProgreso === 'function') window.p26FinalizarProgreso(false);
   _publicacionFallidaPublicador20(error);
   PUBLICADOR_CAMBIOS_SIN_GUARDAR = true;
 };
@@ -8740,10 +8798,11 @@ abrirVistaPreviaPublicacion = function() {
 // Amplía la respuesta de publicación con verificación real del JSON y dashboard.
 const _publicacionCorrectaPublicador21 = publicacionCorrecta;
 publicacionCorrecta = function(resultado) {
+  if (typeof window.p26FinalizarProgreso === 'function') window.p26FinalizarProgreso(true, resultado);
   _publicacionCorrectaPublicador21(resultado);
   verificarPublicacionPostPublicador22(resultado || null);
   cargarDashboardPublicador22(false);
-  if (typeof p26Progreso === 'function') { p26Progreso(100, '✅ Guardado. Verificando datos publicados...'); setTimeout(function(){p26Progreso(0,'',true);},1800); }
+  actualizarEstadoPrevioPublicacion();
 };
 
 // Si se entra al centro de control mediante la navegación, carga sus datos.
@@ -8908,12 +8967,11 @@ setTimeout(function() {
 
 
 <script id="publicadorWebAdminJs">
+var WEB_CONFIG_CACHE = null;
+var WEB_CONFIG_CARGANDO = false;
+var WEB_CONFIG_CARGADA = false;
 (function(){
   'use strict';
-
-  var WEB_CONFIG_CACHE = null;
-  var WEB_CONFIG_CARGANDO = false;
-  var WEB_CONFIG_CARGADA = false;
 
   function webValor(id, valor) {
     var el = document.getElementById(id);
@@ -9174,7 +9232,7 @@ setTimeout(function() {
   var WEB_JUEGOS_DEF = [
     ['adivina','Adivina qué soy','Mira las señas y mueve el celular','🎭',1],
     ['caras','Caras y gestos','Mira, expresa y adivina','😀',2],
-    ['chat','Chat en Español','Conversa, escribe y mejora','💬',3],
+    ['sopa','Sopa de Señas','Encuentra palabras por temas','',3],
     ['completar','Completar la palabra','Lleva la letra al espacio','🔤',4],
     ['unir','Unir con flechas','Arrastra y conecta','🔗',5],
     ['quiz','Quiz','Mira, piensa y elige','❓',6],
@@ -9200,9 +9258,14 @@ setTimeout(function() {
         '<div><label>Orden</label><input class="web-juego-orden" type="number" min="1" max="30"><div class="web-helper-text">Menor número = aparece antes.</div></div>'+
         '<div><label>Etiqueta</label><input class="web-juego-badge" type="text" placeholder="Nuevo / Beta"><div class="web-toggle-row"><label>Activo</label><input class="web-juego-activo" type="checkbox"></div></div>';
       cont.appendChild(row);
+      row.querySelectorAll('input').forEach(function(el){
+        el.id = 'webJuego_' + k + '_' + el.className;
+        const label = el.previousElementSibling;
+        if (label && label.tagName === 'LABEL') label.htmlFor = el.id;
+      });
       row.querySelector('.web-juego-nombre').value=j.nombre||def[1];
       row.querySelector('.web-juego-desc').value=j.descripcion||def[2];
-      row.querySelector('.web-juego-icono').value=j.icono||def[3];
+      row.querySelector('.web-juego-icono').value=j.icono==null?def[3]:j.icono;
       row.querySelector('.web-juego-orden').value=Number(j.orden||def[4]);
       row.querySelector('.web-juego-badge').value=j.etiqueta||'';
       row.querySelector('.web-juego-activo').checked=j.activo!==false;
@@ -9234,21 +9297,30 @@ setTimeout(function() {
     return out;
   }
 
+  var WEB33_PERFILES = {"nilton":{"nombre":"Nilton Fernández G.","etiqueta":"Creador de LSPedia","cargo":"Intérprete y traductor de LSP","detalle":"Creador audiovisual y vibecoder","foto":"assets/nilton-fernandez-lsp.jpg"},"carlos":{"nombre":"Carlos Díaz","etiqueta":"COLABORADOR","cargo":"Modelo lingüístico de LSP","detalle":"· Persona sorda","descripcion":"Su experiencia y conocimiento de la comunidad sorda enriquecen el contenido de LSPedia.","foto":"/assets/carlos-diaz-lsp.jpg"}};
+  var WEB33_RECURSOS = {"chat":{"nombre":"Chat en Español","descripcion":"Conversa y escribe","icono":"img/categorias/chat_espanol.webp","orden":1,"activo":true},"libros":{"nombre":"Libros digitales","descripcion":"Lee libros en pantalla","icono":"img/categorias/libros_digitales.webp","orden":5,"activo":true},"senasvoz":{"nombre":"Señas a texto y voz","descripcion":"Convierte señas en texto y voz","icono":"","orden":6,"activo":true,"etiqueta":"Próximamente"},"miembros":{"nombre":"Zona de miembros","icono":"","orden":7,"activo":true,"etiqueta":"Próximamente"}};
+  function web33Load(cfg){
+    Object.keys(WEB33_PERFILES).forEach(function(k){var d=WEB33_PERFILES[k],s='webPerfil'+k.charAt(0).toUpperCase()+k.slice(1),v=cfgGet(cfg,['perfiles',k],{})||{};Object.keys(d).forEach(function(f){if(f!=='foto')webValor(s+f.charAt(0).toUpperCase()+f.slice(1),v[f]==null?d[f]:v[f]);});webMostrarMediaActual(s+'Actual',v.foto||d.foto);});
+    Object.keys(WEB33_RECURSOS).forEach(function(k){var d=WEB33_RECURSOS[k],s='webRec'+k.charAt(0).toUpperCase()+k.slice(1),v=cfgGet(cfg,['recursosExtra',k],{})||{};var names={nombre:'Nombre',descripcion:'Desc',etiqueta:'Etiqueta',icono:'Icono',orden:'Orden'};Object.keys(names).forEach(function(f){if(f in d)webValor(s+names[f],v[f]==null?d[f]:v[f]);});webCheck(s+'Activo',v.activo!==false);webMostrarIconoActual(s+'Actual',v.icono==null?d.icono:v.icono);});
+  }
+  function web33Collect(cfg){cfg.perfiles={};cfg.recursosExtra={};Object.keys(WEB33_PERFILES).forEach(function(k){var s='webPerfil'+k.charAt(0).toUpperCase()+k.slice(1),d=WEB33_PERFILES[k],v={};Object.keys(d).forEach(function(f){if(f!=='foto')v[f]=webTexto(s+f.charAt(0).toUpperCase()+f.slice(1));});cfg.perfiles[k]=v;});Object.keys(WEB33_RECURSOS).forEach(function(k){var s='webRec'+k.charAt(0).toUpperCase()+k.slice(1),d=WEB33_RECURSOS[k],v={nombre:webTexto(s+'Nombre'),icono:webTexto(s+'Icono'),orden:webNumero(s+'Orden',d.orden),activo:webBool(s+'Activo')};if('descripcion'in d)v.descripcion=webTexto(s+'Desc');if('etiqueta'in d)v.etiqueta=webTexto(s+'Etiqueta');cfg.recursosExtra[k]=v;});}
+  async function web33Files(archivos){for(var k of Object.keys(WEB33_PERFILES)){archivos['perfil_'+k]=await archivoWeb('webPerfil'+k.charAt(0).toUpperCase()+k.slice(1)+'Archivo',6);}for(var k of Object.keys(WEB33_RECURSOS)){archivos['recurso_'+k]=await archivoWeb('webRec'+k.charAt(0).toUpperCase()+k.slice(1)+'Archivo',6);}}
   function pintarConfiguracionWebPublicador(cfg) {
     cfg = cfg || {};
     WEB_CONFIG_CACHE = cfg;
+    web33Load(cfg);
     webMostrarMediaActual('webLogoActual', cfgGet(cfg,['header','logo'],''));
     webMostrarMediaActual('webLogoOscuroActual', cfgGet(cfg,['header','logoOscuro'],''));
     webValor('webMenuDicTexto', cfgGet(cfg,['header','menu','diccionario','texto'],'Diccionario'));
     webValor('webMenuVocTexto', cfgGet(cfg,['header','menu','vocabulario','texto'],'Vocabulario'));
-    webValor('webMenuHerTexto', cfgGet(cfg,['header','menu','herramientas','texto'],'Herramientas'));
+    webValor('webMenuHerTexto', cfgGet(cfg,['header','menu','herramientas','texto'],'Recursos'));
     webValor('webMenuNosTexto', cfgGet(cfg,['header','menu','nosotros','texto'],'Sobre Nosotros'));
     webMostrarMediaActual('webMenuDicIconoActual', cfgGet(cfg,['header','menu','diccionario','icono'],''));
     webMostrarMediaActual('webMenuVocIconoActual', cfgGet(cfg,['header','menu','vocabulario','icono'],''));
     webMostrarMediaActual('webMenuHerIconoActual', cfgGet(cfg,['header','menu','herramientas','icono'],''));
     webMostrarMediaActual('webMenuNosIconoActual', cfgGet(cfg,['header','menu','nosotros','icono'],''));
 
-    webValor('webDicTitulo', cfgGet(cfg,['heroes','diccionario','titulo'],'Diccionario de Lengua de Señas Peruana (LSP) y Español'));
+    webValor('webDicTitulo', cfgGet(cfg,['heroes','diccionario','titulo'],'Diccionario visual de español con apoyo en Lengua de Señas Peruana (LSP)'));
     webValor('webDicSubtitulo', cfgGet(cfg,['heroes','diccionario','subtitulo'],'Diccionario visual de español con apoyo en Lengua de Señas Peruana.\nSu función es facilitar la comprensión de palabras y significados.\nNo es un curso, ni enseñamos LSP.'));
     webValor('webVocTitulo', cfgGet(cfg,['heroes','vocabulario','titulo'],'Vocabulario de Lengua de Señas Peruana (LSP)'));
     webValor('webVocSubtitulo', cfgGet(cfg,['heroes','vocabulario','subtitulo'],'Las palabras en español sirven como referencia para facilitar las búsquedas.\nLas señas representan conceptos, no solo palabras.\nLas variantes regionales enriquecen la Lengua de señas.\nEl aprendizaje también requiere contacto con personas sordas.'));
@@ -9305,7 +9377,7 @@ setTimeout(function() {
     webCheck('webNovedadesActivo',cfgGet(cfg,['novedades','activo'],false)); webValor('webNovedadesTitulo',cfgGet(cfg,['novedades','titulo'],'Lo nuevo en LSPedia'));
     var nov=cfgGet(cfg,['novedades','items'],[])||[]; for(var ni=1;ni<=3;ni++){var nx=nov[ni-1]||{};webValor('webNovedad'+ni+'Titulo',nx.titulo||'');webValor('webNovedad'+ni+'Texto',nx.texto||'');webValor('webNovedad'+ni+'Url',nx.url||'');}
 
-    var ht={alfabeto:['Alfabeto y números','Mira, reconoce y practica letras y números','🔤',1],jugar:['Jugar','Aprende tocando, ordenando y resolviendo','🎮',2],subtitulos:['Subtítulos','Convierte la voz en texto en tiempo real','CC',3]};
+    var ht={alfabeto:['Alfabeto y números','Practica letras y números','🔤',1],jugar:['Jugar','Aprende jugando y resolviendo','🎮',2],subtitulos:['Subtítulos','Convierte la voz en texto','CC',3]};
     Object.keys(ht).forEach(function(k){var cap=k.charAt(0).toUpperCase()+k.slice(1),d=ht[k],iconoActual=cfgGet(cfg,['herramientas',k,'icono'],d[2]);webValor('webHer'+cap+'Nombre',cfgGet(cfg,['herramientas',k,'nombre'],d[0]));webValor('webHer'+cap+'Desc',cfgGet(cfg,['herramientas',k,'descripcion'],d[1]));webValor('webHer'+cap+'Icono',iconoActual);webValor('webHer'+cap+'Orden',cfgGet(cfg,['herramientas',k,'orden'],d[3]));webCheck('webHer'+cap+'Activo',cfgGet(cfg,['herramientas',k,'activo'],true));webMostrarIconoActual('webHer'+cap+'Actual', iconoActual);});
     renderJuegosWeb(cfg);
     ['Dic','Voc'].forEach(function(pref){
@@ -9330,21 +9402,29 @@ setTimeout(function() {
     if(window.WebTextoEditor)window.WebTextoEditor.load(cfg);
   }
 
+  window.pintarConfiguracionWebPublicador = pintarConfiguracionWebPublicador;
   window.cargarConfiguracionWebPublicador = function(forzar) {
     if (WEB_CONFIG_CARGANDO) return;
     if (WEB_CONFIG_CARGADA && !forzar) return; // Conserva las ediciones al cambiar de sección.
     WEB_CONFIG_CARGANDO = true;
+    if(window.Web32)Web32.sync();
     var estado = document.getElementById('webConfigEstado');
     if (estado) { estado.className='estado cargando web-config-estado'; estado.textContent='⏳ Cargando configuración de la web...'; }
     google.script.run
       .withSuccessHandler(function(resultado){
         WEB_CONFIG_CARGANDO = false;
-        WEB_CONFIG_CARGADA = true;
-        pintarConfiguracionWebPublicador((resultado && resultado.config) || resultado || {});
-        if (estado) { estado.className='estado ok web-config-estado'; estado.textContent='✅ Configuración cargada. Puedes editar y guardar.'; }
+        try {
+          if(!resultado || resultado.ok!==true || !resultado.config || typeof resultado.config!=='object') throw new Error('No se recibió una configuración válida.');
+          pintarConfiguracionWebPublicador(resultado.config);
+          WEB_CONFIG_CARGADA = true;
+          if (estado) { estado.className='estado ok web-config-estado'; estado.textContent='✅ Configuración cargada. Puedes editar y guardar.'; }
+        } catch(error) { WEB_CONFIG_CARGADA=false; if(estado){estado.className='estado error web-config-estado';estado.textContent='❌ '+error.message;} }
+        if(window.Web32)Web32.sync();
       })
       .withFailureHandler(function(error){
         WEB_CONFIG_CARGANDO = false;
+        WEB_CONFIG_CARGADA = false;
+        if(window.Web32)Web32.sync();
         if (estado) { estado.className='estado error web-config-estado'; estado.textContent='❌ ' + (error && error.message ? error.message : String(error)); }
       })
       .obtenerConfiguracionWebLSPedia(payloadAutorizacionEditor());
@@ -9363,8 +9443,11 @@ setTimeout(function() {
       if (estado) { estado.className='estado cargando web-config-estado'; estado.textContent='⏳ Ya hay un guardado WEB en curso. Espera a que termine.'; }
       return;
     }
+    if(!WEB_CONFIG_CARGADA||WEB_CONFIG_CARGANDO||window.__WEB32_RESTAURANDO)return;
     window.__PUBLICADOR_WEB_GUARDANDO_V28 = true;
     try {
+      if(window.Panel30)Panel30.begin('web');
+      if(window.Web32)Web32.stage(0,'Preparando archivos y configuración…');
       boton.disabled = true;
       boton.textContent = '⏳ Guardando cambios WEB...';
       if (estado) { estado.className='estado cargando web-config-estado'; estado.textContent='Subiendo recursos y actualizando data/web-config.json...'; }
@@ -9382,6 +9465,7 @@ setTimeout(function() {
         avatarVocabulario: await archivoWeb('webVocAvatar', 10),
         seoImagen: await archivoWeb('webSeoImagen', 8)
       };
+      await web33Files(archivos);
       var filasJuego=Array.from(document.querySelectorAll('#webJuegosLista .web-juego-row'));
       for(var jf=0;jf<filasJuego.length;jf++){var jr=filasJuego[jf],ji=jr.querySelector('.web-juego-archivo');if(ji&&ji.files&&ji.files.length)archivos['juego_'+jr.dataset.juego]=await archivoAPayload(ji,false,6);}
       var novedades=[]; for(var ni=1;ni<=3;ni++){var nt=webTexto('webNovedad'+ni+'Titulo'),nx=webTexto('webNovedad'+ni+'Texto'),nu=webTexto('webNovedad'+ni+'Url');if(nt||nx||nu)novedades.push({titulo:nt,texto:nx,url:nu});}
@@ -9420,25 +9504,30 @@ setTimeout(function() {
         legal:{ responsable:webTexto('webLegalResponsable'), correo:webTexto('webLegalCorreo'), intro:webTexto('webLegalIntro'), secciones:leerSeccionesLegalWeb() }
       };
       var auth = payloadAutorizacionEditor();
+      web33Collect(cfg);
       if(window.WebTextoEditor)cfg.textoEnriquecido=window.WebTextoEditor.collect();
-      if(window.Panel30)Panel30.begin('web');
+      if(window.Web32)Web32.stage(null,'Archivos preparados. GitHub está guardando y verificando la configuración…');
       google.script.run
         .withSuccessHandler(function(resultado){
           window.__PUBLICADOR_WEB_GUARDANDO_V28=false;
           boton.disabled=false; boton.textContent='💾 Guardar cambios de la WEB';
-          if(window.Panel30){Panel30.clear('web');Panel30.publication(resultado||{},'web');}
-          WEB_CONFIG_CARGADA=true; WEB_CONFIG_CACHE=(resultado && resultado.config) || cfg;
+          if(!resultado||resultado.ok!==true||resultado.verificado!==true||!resultado.config){if(window.Panel30)Panel30.finish('web');if(window.Web32)Web32.fail();if(estado){estado.className='estado error web-config-estado';estado.textContent='No se confirmó el guardado. Comprueba la WEB antes de reintentar.';}return;}
+          WEB_CONFIG_CARGADA=true; WEB_CONFIG_CACHE=resultado.config;
+          if(window.Panel30)Panel30.clear('web');
           pintarConfiguracionWebPublicador(WEB_CONFIG_CACHE);
+          if(window.Panel30)Panel30.publication(resultado,'web');
+          if(window.Web32)Web32.stage(100,'Configuración guardada y verificada en GitHub.');
           if (estado) { estado.className='estado ok web-config-estado'; estado.innerHTML=(resultado&&resultado.verificado?'✅ <b>WEB actualizada y verificada.</b>':'✅ <b>WEB actualizada.</b>')+' Revisión: '+escaparHtmlPublicador((resultado&&resultado.revision)||'sin dato')+'.'; }
           if (typeof decisionPublicador26 === 'function') {
             decisionPublicador26({icono:'✅',titulo:'WEB actualizada',subtitulo:'Los cambios ya están en GitHub/develop',texto:'La configuración se guardó correctamente. Puedes abrir LSPedia y verificar el resultado.',items:[{tipo:'ok',texto:(resultado&&resultado.verificado)?'data/web-config.json fue escrito y releído correctamente.':'data/web-config.json actualizado.'},{tipo:'ok',texto:'Se guardó un respaldo antes de reemplazar la configuración activa.'},{tipo:'ok',texto:'Si LSPedia ya estaba abierta, recarga la página para ver el cambio.'}],botones:[{id:'cerrar',texto:'Seguir editando'},{id:'abrir',texto:'Abrir LSPedia',clase:'primario'}]}).then(function(r){if(r==='abrir')window.open('https://lspedia.site/?web='+Date.now(),'_blank','noopener,noreferrer');});
           }
-          ['webLogoArchivo','webLogoOscuroArchivo','webHerAlfabetoArchivo','webHerJugarArchivo','webHerSubtitulosArchivo','webMenuDicIcono','webMenuVocIcono','webMenuHerIcono','webMenuNosIcono','webDicAvatar','webVocAvatar','webSeoImagen'].forEach(function(id){ var x=document.getElementById(id); if(x) x.value=''; });
+          ['webPerfilNiltonArchivo','webPerfilCarlosArchivo','webRecChatArchivo','webRecLibrosArchivo','webRecSenasvozArchivo','webRecMiembrosArchivo','webLogoArchivo','webLogoOscuroArchivo','webHerAlfabetoArchivo','webHerJugarArchivo','webHerSubtitulosArchivo','webMenuDicIcono','webMenuVocIcono','webMenuHerIcono','webMenuNosIcono','webDicAvatar','webVocAvatar','webSeoImagen'].forEach(function(id){ var x=document.getElementById(id); if(x) x.value=''; });
           document.querySelectorAll('#webJuegosLista .web-juego-archivo').forEach(function(x){x.value='';});
         })
         .withFailureHandler(function(error){
           window.__PUBLICADOR_WEB_GUARDANDO_V28=false;
           if(window.Panel30)Panel30.finish('web');
+          if(window.Web32)Web32.fail();
           boton.disabled=false; boton.textContent='💾 Guardar cambios de la WEB';
           if (estado) { estado.className='estado error web-config-estado'; estado.textContent='❌ ' + (error && error.message ? error.message : String(error)); }
         })
@@ -9448,6 +9537,8 @@ setTimeout(function() {
         });
     } catch(error) {
       window.__PUBLICADOR_WEB_GUARDANDO_V28=false;
+      if(window.Panel30)Panel30.finish('web');
+      if(window.Web32)Web32.fail();
       boton.disabled=false; boton.textContent='💾 Guardar cambios de la WEB';
       if (estado) { estado.className='estado error web-config-estado'; estado.textContent='❌ ' + (error && error.message ? error.message : String(error)); }
     }
@@ -9509,7 +9600,24 @@ window.PUBLICADOR_V26 = { version:'28.7', datosEditorCargados:false, datosEditor
 
 function p26Esc(v){return typeof escaparHtmlPublicador==='function'?escaparHtmlPublicador(String(v==null?'':v)):String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]});}
 function p26Texto(v){return String(v==null?'':v).trim();}
-function p26Progreso(pct,texto,ocultar){var c=document.getElementById('progresoPublicador26'),b=document.getElementById('progresoPublicador26Barra'),t=document.getElementById('progresoPublicador26Texto');if(!c)return;if(ocultar){c.classList.remove('visible');return;}c.classList.add('visible');if(b)b.style.width=Math.max(0,Math.min(100,Number(pct)||0))+'%';if(t)t.textContent=texto||'';}
+var p26TimerProgreso = null;
+function p26Progreso(pct,texto,ocultar){
+  clearTimeout(p26TimerProgreso);
+  var c=document.getElementById('progresoPublicador26'),b=document.getElementById('progresoPublicador26Barra'),t=document.getElementById('progresoPublicador26Texto');if(!c)return;
+  if(ocultar){c.classList.remove('visible');c.removeAttribute('aria-busy');if(b)b.style.width='0%';return;}
+  var n=Math.max(0,Math.min(100,Number(pct)||0));c.classList.add('visible');c.setAttribute('aria-busy',String(n<100));
+  if(b){b.style.width=n+'%';b.parentElement.setAttribute('role','progressbar');b.parentElement.setAttribute('aria-label','Etapas de publicación completadas');b.parentElement.setAttribute('aria-valuemin','0');b.parentElement.setAttribute('aria-valuemax','100');b.parentElement.setAttribute('aria-valuenow',String(n));}
+  if(t)t.textContent=n+'% · '+(texto||'');
+}
+window.lspPintarProgreso31=p26Progreso;
+window.p26FinalizarProgreso=function(ok,resultado){
+  var c=document.getElementById('progresoPublicador26');if(!c||!c.classList.contains('visible'))return;
+  if(!ok){p26Progreso(0,'',true);return;}
+  if(resultado&&resultado.sincronizacion&&resultado.sincronizacion.ok===false){p26Progreso(80,'Guardado en Sheets; sincronización pendiente.');}
+  else {p26Progreso(100,resultado&&resultado.sincronizacionDiferida?'Guardado completado; sincronización pública por separado.':'Proceso de guardado y sincronización completado.');}
+  c.removeAttribute('aria-busy');
+  p26TimerProgreso=setTimeout(function(){p26Progreso(0,'',true);},1100);
+};
 function p26Categoria(tipo){var id=tipo==='diccionario'?'dicCategoria':'vocCategoria', nuevo=tipo==='diccionario'?'dicCategoriaNueva':'vocCategoriaNueva';var s=document.getElementById(id);if(!s)return'';return s.value==='__NUEVA__'?p26Texto((document.getElementById(nuevo)||{}).value):p26Texto(s.value);}
 function p26TieneImagen(tipo){if(tipo==='editar'){var actuales=Array.isArray(window.EDIT_GALERIA_ACTUAL_PUBLICADOR)?window.EDIT_GALERIA_ACTUAL_PUBLICADOR.filter(Boolean).length:0;var nuevos=0;['editImagen','editImagen2'].forEach(function(id){var e=document.getElementById(id);if(e&&e.files&&e.files.length)nuevos++;});var c=document.getElementById('editImagenesAdicionales');if(c)nuevos+=Array.from(c.querySelectorAll('input[type=file]')).filter(function(e){return e.files&&e.files.length;}).length;return actuales+nuevos>0;}return typeof cantidadImagenesSeleccionadasPublicador==='function'&&cantidadImagenesSeleccionadasPublicador(tipo)>0;}
 function p26OriginalTeniaImagen(){return !!(fichaEditorActual && Array.isArray(fichaEditorActual.imagenes) && fichaEditorActual.imagenes.length);}
@@ -9523,10 +9631,12 @@ if(r.bloqueos.length){r.estado='bloqueo';r.titulo='No se puede guardar todavía'
 window.motorReglasPublicador26=p26ReglasFormulario;
 
 function p26PintarEstado(){var el=document.getElementById('estadoInteligentePublicador26');if(!el||!['diccionario','vocabulario','alfabetizacion'].includes(tipoActual))return;var r=p26ReglasFormulario(tipoActual);el.className='estado-inteligente26 visible '+r.estado;el.innerHTML='<div class="p26-titulo">'+(r.estado==='ok'?'🟢':r.estado==='aviso'?'🟠':'🔴')+' '+p26Esc(r.titulo)+'</div><div class="p26-detalle">'+p26Esc(r.detalle)+'</div>';}
+window.p26ActualizarEstado = p26PintarEstado;
 document.addEventListener('input',function(e){if(e.target&&/^(dic|voc|alf)/.test(e.target.id||''))p26PintarEstado();});document.addEventListener('change',function(e){if(e.target&&/^(dic|voc|alf)/.test(e.target.id||''))p26PintarEstado();});setTimeout(p26PintarEstado,0);
 
 // Preflight unificado + decisión premium.
-ejecutarPreflightPublicador22=function(publicarDespues){if(!['diccionario','vocabulario','alfabetizacion'].includes(tipoActual))return;var cont=document.getElementById('preflightServidorPublicador22'),boton=document.getElementById('btnPublicar');if(cont)cont.innerHTML='<div class="preflight-linea22">⏳ Revisando reglas, duplicados y recursos...</div>';p26Progreso(12,'Revisando reglas y datos...');if(publicarDespues&&boton){boton.disabled=true;boton.textContent='🔎 Revisando...';}google.script.run.withSuccessHandler(async function(r){renderPreflightPublicador22(r);if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}if(!publicarDespues)return;if(!r||!r.ok){mostrarEstado('error','❌ Corrige los puntos marcados antes de guardar.');p26PintarEstado();return;}var motor=p26ReglasFormulario(tipoActual);if(motor.bloqueos.length){mostrarEstado('error','❌ '+motor.bloqueos.join(' '));p26PintarEstado();return;}PUBLICADOR_DECISION_SIN_IMAGEN=null;p26Progreso(35,'Preparando guardado y recursos...');if(tipoActual==='diccionario'&&(r.requiereConfirmacionSinImagen||motor.decision==='concepto-sin-imagen')){var d=await decisionPublicador26({icono:'🖼️',titulo:'Publicar sin imagen',subtitulo:'Diccionario · decisión especial',texto:'Esta ficha tiene concepto, pero no tiene imagen. Puedes publicarla como ficha textual o dejarla pendiente hasta agregar una imagen.',items:[{tipo:'ok',texto:'El concepto está disponible.'},{tipo:'aviso',texto:'No hay imagen de apoyo.'},{tipo:'ok',texto:'El video es opcional.'}],botones:[{id:'pendiente',texto:'Guardar como pendiente'},{id:'volver',texto:'Volver a editar'},{id:'publicar',texto:'Publicar solo con concepto',clase:'primario'}]});if(d==='volver'||d==='cancelar')return;PUBLICADOR_DECISION_SIN_IMAGEN={publicar:d==='publicar'};}p26Progreso(48,'Guardando en Sheets y sincronizando...');publicar();}).withFailureHandler(function(error){if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}if(cont)cont.innerHTML='<div class="preflight-linea22 error">❌ '+p26Esc(error&&error.message?error.message:error)+'</div>';p26Progreso(100,'No se pudo continuar. Revisa el error.');setTimeout(function(){p26Progreso(0,'',true);},2200);}).validarPreflightPublicadorLSPedia(payloadPreflightPublicador22());};
+var p26NumeroRevision = 0;
+ejecutarPreflightPublicador22=function(publicarDespues){if(!['diccionario','vocabulario','alfabetizacion'].includes(tipoActual))return;var botonActual=document.getElementById('btnPublicar');if(botonActual&&botonActual.disabled)return;actualizarEstadoPrevioPublicacion();var datosRevision=payloadPreflightPublicador22(),firmaRevision=JSON.stringify(datosRevision),numeroRevision=++p26NumeroRevision;var cont=document.getElementById('preflightServidorPublicador22'),boton=document.getElementById('btnPublicar');if(cont)cont.innerHTML='<div class="preflight-linea22">⏳ Revisando reglas, duplicados y recursos...</div>';p26Progreso(0,'Revisando reglas y datos…');if(publicarDespues&&boton){boton.disabled=true;boton.textContent='🔎 Revisando...';}google.script.run.withSuccessHandler(async function(r){if(numeroRevision!==p26NumeroRevision)return;if(JSON.stringify(payloadPreflightPublicador22())!==firmaRevision){if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}p26Progreso(0,'',true);actualizarEstadoPrevioPublicacion();if(cont)cont.textContent='Los campos cambiaron. Vuelve a revisar antes de publicar.';return;}actualizarEstadoPrevioPublicacion();renderPreflightPublicador22(r);if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}if(!publicarDespues){p26Progreso(0,'',true);return;}if(!r||!r.ok){mostrarEstado('error','❌ Corrige los puntos marcados antes de guardar.');p26PintarEstado();p26Progreso(0,'',true);return;}var motor=p26ReglasFormulario(tipoActual);if(motor.bloqueos.length){mostrarEstado('error','❌ '+motor.bloqueos.join(' '));p26PintarEstado();p26Progreso(0,'',true);return;}PUBLICADOR_DECISION_SIN_IMAGEN=null;p26Progreso(20,'Revisión completada. Preparando recursos…');if(tipoActual==='diccionario'&&(r.requiereConfirmacionSinImagen||motor.decision==='concepto-sin-imagen')){var d=await decisionPublicador26({icono:'🖼️',titulo:'Publicar sin imagen',subtitulo:'Diccionario · decisión especial',texto:'Esta ficha tiene concepto, pero no tiene imagen. Puedes publicarla como ficha textual o dejarla pendiente hasta agregar una imagen.',items:[{tipo:'ok',texto:'El concepto está disponible.'},{tipo:'aviso',texto:'No hay imagen de apoyo.'},{tipo:'ok',texto:'El video es opcional.'}],botones:[{id:'pendiente',texto:'Guardar como pendiente'},{id:'volver',texto:'Volver a editar'},{id:'publicar',texto:'Publicar solo con concepto',clase:'primario'}]});if(d==='volver'||d==='cancelar'){p26Progreso(0,'',true);return;}PUBLICADOR_DECISION_SIN_IMAGEN={publicar:d==='publicar'};}p26Progreso(20,'Preparando imágenes y datos…');publicar();}).withFailureHandler(function(error){if(numeroRevision!==p26NumeroRevision)return;if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}if(cont)cont.innerHTML='<div class="preflight-linea22 error">❌ '+p26Esc(error&&error.message?error.message:error)+'</div>';p26Progreso(0,'',true);}).validarPreflightPublicadorLSPedia(datosRevision);};
 
 // Carga pesada bajo demanda para Editar/Alfabeto.
 window.asegurarDatosEditor26=function(forzar){if(PUBLICADOR_V26.datosEditorCargados&&!forzar)return Promise.resolve(datosPublicadorCache||{});if(PUBLICADOR_V26.promesaEditor&&!forzar)return PUBLICADOR_V26.promesaEditor;PUBLICADOR_V26.datosEditorCargando=true;var estado=document.getElementById('estado');if(estado&&['editar','alfabeto'].includes(tipoActual)){estado.className='estado cargando';estado.innerHTML='<div class="p26-carga-editor">⚡ Cargando únicamente los datos necesarios para editar...</div>';}PUBLICADOR_V26.promesaEditor=new Promise(function(resolve,reject){google.script.run.withSuccessHandler(function(d){PUBLICADOR_V26.datosEditorCargando=false;PUBLICADOR_V26.datosEditorCargados=true;PUBLICADOR_V26.promesaEditor=null;datosPublicadorCache=Object.assign({},datosPublicadorCache||{},d||{});cargarEditorContenido();cargarEditorAlfabetizacionBase();cargarEditorEliminar();cargarCategoriasBorradorPublicador();if(tipoActual==='editar')cargarEditorIcono();if(estado&&['editar','alfabeto'].includes(tipoActual))limpiarEstado();resolve(d||{});}).withFailureHandler(function(e){PUBLICADOR_V26.datosEditorCargando=false;PUBLICADOR_V26.promesaEditor=null;mostrarEstado('error','❌ No pude cargar los datos de edición: '+(e&&e.message?e.message:e));reject(e);}).obtenerDatosEditorPublicador26(payloadAutorizacionEditor());});return PUBLICADOR_V26.promesaEditor;};
@@ -9550,14 +9660,14 @@ p26EnvolverConfirm('publicarLotePublicador22',{icono:'📦',titulo:'Procesar pub
 // WEB/Legal: valida antes de guardar y pregunta solo ante una excepción razonable.
 var _guardarWeb26=guardarConfiguracionWebPublicador;window.guardarConfiguracionWebPublicador=async function(){
   var estadoWeb=document.getElementById('webConfigEstado');
-  if(window.__PUBLICADOR_WEB_VALIDANDO_V28)return;
+  if(window.__PUBLICADOR_WEB_VALIDANDO_V28||window.__PUBLICADOR_WEB_GUARDANDO_V28||WEB_CONFIG_CARGANDO||!WEB_CONFIG_CARGADA||window.__WEB32_RESTAURANDO)return;
   window.__PUBLICADOR_WEB_VALIDANDO_V28=true;
   try {
     var resp=p26Texto((document.getElementById('webLegalResponsable')||{}).value),correo=p26Texto((document.getElementById('webLegalCorreo')||{}).value),correoGeneral=p26Texto((document.getElementById('webContactoCorreo')||{}).value);
     var urls=['webSocialTiktok','webSocialInstagram','webSocialYoutube','webSocialFacebook','webAccSugerirUrl','webAccIdeaUrl','webAccApoyarUrl','webAccInterpreteUrl','webAvisoUrl','webNovedad1Url','webNovedad2Url','webNovedad3Url'];
-    for(var i=0;i<urls.length;i++){var v=p26Texto((document.getElementById(urls[i])||{}).value);if(v&&!/^(?:https?:\/\/|mailto:|tel:|\/|#)/i.test(v)){mostrarEstado('error','❌ Hay un enlace inválido en WEB. Revisa '+urls[i]+'.');if(estadoWeb){estadoWeb.className='estado error web-config-estado';estadoWeb.textContent='❌ Revisa el enlace inválido antes de guardar.';}return;}}
-    if(correo&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){mostrarEstado('error','❌ El correo de privacidad no parece válido.');if(estadoWeb){estadoWeb.className='estado error web-config-estado';estadoWeb.textContent='❌ El correo de privacidad no parece válido.';}return;}
-    if(correoGeneral&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoGeneral)){mostrarEstado('error','❌ El correo general no parece válido.');if(estadoWeb){estadoWeb.className='estado error web-config-estado';estadoWeb.textContent='❌ El correo general no parece válido.';}return;}
+    for(var i=0;i<urls.length;i++){var v=p26Texto((document.getElementById(urls[i])||{}).value);if(v&&!/^(?:https?:\/\/|mailto:|tel:|\/|#)/i.test(v)){if(window.Web32)Web32.focus(urls[i]);mostrarEstado('error','❌ Hay un enlace inválido en WEB. Revisa '+urls[i]+'.');if(estadoWeb){estadoWeb.className='estado error web-config-estado';estadoWeb.textContent='❌ Revisa el enlace inválido antes de guardar.';}return;}}
+    if(correo&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){if(window.Web32)Web32.focus('webLegalCorreo');mostrarEstado('error','❌ El correo de privacidad no parece válido.');if(estadoWeb){estadoWeb.className='estado error web-config-estado';estadoWeb.textContent='❌ El correo de privacidad no parece válido.';}return;}
+    if(correoGeneral&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoGeneral)){if(window.Web32)Web32.focus('webContactoCorreo');mostrarEstado('error','❌ El correo general no parece válido.');if(estadoWeb){estadoWeb.className='estado error web-config-estado';estadoWeb.textContent='❌ El correo general no parece válido.';}return;}
     var avisoActivo=!!((document.getElementById('webAvisoActivo')||{}).checked);
     var avisoInicio=p26Texto((document.getElementById('webAvisoInicio')||{}).value);
     var avisoFin=p26Texto((document.getElementById('webAvisoFin')||{}).value);
@@ -9588,7 +9698,7 @@ var _guardarWeb26=guardarConfiguracionWebPublicador;window.guardarConfiguracionW
     if(mant==='total'){var md=await decisionPublicador26({icono:'🚧',titulo:'Activar mantenimiento total',texto:'La web pública mostrará una pantalla de mantenimiento y ocultará el contenido principal hasta que vuelvas a cambiar este estado.',items:[{tipo:'aviso',texto:'El Publicador seguirá disponible desde Google Sheets.'},{tipo:'aviso',texto:'Recuerda volver a WEB → Configuración avanzada para desactivarlo.'}],botones:[{id:'cancelar',texto:'Cancelar'},{id:'continuar',texto:'Activar mantenimiento total',clase:'peligro'}]});if(md!=='continuar')return;}
     var herEl=document.getElementById('webMenuHerVisible'),nosEl=document.getElementById('webMenuNosVisible');
     var her=!!(herEl&&herEl.checked),nos=!!(nosEl&&nosEl.checked);
-    if(!her&&!nos){var nd=await decisionPublicador26({icono:'🧭',titulo:'Menú principal reducido',texto:'Estás ocultando Herramientas y Sobre nosotros al mismo tiempo. Diccionario y Vocabulario seguirán disponibles.',botones:[{id:'cancelar',texto:'Revisar menú'},{id:'continuar',texto:'Guardar así',clase:'aviso'}]});if(nd!=='continuar')return;}
+    if(!her&&!nos){var nd=await decisionPublicador26({icono:'🧭',titulo:'Menú principal reducido',texto:'Estás ocultando Recursos y Sobre nosotros al mismo tiempo. Diccionario y Vocabulario seguirán disponibles.',botones:[{id:'cancelar',texto:'Revisar menú'},{id:'continuar',texto:'Guardar así',clase:'aviso'}]});if(nd!=='continuar')return;}
     return await _guardarWeb26();
   } catch(error) {
     var botonWeb=document.getElementById('btnGuardarWeb');
@@ -9633,11 +9743,13 @@ window.vistaPreviaWebPublicador26=async function(){
 };
 
 window.restaurarWebAnteriorPublicador26=async function(){
+  if(WEB_CONFIG_CARGANDO||!WEB_CONFIG_CARGADA||window.__PUBLICADOR_WEB_GUARDANDO_V28||window.__WEB32_RESTAURANDO)return;
   var d=await decisionPublicador26({icono:'↶',titulo:'Restaurar configuración WEB anterior',texto:'Se reemplazará la configuración actual por el respaldo creado antes del último guardado. No se eliminan archivos multimedia.',items:[{tipo:'aviso',texto:'Los textos, enlaces, visibilidad, SEO y ajustes WEB volverán al estado anterior.'}],botones:[{id:'cancelar',texto:'Cancelar'},{id:'continuar',texto:'Restaurar versión anterior',clase:'aviso'}]});
   if(d!=='continuar')return;
   var estado=document.getElementById('webConfigEstado'),bot=document.getElementById('btnRestaurarWeb');if(bot)bot.disabled=true;if(estado){estado.className='estado cargando web-config-estado';estado.textContent='↶ Restaurando configuración anterior...';}
   var a=payloadAutorizacionEditor();
-  google.script.run.withSuccessHandler(function(r){if(bot)bot.disabled=false;if(typeof cargarConfiguracionWebPublicador==='function')cargarConfiguracionWebPublicador(true);if(estado){estado.className='estado ok web-config-estado';estado.textContent='✅ Configuración WEB anterior restaurada.';}}).withFailureHandler(function(e){if(bot)bot.disabled=false;if(estado){estado.className='estado error web-config-estado';estado.textContent='❌ '+(e&&e.message?e.message:e);}}).restaurarConfiguracionWebAnteriorLSPedia({origenWeb:a.origenWeb,claveMovil:a.claveMovil});
+  window.__WEB32_RESTAURANDO=true;if(window.Panel30)Panel30.begin('web');if(window.Web32)Web32.sync();
+  google.script.run.withSuccessHandler(function(r){window.__WEB32_RESTAURANDO=false;if(bot)bot.disabled=false;if(window.Panel30)Panel30.finish('web');if(r&&r.ok&&r.verificado&&r.config){if(window.Panel30)Panel30.clear('web');pintarConfiguracionWebPublicador(r.config);document.querySelectorAll('#web input[type=file]').forEach(x=>x.value='');if(estado){estado.className='estado ok web-config-estado';estado.textContent='✅ Configuración WEB anterior restaurada y verificada.';}}else{if(estado){estado.className='estado error web-config-estado';estado.textContent='No se confirmó la restauración.';}}if(window.Web32)Web32.sync();}).withFailureHandler(function(e){window.__WEB32_RESTAURANDO=false;if(bot)bot.disabled=false;if(window.Panel30)Panel30.finish('web');if(estado){estado.className='estado error web-config-estado';estado.textContent='❌ '+(e&&e.message?e.message:e);}if(window.Web32)Web32.sync();}).restaurarConfiguracionWebAnteriorLSPedia({origenWeb:a.origenWeb,claveMovil:a.claveMovil});
 };
 
 // Pendientes: paginación real desde servidor (menos transferencia al navegador).
@@ -9672,6 +9784,7 @@ document.addEventListener('DOMContentLoaded',function(){p26PintarEstado();var m=
       alfabetizacion:'Ejemplos',
       alfabeto:'Alfabeto y números',
       pendientes:'Pendientes',
+      libros:'Libros',
       editar:'Editar',
       web:'WEB',
       control:'Control',
@@ -10023,7 +10136,7 @@ const read=g=>{try{const d=JSON.parse(localStorage.getItem(key(g))||'null');retu
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fields(g){if(g==='miembros')return Array.from($('lm-form').querySelectorAll('input,select,textarea')).filter(el=>el.type!=='file');if(g==='editar')return Array.from($('editar').querySelectorAll('input[id],select[id],textarea[id]')).filter(el=>!['file','password','search'].includes(el.type)&&!/(Origen|Contenido|Filtro|Buscar)/.test(el.id));if(g!=='web')return camposBorradorPorTipo(g).map($).filter(Boolean);return Array.from($('web').querySelectorAll('input[id],select[id],textarea[id]')).filter(el=>!['file','password','search'].includes(el.type));}
 function value(el){return el.type==='checkbox'?el.checked:el.value;}
-function snapshot(g){const vals={};fields(g).forEach(el=>vals[el.id||el.name]=value(el));const d={version:30,group:g,at:Date.now(),values:vals};if(g==='editar')d.identity={origen:($('editOrigen')||{}).value,contenido:($('editContenido')||{}).value};if(g==='miembros')d.identity=window.Miembros30?Miembros30.identity():null;if(g==='web'){d.baseRevision=WEB_CONFIG_CACHE&&WEB_CONFIG_CACHE.actualizadoEn||'';d.base=JSON.parse(JSON.stringify(WEB_CONFIG_CACHE||{}));d.heroFlags=Object.assign({},window.webHeroEstiloCambiado||{});d.rich=window.WebTextoEditor?WebTextoEditor.collect():{};d.about=Array.from($('webAboutSections').querySelectorAll('.web-about-section')).map(b=>{const v=c=>(b.querySelector('.web-about-'+c)||{}).value||'';return {titulo:v('titulo'),contenido:v('contenido'),tiempo:Number(v('tiempo'))||0,imagen:v('imagen')};});d.dynamic=Array.from($('web').querySelectorAll('#webLegalSections input,#webLegalSections textarea,#webLegalSections select,#webJuegosLista input,#webJuegosLista select,#webJuegosLista textarea')).filter(x=>x.type!=='file').map(el=>({value:value(el),type:el.type,cls:el.className}));}return d;}
+function snapshot(g){const vals={};fields(g).forEach(el=>vals[el.id||el.name]=value(el));const d={version:30,group:g,at:Date.now(),values:vals};if(g==='editar')d.identity={origen:($('editOrigen')||{}).value,contenido:($('editContenido')||{}).value};if(g==='miembros')d.identity=window.Miembros30?Miembros30.identity():null;if(g==='web'){d.baseRevision=WEB_CONFIG_CACHE&&WEB_CONFIG_CACHE.actualizadoEn||'';d.base=JSON.parse(JSON.stringify(WEB_CONFIG_CACHE||{}));d.heroFlags=Object.assign({},window.webHeroEstiloCambiado||{});d.rich=window.WebTextoEditor?WebTextoEditor.collect():{};d.about=Array.from($('webAboutSections').querySelectorAll('.web-about-section')).map(b=>{const v=c=>(b.querySelector('.web-about-'+c)||{}).value||'';return {titulo:v('titulo'),contenido:v('contenido'),tiempo:Number(v('tiempo'))||0,imagen:v('imagen')};});d.dynamic=Array.from($('web').querySelectorAll('#webLegalSections input,#webLegalSections textarea,#webLegalSections select')).filter(x=>x.type!=='file').map(el=>({value:value(el),type:el.type,cls:el.className}));}return d;}
 function refreshDirty(){PUBLICADOR_CAMBIOS_SIN_GUARDAR=dirty.size>0;const names={diccionario:'Diccionario',vocabulario:'Vocabulario',alfabetizacion:'Ejemplos',web:'WEB',editar:'Editar',miembros:'Miembros'};const el=$('p30-draft-state');if(el)el.textContent=dirty.size?'Cambios sin publicar: '+Array.from(dirty).map(g=>names[g]||g).join(', '):'Todo al día';const chip=$('chipBorradorPublicador');if(chip)chip.textContent=dirty.size?'💾 Cambios protegidos':'💾 Sin cambios';}
 function persist(g){clearTimeout(timers[g]);if(!groups.includes(g)||!dirty.has(g))return;try{const d=snapshot(g);localStorage.setItem(key(g),JSON.stringify(d));states[g]='Borrador guardado en este dispositivo · '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'}).format(d.at);banner(g);}catch(_){states[g]='No se pudo guardar el borrador local. Mantén el panel abierto y guarda tus cambios.';banner(g);}refreshDirty();}
 function touch(g){if(muted)return;dirty.add(g);refreshDirty();if(groups.includes(g)){states[g]='Guardando borrador…';clearTimeout(timers[g]);timers[g]=setTimeout(()=>persist(g),650);banner(g);}}
@@ -10034,7 +10147,7 @@ function banner(g){const b=$('p30-draft-'+g);if(!b)return;const d=read(g);b.hidd
 async function decision(text){return (await decisionPublicador26({icono:'💾',titulo:'Cambios sin guardar',texto:text,botones:[{id:'stay',texto:'Seguir editando',clase:'primario'},{id:'leave',texto:'Continuar'}]}))==='leave';}
 async function restore(g){const d=read(g);if(!d)return;if(g==='web'&&!WEB_CONFIG_CARGADA){await decisionPublicador26({titulo:'Espera un momento',texto:'Primero carga la configuración WEB y vuelve a recuperar el borrador.',botones:[{id:'ok',texto:'Entendido'}]});return;}if(dirty.has(g)&&!await decision('Recuperar reemplazará los campos de esta sección.'))return;if(g==='web'&&d.baseRevision!==(WEB_CONFIG_CACHE&&WEB_CONFIG_CACHE.actualizadoEn||'')&&!await decision('La WEB cambió desde este borrador. Recuperarlo reemplazará los campos visibles; revisa los cambios antes de guardar.'))return;
 if(g==='editar'&&JSON.stringify(d.identity)!==JSON.stringify({origen:($('editOrigen')||{}).value,contenido:($('editContenido')||{}).value})){await decisionPublicador26({titulo:'Selecciona la ficha del borrador',texto:'El borrador pertenece a otra ficha. Selecciónala y cárgala en Editar antes de recuperar los campos.',botones:[{id:'ok',texto:'Entendido'}]});return;}if(g==='miembros'&&window.Miembros30&&!Miembros30.restoreIdentity(d.identity)){await decisionPublicador26({titulo:'La ficha cambió',texto:'Actualiza la lista y selecciona la ficha original antes de recuperar este borrador.',botones:[{id:'ok',texto:'Entendido'}]});return;}
-muted=true;try{if(g==='web'){const cfg=JSON.parse(JSON.stringify(d.base||{}));cfg.actualizadoEn=WEB_CONFIG_CACHE.actualizadoEn;cfg.nosotros=Object.assign({},cfg.nosotros,{secciones:d.about});cfg.textoEnriquecido=d.rich||{};pintarConfiguracionWebPublicador(cfg);if(d.about&&d.about.length===0)$('webAboutSections').replaceChildren();const els=Array.from($('web').querySelectorAll('#webLegalSections input,#webLegalSections textarea,#webLegalSections select,#webJuegosLista input,#webJuegosLista select,#webJuegosLista textarea')).filter(x=>x.type!=='file');(d.dynamic||[]).forEach((v,i)=>{const el=els[i];if(el&&el.className===v.cls&&el.type===v.type){if(el.type==='checkbox')el.checked=!!v.value;else el.value=v.value;}});}
+muted=true;try{if(g==='web'){const cfg=JSON.parse(JSON.stringify(d.base||{}));cfg.actualizadoEn=WEB_CONFIG_CACHE.actualizadoEn;cfg.nosotros=Object.assign({},cfg.nosotros,{secciones:d.about});cfg.textoEnriquecido=d.rich||{};const baseActual=WEB_CONFIG_CACHE;pintarConfiguracionWebPublicador(cfg);WEB_CONFIG_CACHE=baseActual;if(d.about&&d.about.length===0)$('webAboutSections').replaceChildren();const els=Array.from($('web').querySelectorAll('#webLegalSections input,#webLegalSections textarea,#webLegalSections select')).filter(x=>x.type!=='file');(d.dynamic||[]).forEach((v,i)=>{const el=els[i];if(el&&el.className===v.cls&&el.type===v.type){if(el.type==='checkbox')el.checked=!!v.value;else el.value=v.value;}});}
 Object.keys(d.values||{}).forEach(id=>{const el=$(id)||(g==='miembros'?$('lm-form').elements.namedItem(id):null);if(el&&fields(g).includes(el)){if(el.type==='checkbox')el.checked=!!d.values[id];else {if(el.tagName==='SELECT'&&!Array.from(el.options).some(o=>o.value===String(d.values[id]))){const o=document.createElement('option');o.value=o.textContent=String(d.values[id]);el.append(o);}el.value=d.values[id];}}});if(g==='web')window.webHeroEstiloCambiado=Object.assign({},d.heroFlags||{});if(g==='web'&&window.WebTextoEditor)WebTextoEditor.load(Object.assign({},d.base,{textoEnriquecido:d.rich}));}finally{muted=false;}touch(g);persist(g);states[g]='Borrador recuperado. Revisa los campos y vuelve a seleccionar los archivos.';banner(g);if(typeof actualizarEstadoPrevioPublicacion==='function')actualizarEstadoPrevioPublicacion();}
 async function discard(g){if(!await decision('Se eliminará el borrador local. Los textos actuales se conservarán en pantalla.'))return;try{localStorage.removeItem(key(g));}catch(_){}states[g]='Borrador eliminado. Los campos actuales siguen sin guardar.';banner(g);}
 // Sustituye el borrador único antiguo; los listeners existentes continúan usando la nueva función.
@@ -10042,7 +10155,7 @@ programarGuardadoBorrador=function(){if(groups.includes(tipoActual))touch(tipoAc
 const oldChange=cambiarTipo;cambiarTipo=async function(g,button){if(g===tipoActual)return;if(saving[tipoActual])return;if(dirty.has(tipoActual)&&!await decision(groups.includes(tipoActual)?'Tus cambios se conservarán en un borrador local. Aún no se han publicado.':'Esta sección tiene cambios sin guardar. Vuelve y guárdalos antes de continuar.'))return;persist(tipoActual);if(g==='inicio'){tipoActual='inicio';document.querySelectorAll('.tipo').forEach(b=>b.classList.toggle('activo',b===button));['diccionario','vocabulario','alfabetizacion','alfabeto','pendientes','editar','web','control','miembros'].forEach(id=>$(id)?.classList.add('oculto'));$('btnPublicar').style.display='none';$('estadoPrevioPublicacion').style.display='none';$('inicio').hidden=false;if($('publicadorShellSectionV283'))$('publicadorShellSectionV283').textContent='Inicio';if($('lsp-panel-ayuda'))$('lsp-panel-ayuda').hidden=true;loadHome();}else{$('inicio').hidden=true;if($('lsp-panel-ayuda'))$('lsp-panel-ayuda').hidden=false;oldChange(g,button);}refreshDirty();};
 async function go(g){const b=Array.from(document.querySelectorAll('.tipo')).find(b=>(b.getAttribute('onclick')||'').includes("'"+g+"'"));if(b)await cambiarTipo(g,b);}
 function rpc(name,data){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||String(e))))[name](data));}
-async function loadHome(force){if(homeLoaded&&!force)return;homeLoaded=true;$('p30-home-message').textContent='Actualizando resumen…';const results=await Promise.allSettled([rpc('obtenerResumenInicio30',authPublicador21()),window.Miembros30?Miembros30.resumen():rpc('lspPanelResumenMiembros30',payloadAutorizacionEditor())]);const a=results[0],b=results[1];if(a.status==='fulfilled'){const d=a.value;[['dic',d.diccionario],['voc',d.vocabulario],['pending',d.pendientes],['today',d.accionesHoy]].forEach(([id,v])=>$('p30-kpi-'+id).textContent=String(v??'—'));}if(b.status==='fulfilled'){const d=b.value;$('p30-kpi-expiry').textContent=d.usuariosConfigurados?String(d.porVencer):'Sin conexión';$('p30-kpi-review').textContent=String(d.porRevisar??'—');$('p30-member-note').textContent=d.nota||'';}const errors=results.filter(r=>r.status==='rejected').map(r=>r.reason.message);$('p30-home-message').textContent=errors.length?'Resumen parcial: '+errors.join(' · '):'Actualizado '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'}).format(new Date());}
+async function loadHome(force){if(homeLoaded&&!force)return;homeLoaded=true;$('p30-home-message').textContent='Actualizando resumen…';const results=await Promise.allSettled([rpc('obtenerResumenInicio30',authPublicador21()),window.Miembros30?Miembros30.resumen():rpc('lspPanelResumenMiembros30',payloadAutorizacionEditor())]);const a=results[0],b=results[1];if(a.status==='fulfilled'){const d=a.value;[['dic',d.diccionario],['voc',d.vocabulario],['pending',d.pendientes],['today',d.accionesHoy]].forEach(([id,v])=>$('p30-kpi-'+id).textContent=String(v??'—'));}if(b.status==='fulfilled'){const d=b.value;$('p30-kpi-expiry').textContent=d.usuariosConfigurados?String(d.porVencer):'Sin conexión';$('p30-kpi-review').textContent=String(d.porRevisar??'—');$('p30-member-note').textContent=d.nota||'';}const claro=(m,etiqueta)=>{m=String(m||'');if(/supabase|DNS|fetch|getaddrinfo/i.test(m))return etiqueta+': no hay conexión con Supabase. Si el proyecto es gratuito, entra a supabase.com y revisa que no esté pausado.';if(/is not defined/i.test(m))return etiqueta+': falta un archivo del proyecto en Apps Script ('+m+').';return etiqueta+': '+m;};if(b.status==='rejected'){$('p30-kpi-expiry').textContent='Sin conexión';$('p30-kpi-review').textContent='—';}const errors=[];if(a.status==='rejected')errors.push(claro(a.reason&&a.reason.message,'Contenido'));if(b.status==='rejected')errors.push(claro(b.reason&&b.reason.message,'Miembros'));$('p30-home-message').textContent=errors.length?'Resumen parcial. '+errors.join(' '):'Actualizado '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'}).format(new Date());}
 function publication(r,group){lastPublication={result:r,group};$('p30-publication').hidden=false;$('p30-publication-title').textContent=(r.palabra||'Configuración WEB');$('p30-stage-save').textContent='✓ Guardado';$('p30-stage-sync').textContent=r.sincronizacion&&r.sincronizacion.ok===false?'⚠ Sincronización pendiente':'◌ Comprobando sincronización';$('p30-stage-live').textContent='◌ Comprobando datos de la web';$('p30-publication-note').textContent='Comprobando la versión pública. Guardar no confirma que el despliegue haya terminado.';verifyPublication();}
 async function verifyPublication(){if(!lastPublication||saving.verify)return;saving.verify=true;$('p30-recheck').disabled=true;const {result:r,group}=lastPublication;try{const d=await rpc('verificarEstadoPublicacion30',Object.assign({},payloadAutorizacionEditor(),{tipo:group,palabra:r.palabra||'',categoria:r.categoria||'',publicada:r.publicada,revision:r.revision||r.config&&r.config.actualizadoEn||''}));$('p30-stage-sync').textContent=d.sincronizado?'✓ Sincronizado':'⚠ Sincronización sin confirmar';$('p30-stage-live').textContent=d.visible?'✓ Datos visibles verificados':d.pendiente?'— Pendiente de completar':'◌ Datos públicos sin confirmar';$('p30-publication-note').textContent=d.mensaje;}catch(e){$('p30-stage-live').textContent='⚠ No se pudo comprobar';$('p30-publication-note').textContent=e.message+' Puedes volver a comprobar.';}finally{saving.verify=false;$('p30-recheck').disabled=false;}}
 const oldFailed=publicacionFallida;publicacionFallida=function(e){finish(tipoActual);oldFailed(e);refreshDirty();};
@@ -10062,5 +10175,501 @@ cambiarTipo('inicio',homeButton);refreshDirty();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="lsp-diseno">
+/* ==========================================================================
+   Panel LSPedia · capa de diseño
+   Hereda la identidad de lspedia.site: azul marino #0f172a, azul de acción,
+   dorado de marca (#ffc107) y Poppins. Solo cambia la apariencia: no toca ids,
+   formularios ni lógica. Si algo se ve raro, borra este bloque <style> y el
+   panel vuelve exactamente a como estaba.
+
+   Colores con significado (nunca se usan como adorno):
+     verde    = publicado / correcto / conectado
+     ámbar    = falta algo o requiere atención
+     rojo     = error o acción que borra
+     azul     = información y acciones principales
+     violeta  = nuevo, por revisar o por registrar
+     gris     = oculto, borrador o sin estado
+     dorado   = solo marca LSPedia (sección activa, detalle de cabecera)
+   ========================================================================== */
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(https://lspedia.site/fonts/poppins/poppins-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(https://lspedia.site/fonts/poppins/poppins-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(https://lspedia.site/fonts/poppins/poppins-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+
+:root{
+  --lsp-ink:#0f172a; --lsp-ink-2:#1e293b; --lsp-text:#334155; --lsp-muted:#64748b;
+  --lsp-line:#dbe3ee; --lsp-line-strong:#cbd5e1; --lsp-bg:#f8fafc; --lsp-surface:#fff;
+  --lsp-blue:#0b63ce; --lsp-blue-h:#0a54ae; --lsp-sky:#1677ff; --lsp-gold:#ffc107;
+  --lsp-ok:#15803d; --lsp-ok-bg:#f0fdf4; --lsp-ok-line:#bbf7d0;
+  --lsp-warn:#b45309; --lsp-warn-bg:#fffbeb; --lsp-warn-line:#fde68a;
+  --lsp-err:#b42318; --lsp-err-bg:#fef2f2; --lsp-err-line:#fecaca;
+  --lsp-info:#0369a1; --lsp-info-bg:#eff6ff; --lsp-info-line:#bfdbfe;
+  --lsp-new:#6d28d9; --lsp-new-bg:#f5f3ff; --lsp-new-line:#ddd6fe;
+  --lsp-neutral:#475569; --lsp-neutral-bg:#f1f5f9; --lsp-neutral-line:#cbd5e1;
+  --lsp-radius:12px; --lsp-radius-sm:9px;
+  --lsp-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 24px -14px rgba(15,23,42,.18);
+  --lsp-font:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  /* Variables de versiones anteriores del panel, ahora con la paleta del sitio */
+  --pub-navy:#0f172a; --pub-blue:#0b63ce; --pub-blue-soft:#eff6ff; --pub-bg:#f8fafc; --pub-surface:#fff;
+  --pub-line:#dbe3ee; --pub-muted:#64748b; --pub-success:#15803d; --pub-danger:#b42318; --pub-amber:#b45309;
+  --p26-navy:#0f172a; --p26-blue:#0b63ce; --p26-line:#dbe3ee; --p26-ok:#15803d; --p26-warn:#b45309; --p26-danger:#b42318;
+}
+
+html body{
+  font-family:var(--lsp-font)!important; font-weight:500; color:var(--lsp-ink); background:var(--lsp-bg);
+  max-width:980px; padding-top:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+html body :is(button,input,select,textarea){font-family:inherit}
+html body :focus-visible{outline:3px solid rgba(22,119,255,.45)!important;outline-offset:2px!important}
+
+/* ---------- Cabecera ---------- */
+.lsp-cabecera{
+  position:relative; display:flex; align-items:center; gap:16px; margin:0 0 14px; padding:18px 22px 22px;
+  border-radius:var(--lsp-radius); color:#fff; overflow:hidden;
+  background:linear-gradient(135deg,var(--lsp-ink) 0%,#17284d 100%);
+  box-shadow:0 12px 28px -16px rgba(15,23,42,.55);
+}
+.lsp-cabecera::after{content:"";position:absolute;left:22px;bottom:0;width:56px;height:4px;border-radius:4px 4px 0 0;background:var(--lsp-gold)}
+.lsp-logo{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+html body .lsp-cabecera h1,html.modo-movil-real body .lsp-cabecera h1{margin:0!important;text-align:left;font-size:21px!important;font-weight:700;letter-spacing:-.01em;color:#fff;line-height:1.2!important}
+.lsp-version{margin-left:6px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;color:#cbd5e1;background:rgba(255,255,255,.1);vertical-align:3px;white-space:nowrap}
+html body .lsp-cabecera .subtitulo{margin:3px 0 0;text-align:left;font-size:13px;color:#cbd5e1}
+html body .version-movil{display:none!important}
+
+/* ---------- Barra de sección y pantalla completa ---------- */
+html body .publicador-shell-tools-v283{margin:0 0 12px}
+html body .publicador-shell-section-v283{border-radius:99px;border:1px solid var(--lsp-line);background:#fff;font-weight:600;color:var(--lsp-ink);box-shadow:none}
+html body .publicador-shell-dot-v283{background:var(--lsp-gold)!important}
+html body .publicador-fullscreen-btn-v283{border-radius:var(--lsp-radius-sm);border:1px solid var(--lsp-line-strong);background:#fff;color:var(--lsp-ink);font-weight:600}
+
+/* ---------- Navegación por secciones ---------- */
+html body .tipos{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:8px; padding:10px;
+  border:1px solid var(--lsp-line); border-radius:var(--lsp-radius); background:#fff; box-shadow:var(--lsp-shadow);
+}
+html body .tipo{
+  position:relative; display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:9px 10px 9px 16px;
+  border:1px solid var(--lsp-line)!important; border-radius:var(--lsp-radius-sm)!important; background:#fff!important;
+  color:var(--lsp-text)!important; font-size:13px!important; font-weight:600!important; box-shadow:none!important;
+  transition:border-color .15s,background-color .15s,color .15s;
+}
+html body .tipo::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--lsp-neutral-line)}
+html body .tipo[data-tipo="inicio"]{order:0}
+html body .tipo[data-tipo="diccionario"]{order:1}   html body .tipo[data-tipo="diccionario"]::before{background:var(--lsp-sky)}
+html body .tipo[data-tipo="vocabulario"]{order:2}   html body .tipo[data-tipo="vocabulario"]::before{background:#0d9488}
+html body .tipo[data-tipo="alfabetizacion"]{order:3} html body .tipo[data-tipo="alfabetizacion"]::before{background:#7c3aed}
+html body .tipo[data-tipo="alfabeto"]{order:4}      html body .tipo[data-tipo="alfabeto"]::before{background:#7c3aed}
+html body .tipo[data-tipo="editar"]{order:5}
+html body .tipo[data-tipo="pendientes"]{order:6}    html body .tipo[data-tipo="pendientes"]::before{background:#d97706}
+html body .tipo[data-tipo="libros"]{order:7}        html body .tipo[data-tipo="libros"]::before{background:#4f46e5}
+html body .tipo[data-tipo="web"]{order:8}           html body .tipo[data-tipo="web"]::before{background:var(--lsp-gold)}
+html body .tipo[data-tipo="miembros"]{order:9}
+html body .tipo[data-tipo="control"]{order:10}
+html body .tipo:hover{border-color:var(--lsp-sky)!important;background:var(--lsp-info-bg)!important;color:var(--lsp-ink)!important}
+html body .tipo.activo{
+  background:var(--lsp-ink)!important; border-color:var(--lsp-ink)!important; color:#fff!important;
+  box-shadow:inset 0 -3px 0 var(--lsp-gold)!important;
+}
+
+/* ---------- Superficies ---------- */
+html body .panel{border:1px solid var(--lsp-line);border-radius:var(--lsp-radius);background:#fff;box-shadow:var(--lsp-shadow);padding:20px}
+html body .editor-bloque{border:1px solid var(--lsp-line);border-radius:var(--lsp-radius);background:var(--lsp-bg)}
+html body .subseccion{color:var(--lsp-ink);font-weight:700;letter-spacing:-.01em}
+html body label{color:var(--lsp-ink);font-weight:600}
+html body .campo-ayuda{color:var(--lsp-muted)}
+
+/* Campos */
+html body :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]){
+  border:1px solid var(--lsp-line-strong); border-radius:var(--lsp-radius-sm); background:#fff; color:var(--lsp-ink); font-weight:500;
+  transition:border-color .15s,box-shadow .15s;
+}
+html body :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]):hover{border-color:#94a3b8}
+html body :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color],[type=range],[type=file]):focus{border-color:var(--lsp-sky);box-shadow:0 0 0 3px rgba(22,119,255,.18);outline:none!important}
+html body ::placeholder{color:#94a3b8}
+
+/* Avisos: azul informa, ámbar advierte, rojo avisa de borrado */
+html body .nota{border-radius:var(--lsp-radius-sm);background:var(--lsp-info-bg);border:1px solid var(--lsp-info-line);color:var(--lsp-text)}
+html body .nota-peligro,html body .seccion-eliminar{background:var(--lsp-err-bg)!important;border-color:var(--lsp-err-line)!important;color:#7f1d1d}
+
+/* ---------- Botones ---------- */
+html body :is(.accion-secundaria,#btnPublicar){
+  min-height:46px; border:0; border-radius:var(--lsp-radius-sm); background:var(--lsp-blue); color:#fff;
+  font-weight:600; letter-spacing:0; box-shadow:0 1px 2px rgba(11,99,206,.3); transition:background-color .15s,transform .05s;
+}
+html body :is(.accion-secundaria,#btnPublicar):hover:not(:disabled){background:var(--lsp-blue-h)}
+html body :is(.accion-secundaria,#btnPublicar):active:not(:disabled){transform:translateY(1px)}
+html body :is(.accion-secundaria,#btnPublicar):disabled{background:#94a3b8;box-shadow:none;cursor:not-allowed}
+html body .accion-peligro{background:var(--lsp-err)!important;color:#fff}
+html body .accion-peligro:hover:not(:disabled){background:#912018!important}
+
+/* ---------- Estado técnico: verde conectado, rojo con problema, gris comprobando ---------- */
+html body .chip-tecnico{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--lsp-neutral-line);background:var(--lsp-neutral-bg);color:var(--lsp-neutral)}
+html body .chip-tecnico.ok{background:var(--lsp-ok-bg);border-color:var(--lsp-ok-line);color:var(--lsp-ok)}
+html body .chip-tecnico.error{background:var(--lsp-err-bg);border-color:var(--lsp-err-line);color:var(--lsp-err)}
+html body .chip-tecnico.cargando{background:var(--lsp-neutral-bg);color:var(--lsp-muted)}
+html body .control-item.ok{border-left:4px solid var(--lsp-ok)}
+html body .control-item.error{border-left:4px solid var(--lsp-err)}
+
+/* ---------- Inicio: cada cifra usa el color de lo que cuenta ---------- */
+html body .p30-home,html body .p30-publication{border-radius:var(--lsp-radius);border-color:var(--lsp-line);box-shadow:var(--lsp-shadow);color:var(--lsp-ink)}
+html body .p30-home h2{font-weight:700;letter-spacing:-.015em}
+html body .p30-home-head small{color:var(--lsp-muted);font-weight:600}
+html body .p30-kpis button{position:relative;overflow:hidden;border-radius:var(--lsp-radius)!important;background:#fff!important;border:1px solid var(--lsp-line)!important;color:var(--lsp-ink)!important;transition:border-color .15s,transform .15s}
+html body .p30-kpis button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--lsp-neutral-line)}
+html body .p30-kpis button:hover{border-color:var(--lsp-sky)!important}
+html body .p30-kpis button:nth-child(1)::before{background:var(--lsp-sky)}
+html body .p30-kpis button:nth-child(2)::before{background:#0d9488}
+html body .p30-kpis button:nth-child(3)::before{background:#d97706}
+html body .p30-kpis button:nth-child(3) b{color:var(--lsp-warn)}
+html body .p30-kpis button:nth-child(4)::before{background:var(--lsp-ok)}
+html body .p30-kpis button:nth-child(5)::before{background:#d97706}
+html body .p30-kpis button:nth-child(6)::before{background:var(--lsp-new)}
+html body .p30-kpis button:nth-child(6) b{color:var(--lsp-new)}
+html body .p30-kpis b{font-weight:700;letter-spacing:-.02em}
+html body .p30-stages span{border-radius:99px}
+
+/* Borradores locales: gris = sin publicar aún */
+html body .p30-draft{border-radius:var(--lsp-radius-sm);background:var(--lsp-neutral-bg);border:1px solid var(--lsp-neutral-line);color:var(--lsp-text)}
+
+/* ---------- Diálogos ---------- */
+html body .p26-modal-fondo{backdrop-filter:none!important;background:rgba(15,23,42,.55)}
+html body .p26-modal-fondo>*{border-radius:var(--lsp-radius)!important;box-shadow:0 24px 60px -20px rgba(15,23,42,.5)!important}
+
+/* ---------- Libros digitales ---------- */
+#libros .lb-cabecera{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+#libros .lb-cabecera .accion-secundaria{width:auto;min-width:150px;margin-top:0;padding:10px 18px}
+#libros .lb-ayuda{margin:2px 0 0;color:var(--lsp-muted);font-size:13px;max-width:62ch}
+#libros .lb-subtitulo{margin:22px 0 10px;font-size:15px;font-weight:700;color:var(--lsp-ink)}
+#libros .lb-resumen{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+#libros .lb-chip{display:inline-flex;gap:5px;align-items:baseline;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid}
+#libros .lb-chip-ok{background:var(--lsp-ok-bg);border-color:var(--lsp-ok-line);color:var(--lsp-ok)}
+#libros .lb-chip-oculto{background:var(--lsp-neutral-bg);border-color:var(--lsp-neutral-line);color:var(--lsp-neutral)}
+#libros .lb-chip-nuevo{background:var(--lsp-new-bg);border-color:var(--lsp-new-line);color:var(--lsp-new)}
+#libros .lb-mensaje{margin:12px 0 0;padding:11px 14px;border-radius:var(--lsp-radius-sm);border:1px solid var(--lsp-info-line);background:var(--lsp-info-bg);color:var(--lsp-info);font-size:13px;font-weight:600}
+#libros .lb-mensaje[data-tipo=ok]{background:var(--lsp-ok-bg);border-color:var(--lsp-ok-line);color:var(--lsp-ok)}
+#libros .lb-mensaje[data-tipo=error]{background:var(--lsp-err-bg);border-color:var(--lsp-err-line);color:var(--lsp-err)}
+#libros .lb-mensaje[data-tipo=aviso]{background:var(--lsp-warn-bg);border-color:var(--lsp-warn-line);color:var(--lsp-warn)}
+#libros .lb-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#libros .lb-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px 12px 12px;border:1px solid var(--lsp-line);border-left:5px solid var(--lsp-neutral-line);border-radius:var(--lsp-radius);background:#fff}
+#libros .lb-item.lb-publicado{border-left-color:var(--lsp-ok)}
+#libros .lb-item.lb-oculto{border-left-color:#94a3b8;background:var(--lsp-bg)}
+#libros #lbNuevos .lb-item{border-left-color:var(--lsp-new);background:var(--lsp-new-bg);border-color:var(--lsp-new-line)}
+#libros .lb-tapa{display:block;width:64px;aspect-ratio:520/735;border-radius:6px;overflow:hidden;background:var(--lsp-neutral-bg);box-shadow:0 4px 10px -4px rgba(15,23,42,.35)}
+#libros .lb-tapa img{display:block;width:100%;height:100%;object-fit:cover}
+#libros .lb-tapa-vacia{display:grid;place-items:center;background:linear-gradient(160deg,#dbe3ee,#cbd5e1)}
+#libros .lb-tapa-vacia::after{content:"📘";font-size:24px;opacity:.7}
+#libros .lb-item.lb-oculto .lb-tapa img{filter:grayscale(1);opacity:.6}
+#libros .lb-datos{display:grid;gap:2px;min-width:0}
+#libros .lb-titulo{font-size:15px;font-weight:700;color:var(--lsp-ink);line-height:1.3}
+#libros .lb-autor{font-size:12.5px;color:var(--lsp-muted)}
+#libros .lb-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:12px;color:var(--lsp-muted)}
+#libros .lb-estado{padding:2px 10px;border-radius:99px;font-weight:700;border:1px solid}
+#libros .lb-estado-ok{background:var(--lsp-ok-bg);border-color:var(--lsp-ok-line);color:var(--lsp-ok)}
+#libros .lb-estado-oculto{background:var(--lsp-neutral-bg);border-color:var(--lsp-neutral-line);color:var(--lsp-neutral)}
+#libros .lb-estado-nuevo{background:#fff;border-color:var(--lsp-new-line);color:var(--lsp-new)}
+#libros .lb-web{font-weight:600}
+#libros .lb-web-ok{color:var(--lsp-info)}
+#libros .lb-web-espera{color:var(--lsp-warn)}
+#libros .lb-acciones{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#libros .lb-btn{width:auto;min-height:40px;margin:0;padding:8px 16px;border-radius:var(--lsp-radius-sm);border:1px solid var(--lsp-line-strong);background:#fff;color:var(--lsp-ink);font-size:13px;font-weight:600;cursor:pointer;box-shadow:none;transition:background-color .15s,border-color .15s}
+#libros .lb-btn:hover:not(:disabled){background:var(--lsp-neutral-bg);border-color:#94a3b8}
+#libros .lb-btn-publicar{background:var(--lsp-ok);border-color:var(--lsp-ok);color:#fff}
+#libros .lb-btn-publicar:hover:not(:disabled){background:#126b32;border-color:#126b32}
+#libros .lb-btn:disabled{opacity:.55;cursor:not-allowed}
+#libros .lb-vacio{padding:18px;border:1px dashed var(--lsp-line-strong);border-radius:var(--lsp-radius);color:var(--lsp-muted);text-align:center}
+#libros .lb-como{margin-top:22px;padding:12px 16px;border:1px solid var(--lsp-line);border-radius:var(--lsp-radius);background:var(--lsp-bg);font-size:13px;color:var(--lsp-text)}
+#libros .lb-como summary{cursor:pointer;font-weight:600;color:var(--lsp-ink)}
+#libros .lb-como ol{margin:10px 0 6px;padding-left:20px}
+#libros .lb-como code{padding:1px 6px;border-radius:5px;background:#e2e8f0;font-size:12px}
+
+/* ---------- Móvil ---------- */
+@media(max-width:700px),(pointer:coarse){
+  html body{padding-top:8px}
+  .lsp-cabecera{padding:14px 16px 18px;gap:12px}
+  .lsp-cabecera::after{left:16px}
+  .lsp-logo{width:42px;height:42px}
+  html body .lsp-cabecera h1,html.modo-movil-real body .lsp-cabecera h1{font-size:18px!important}
+  html body .lsp-cabecera .subtitulo{font-size:12px}
+  html body .tipos{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:8px}
+  html body .tipos button.tipo,html.modo-movil-real body .tipos button.tipo{min-height:46px!important;font-size:12.5px!important;padding:9px 8px 9px 14px!important}
+  html body .panel{padding:14px}
+  #libros .lb-item{grid-template-columns:56px minmax(0,1fr);}
+  #libros .lb-tapa{width:56px}
+  #libros .lb-acciones{grid-column:1/-1;justify-content:stretch}
+  #libros .lb-acciones .lb-btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){html body *{transition:none!important;animation:none!important}}
+
+/* La pestaña activa de WEB usaba un degradado propio; ahora sigue la misma regla que las demás */
+html body .tipo[data-tipo="web"].activo{background:var(--lsp-ink)!important;border-color:var(--lsp-ink)!important}
+</style>
+<script id="panelLibros">
+/* Sección «Libros»: mostrar u ocultar libros digitales en la web. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const SITIO='https://lspedia.site';
+let datos=null,cargando=false,ocupado=false,estadoWeb=null,cargadoUnaVez=false;
+
+function rpc(nombre,extra){
+  const auth=(typeof payloadAutorizacionEditor==='function')?payloadAutorizacionEditor():{};
+  return new Promise((ok,mal)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>mal(new Error((e&&e.message)||String(e))))[nombre](Object.assign({},auth,extra||{})));
+}
+function mensaje(texto,tipo){
+  const m=$('lbMensaje');if(!m)return;
+  m.textContent=texto||'';m.hidden=!texto;m.dataset.tipo=tipo||'info';
+}
+function el(tag,clase,texto){const e=document.createElement(tag);if(clase)e.className=clase;if(texto!=null)e.textContent=texto;return e;}
+function pintarResumen(){
+  const r=$('lbResumen');if(!r||!datos)return;
+  const pub=datos.libros.filter(l=>l.publicado).length,oc=datos.libros.length-pub,nuevos=datos.sinRegistrar.length;
+  r.replaceChildren();
+  [['ok',pub,pub===1?'publicado':'publicados'],['oculto',oc,oc===1?'oculto':'ocultos'],['nuevo',nuevos,nuevos===1?'por registrar':'por registrar']].forEach(([k,n,t])=>{
+    const c=el('span','lb-chip lb-chip-'+k);c.append(el('b','',String(n)),document.createTextNode(' '+t));r.append(c);
+  });
+}
+function portada(l){
+  const caja=el('span','lb-tapa');
+  if(l.portada){
+    const img=document.createElement('img');
+    img.src=SITIO+'/libros/'+encodeURIComponent(l.carpeta)+'/'+encodeURIComponent(l.portada);
+    img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+    img.addEventListener('error',()=>{img.remove();caja.classList.add('lb-tapa-vacia');});
+    caja.append(img);
+  }else caja.classList.add('lb-tapa-vacia');
+  return caja;
+}
+function insigniaWeb(l){
+  if(!estadoWeb||!(l.id in estadoWeb))return null;
+  const enWeb=estadoWeb[l.id];
+  if(enWeb===l.publicado)return el('span','lb-web lb-web-ok','En la web: al día');
+  return el('span','lb-web lb-web-espera','En la web: actualizando (1–2 min)');
+}
+function tarjeta(l){
+  const li=el('li','lb-item '+(l.publicado?'lb-publicado':'lb-oculto'));
+  li.dataset.id=l.id;
+  const datosEl=el('div','lb-datos');
+  datosEl.append(el('strong','lb-titulo',l.titulo));
+  if(l.autor)datosEl.append(el('span','lb-autor',l.autor));
+  const meta=el('span','lb-meta');
+  meta.append(el('span','lb-pag',l.paginas?l.paginas+' páginas':'Libro digital'));
+  const estado=el('span','lb-estado '+(l.publicado?'lb-estado-ok':'lb-estado-oculto'),l.enCatalogo===false?'Sin registrar':(l.publicado?'Publicado':'Oculto'));
+  if(l.enCatalogo===false)estado.className='lb-estado lb-estado-nuevo';
+  meta.append(estado);
+  const web=l.enCatalogo===false?null:insigniaWeb(l);
+  if(web)meta.append(web);
+  datosEl.append(meta);
+  const acciones=el('div','lb-acciones');
+  if(l.enCatalogo===false){
+    const b1=el('button','lb-btn','Registrar oculto');b1.type='button';b1.onclick=()=>cambiar(l,false,true);
+    const b2=el('button','lb-btn lb-btn-publicar','Publicar ahora');b2.type='button';b2.onclick=()=>cambiar(l,true,true);
+    acciones.append(b1,b2);
+  }else if(l.publicado){
+    const b=el('button','lb-btn lb-btn-ocultar','Ocultar');b.type='button';b.onclick=()=>cambiar(l,false,false);acciones.append(b);
+  }else{
+    const b=el('button','lb-btn lb-btn-publicar','Publicar');b.type='button';b.onclick=()=>cambiar(l,true,false);acciones.append(b);
+  }
+  li.append(portada(l),datosEl,acciones);
+  return li;
+}
+function pintar(){
+  if(!datos)return;
+  const lista=$('lbLista'),nuevos=$('lbNuevos');
+  lista.replaceChildren();nuevos.replaceChildren();lista.setAttribute('aria-busy','false');
+  if(!datos.libros.length){lista.append(el('li','lb-vacio','Todavía no hay libros en la biblioteca.'));}
+  datos.libros.forEach(l=>lista.append(tarjeta(l)));
+  $('lbNuevosBloque').hidden=!datos.sinRegistrar.length;
+  datos.sinRegistrar.forEach(l=>nuevos.append(tarjeta(l)));
+  pintarResumen();
+  if(datos.aviso)mensaje(datos.aviso,'aviso');
+}
+async function verificarWeb(){
+  try{const r=await rpc('lspLibrosVerificarWeb');estadoWeb=r&&r.ok?r.estado:null;pintar();}catch(_){estadoWeb=null;}
+}
+async function cargar(forzar){
+  if(cargando)return;cargando=true;
+  const btn=$('lbActualizar');if(btn){btn.disabled=true;}
+  if(!datos)mensaje('Cargando libros…','info');
+  try{
+    datos=await rpc('lspLibrosListar');
+    cargadoUnaVez=true;
+    mensaje('', 'info');pintar();verificarWeb();
+  }catch(e){
+    $('lbLista').setAttribute('aria-busy','false');
+    mensaje('No pude cargar los libros. '+e.message+' Pulsa «Actualizar lista» para reintentar.','error');
+  }finally{cargando=false;if(btn)btn.disabled=false;}
+}
+async function cambiar(l,publicar,registrar){
+  if(ocupado)return;
+  const decision=(typeof decisionPublicador26==='function')?await decisionPublicador26({
+    icono:publicar?'📗':'🙈',
+    titulo:publicar?'¿Publicar este libro?':(registrar?'¿Registrar el libro como oculto?':'¿Ocultar este libro?'),
+    texto:publicar?('«'+l.titulo+'» dejará de verse en gris y todos los visitantes podrán abrirlo y leerlo.'):('«'+l.titulo+'» seguirá en la biblioteca, pero en gris y sin poder abrirse. Puedes publicarlo otra vez cuando quieras.'),
+    botones:[{id:'si',texto:publicar?'Publicar':(registrar?'Registrar oculto':'Ocultar'),clase:'primario'},{id:'no',texto:'Cancelar'}]
+  }):(confirm('¿Continuar?')?'si':'no');
+  if(decision!=='si')return;
+  ocupado=true;
+  document.querySelectorAll('#libros .lb-btn').forEach(b=>b.disabled=true);
+  mensaje((publicar?'Publicando':'Guardando')+' «'+l.titulo+'»…','info');
+  try{
+    const r=await rpc('lspLibrosCambiarEstado',{id:l.id,publicado:publicar,registrar:!!registrar});
+    datos=r;estadoWeb=null;pintar();
+    mensaje(publicar?'«'+l.titulo+'» está publicado. La web lo habilitará en 1–2 minutos.':'«'+l.titulo+'» quedó oculto. La web lo mostrará en gris en 1–2 minutos.','ok');
+    setTimeout(verificarWeb,45000);
+  }catch(e){
+    mensaje('No se guardó el cambio. '+e.message,'error');
+    document.querySelectorAll('#libros .lb-btn').forEach(b=>b.disabled=false);
+  }finally{ocupado=false;}
+}
+const previo=cambiarTipo;
+cambiarTipo=async function(tipo,boton){
+  const sec=$('libros');
+  const r=await previo(tipo,boton);
+  if(!sec)return r;
+  const activo=tipoActual==='libros';
+  sec.classList.toggle('oculto',!activo);
+  if(activo){
+    const bp=$('btnPublicar');if(bp)bp.style.display='none';
+    const ep=$('estadoPrevioPublicacion');if(ep)ep.style.display='none';
+    const ayuda=$('lsp-panel-ayuda');if(ayuda)ayuda.hidden=true;
+    const nombre=$('publicadorShellSectionV283');if(nombre)nombre.textContent='Libros';
+    if(!cargadoUnaVez)cargar();
+  }
+  return r;
+};
+const b=$('lbActualizar');if(b)b.onclick=()=>cargar(true);
+window.PanelLibros={cargar,cambiar};
+})();
+</script>
+
+<style>
+.lsp31-wrap{position:relative;margin:0 0 6px}.lsp31-wrap>input{width:100%;margin:0}.lsp31-search{margin-bottom:5px!important;min-height:42px!important;background:#f6fbff!important}.lsp31-list{position:absolute;left:0;right:0;top:100%;z-index:9999;max-height:240px;overflow:auto;background:#fff;border:1px solid #b8d8ec;border-radius:12px;box-shadow:0 12px 25px #163b6124;padding:4px}.lsp31-list[hidden]{display:none!important}.lsp31-list button{display:block;width:100%;border:0;background:transparent;text-align:left;color:#183c58;padding:10px 12px;min-height:42px;font:inherit;font-size:14px;border-radius:8px;cursor:pointer}.lsp31-list button:hover,.lsp31-list button[aria-selected=true]{background:#e8f5ff;color:#075985}.lsp31-list small{display:block;color:#64748b;font-size:11px;padding:6px 10px}.p26-progreso-barra{height:10px!important}.p26-progreso-texto{font-variant-numeric:tabular-nums}.lsp31-wrap input:focus{outline:2px solid #64b5e8;outline-offset:1px}
+</style>
+<script id="lsp31">
+(function(){'use strict';
+const $=id=>document.getElementById(id), norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let cache={}, loading=false, again=false, active=null, seq=0;
+function cargar(){if(loading){again=true;return;}loading=true;google.script.run.withSuccessHandler(r=>{cache=r||{};loading=false;if(again){again=false;cargar();}if(active)active.render();}).withFailureHandler(()=>{loading=false;if(again){again=false;cargar();}}).lspSugerencias31(payloadAutorizacionEditor());}
+const origen=id=>{if(id.startsWith('voc'))return 'vocabulario';if(id.startsWith('alf'))return 'alfabetizacion';if(id.startsWith('edit')||id.startsWith('borrador')){const v=($(id.startsWith('edit')?'editOrigen':'borradorOrigen')||{}).value;return v==='vocabulario'?'vocabulario':v==='ejemplos'?'alfabetizacion':'diccionario';}return 'diccionario';};
+function lista(id,campo){const grupo=origen(id), local=(cache[grupo]||{})[campo]||[];if(campo==='etiquetas')return [...local,...((cache.diccionario||{}).etiquetas||[]),...((cache.vocabulario||{}).etiquetas||[])];return local;}
+function eventos(el){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+function instalar(el,fuente,op){if(!el||el.dataset.lsp31)return;el.dataset.lsp31='1';const wrap=document.createElement('div');wrap.className='lsp31-wrap';el.before(wrap);wrap.append(el);const menu=document.createElement('div');menu.id='lsp31-list-'+(++seq);menu.className='lsp31-list';menu.setAttribute('role','listbox');menu.hidden=true;wrap.append(menu);el.setAttribute('autocomplete','off');el.setAttribute('role','combobox');el.setAttribute('aria-autocomplete','list');el.setAttribute('aria-controls',menu.id);el.setAttribute('aria-expanded','false');let options=[],index=-1;
+ const controller={render,close};function close(){menu.hidden=true;el.setAttribute('aria-expanded','false');el.removeAttribute('aria-activedescendant');if(active===controller)active=null;}
+ function fragment(){const v=el.value;return op.multi?v.split(/[,;|]/).pop().trim():v.trim();}
+ function render(){if(el.disabled||document.activeElement!==el){close();return;}if(active&&active!==controller)active.close();active=controller;const q=norm(fragment()),used=new Set(op.multi?el.value.split(/[,;|]/).slice(0,-1).map(norm):[]),seen=new Set();options=fuente().filter(v=>{const k=norm(v);if(!k||seen.has(k)||used.has(k)||(!op.choose&&k===q))return false;seen.add(k);return !q||k.includes(q);}).sort((a,b)=>Number(!norm(a).startsWith(q))-Number(!norm(b).startsWith(q))||a.localeCompare(b,'es',{sensitivity:'base'})).slice(0,8);index=-1;menu.replaceChildren();if(!options.length){close();return;}const hint=document.createElement('small');hint.textContent='Sugerencias existentes · selecciona para completar';menu.append(hint);options.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.id=menu.id+'-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected','false');b.tabIndex=-1;b.textContent=v;b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>choose(v);menu.append(b);});menu.hidden=false;el.setAttribute('aria-expanded','true');}
+ function choose(v){if(op.choose){op.choose(v);el.value='';}else if(op.multi){const parts=el.value.split(/[,;|]/).slice(0,-1).map(s=>s.trim()).filter(Boolean);el.value=[...parts,v].join(', ');eventos(el);}else{el.value=v;eventos(el);}close();}
+ function highlight(){const bs=menu.querySelectorAll('button');bs.forEach((b,i)=>b.setAttribute('aria-selected',String(i===index)));if(bs[index]){el.setAttribute('aria-activedescendant',bs[index].id);bs[index].scrollIntoView({block:'nearest'});}}
+ el.addEventListener('input',render);el.addEventListener('focus',render);el.addEventListener('blur',()=>setTimeout(()=>{if(!wrap.contains(document.activeElement))close();},160));el.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return;}if(menu.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();index=index<0?(e.key==='ArrowDown'?0:options.length-1):(index+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;highlight();}else if((e.key==='Enter'||e.key==='Tab')&&(index>=0||e.key==='Enter')&&options.length){if(e.key==='Enter')e.preventDefault();choose(options[Math.max(0,index)]);}});
+}
+function selectSearch(id){const s=$(id);if(!s)return;const inp=document.createElement('input');inp.type='search';inp.className='lsp31-search';inp.placeholder='Escribe para buscar…';inp.setAttribute('aria-label','Buscar '+(/Nivel/.test(id)?'nivel':'categoría'));s.before(inp);instalar(inp,()=>Array.from(s.options).filter(o=>o.value&&o.value!=='__NUEVA__'&&o.value!=='__TODAS__').map(o=>o.textContent.trim()),{choose:v=>{if(s.disabled)return;const o=Array.from(s.options).find(o=>o.textContent.trim()===v);if(o){s.value=o.value;eventos(s);}}});}
+['dicCategoria','vocCategoria','borradorCategoria','editCategoriaNueva','editFiltroCategoria','editIconoCategoria','deleteCategoria','vocNivel','alfNivel','editNivel'].forEach(selectSearch);
+['dic','voc','edit','borrador','alf'].forEach(pre=>{[['Palabra','palabra'],['Variantes','variantes'],['Etiquetas','etiquetas']].forEach(([suffix,campo])=>{const id=pre+suffix;instalar($(id),()=>lista(id,campo),{multi:campo!=='palabra'});});});
+[['dicCategoriaNueva','dicCategoria'],['vocCategoriaNueva','vocCategoria'],['borradorNuevaCategoria','borradorCategoria']].forEach(([id,sid])=>{instalar($(id),()=>Array.from($(sid).options).filter(o=>o.value&&o.value!=='__NUEVA__').map(o=>o.value),{choose:v=>{const s=$(sid);s.value=v;eventos(s);}});});
+// Reload after the existing panel refresh, including publication and edits.
+const original=cargarDatos;cargarDatos=function(d){const r=original(d);cargar();return r;};cargar();
+let trabajo=null,timer=null,porcentaje=0;
+function detener(){trabajo=null;clearTimeout(timer);timer=null;}
+function consultar(id){if(trabajo!==id)return;google.script.run.withSuccessHandler(r=>{if(trabajo!==id)return;if(r&&Number(r.porcentaje)>porcentaje&&Number(r.porcentaje)<100){porcentaje=Number(r.porcentaje);window.lspPintarProgreso31(porcentaje,r.mensaje);}timer=setTimeout(()=>consultar(id),1500);}).withFailureHandler(()=>{if(trabajo===id)timer=setTimeout(()=>consultar(id),3500);}).lspConsultarProgreso31(Object.assign({},payloadAutorizacionEditor(),{progresoId31:id}));}
+window.LSPProgreso31={detener,iniciar(){detener();const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);trabajo=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');porcentaje=40;window.lspPintarProgreso31(40,'Datos e imágenes preparados. Procesando en el servidor…');const id=trabajo;timer=setTimeout(()=>consultar(id),1000);return id;}};
+})();
+</script>
+
+<style id="web32-css">
+#web .web32-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:12px;border:1px solid #dce5f0;border-radius:14px;background:#fff;color:#34465e;font-size:13px}
+#web .web32-load{flex:1 1 190px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+#web .web32-toolbar a,#web .web32-toolbar button{font:inherit;text-decoration:none;border:1px solid #c6d8ed;border-radius:10px;background:#f7fbff;color:#155a90;padding:10px 12px;cursor:pointer}
+#web .web32-find{margin:0 0 12px;padding:14px;border:1px solid #c8dff5;border-radius:16px;background:#f5faff}#web .web32-find>input{background:white;min-height:48px}#web .web33-persona{margin:12px 0;padding:15px;border:1px solid #dce6f2;border-radius:14px}#web .web33-perfil-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}#web .web33-persona .web-media-actual img{max-height:150px;max-width:100%;object-fit:contain}#web .web33-persona h3{margin-top:0}#web .web33-resource small{display:block;font-size:11px;color:#64748b}@media(max-width:650px){#web .web33-perfil-grid{grid-template-columns:minmax(0,1fr)}}#web .web32-find label{margin:0 0 5px}#web32Results{display:grid;gap:5px;margin:7px 0}#web32Results[hidden],#web .web32-panel[hidden],#web32Progress[hidden]{display:none!important}
+#web32Results button{border:1px solid #dce5f0;background:white;padding:9px 12px;border-radius:10px;text-align:left;color:#173b67;cursor:pointer;font:inherit;font-size:13px}
+#web .web32-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px;border-radius:16px;border:1px solid #dce5f0;background:#f1f5f9;margin-bottom:14px}
+#web .web32-nav button{font:inherit;font-size:13px;font-weight:700;color:#34465e;background:white;border:1px solid #e1e7ef;border-radius:10px;min-height:43px;padding:9px 5px;cursor:pointer;overflow-wrap:anywhere}
+#web .web32-nav button[aria-selected=true]{color:white;background:#155b91;border-color:#155b91;box-shadow:0 4px 10px #155b9129}
+#web .web32-panel{min-width:0;animation:web32-enter .18s ease-out}#web .web32-panel>.editor-bloque{margin:0 0 14px;background:white;padding:16px;border-radius:16px}
+#web .web32-panel .web-card{min-width:0;margin-top:10px;background:#f8fafc}#web .web32-panel .web-grid-2,#web .web32-panel .web-grid-4,#web .web32-panel .web-nav-editor{gap:12px;align-items:start}
+#web .web32-panel .web-card input,#web .web32-panel textarea,#web .web32-panel select,#web .web32-panel input{min-width:0;max-width:100%}#web .web32-panel input[type=file]{font-size:12px;padding:8px;overflow:hidden}#web .web32-panel textarea{min-height:86px}#web .web32-panel label{overflow-wrap:anywhere;line-height:1.35}
+#web .web32-panel .web-inline-3{grid-template-columns:repeat(2,minmax(0,1fr))}#web .web32-panel .web-list-row.web-list-row-5{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;padding:14px;background:#f8fafc;align-items:start}#web .web32-panel .web-list-row.web-list-row-5>div:nth-child(3){grid-column:1/-1}#web .web32-panel .web-toggle-row{gap:10px;min-width:0}#web .web32-panel .web-toggle-row label{flex:1;min-width:0;margin:0}#web .web32-panel .web-toggle-row input[type=checkbox]{flex:0 0 auto;width:20px;height:20px;min-height:20px}
+#web .web32-news{padding:12px;border:1px solid #dce5f0;border-radius:12px;background:#fff;margin-top:10px}#web .web32-news>input:last-child{margin-top:8px}#web .web32-news textarea{margin-top:6px}
+#web .web32-panel .web-media-actual,#web .web32-panel .web-icon-actual{word-break:break-word;max-width:100%}#web .web32-panel .web-advanced{margin-top:12px}#web .web32-panel .wr-launch{margin:5px 0 10px}
+#web .web32-panel .web-danger-box{border-color:#f0c1bc!important;background:#fff8f6!important}
+#web .web-save-bar{min-height:0!important}#web32Progress{display:grid;gap:5px;padding:8px 4px 12px;font-size:12px;color:#34465e}#web32Progress progress{width:100%;height:12px;accent-color:#1677d2}#web32Progress progress[value="100"]{accent-color:#15803d}
+#web .web32-panel :focus-visible,#web .web32-nav button:focus-visible,#web .web32-toolbar button:focus-visible{outline:2px solid #1677d2!important;outline-offset:3px}
+@keyframes web32-enter{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){#web .web32-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#web .web32-panel .web-grid-2,#web .web32-panel .web-grid-4,#web .web32-panel .web-nav-editor,#web .web32-panel .web-inline-3,#web .web32-panel .web-list-row.web-list-row-5{grid-template-columns:minmax(0,1fr)}#web .web32-panel>.editor-bloque{padding:12px}#web .web32-toolbar{padding:10px}#web .web-save-bar{bottom:68px!important}#web .web-save-main-v283{grid-template-columns:minmax(0,1fr) auto!important}#web .web-save-more-btn-v283{min-width:0!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){#web .web32-panel{animation:none}}
+</style>
+<script id="web32-js">
+(function(){'use strict';
+const $=id=>document.getElementById(id),root=$('web');if(!root)return;
+const tabs=Array.from(root.querySelectorAll('[data-web32]')),panels=$('web32Panels'),search=$('web32Buscar'),results=$('web32Results');let timer;
+function select(key,focus){tabs.forEach(t=>{const yes=t.dataset.web32===key;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;$(t.getAttribute('aria-controls')).hidden=!yes;if(yes&&focus)t.focus();});}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t.dataset.web32));t.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();select(tabs[j].dataset.web32,true);});});
+function reveal(el){if(typeof el==='string')el=$(el);if(!el)return;const p=el.closest('.web32-panel');if(p)select(p.id.slice(6));let d=el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details');}el.scrollIntoView({block:'center',behavior:'auto'});if(el.matches('input,select,textarea,button'))el.focus({preventScroll:true});}
+const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function fieldLabel(el, labels) {
+  if (labels.has(el.id)) return labels.get(el.id);
+  const groupLabel = el.closest('label');
+  if (groupLabel) return groupLabel.textContent.trim();
+  return el.getAttribute('title') || el.getAttribute('placeholder') || '';
+}
+
+function runSearch() {
+  const query = norm(search.value.trim());
+  results.replaceChildren();
+  results.hidden = !query;
+  if (!query) return;
+
+  const tokens = query.split(/\s+/);
+  const matches = text => tokens.every(token => text.includes(token));
+  const seen = new Set();
+  const hits = [];
+  function add(label, element, score) {
+    if (seen.has(label)) return;
+    seen.add(label);
+    hits.push({label, element, score});
+  }
+
+  const labels = new Map(Array.from(panels.querySelectorAll('label[for]'), label =>
+    [label.htmlFor, label.textContent.trim()]));
+  for (const tab of tabs) {
+    const panel = $(tab.getAttribute('aria-controls'));
+    const title = tab.textContent.trim();
+    if (matches(norm(title + ' ' + panel.dataset.desc))) add('Abrir sección: ' + title, tab, 20);
+    for (const field of panel.querySelectorAll('input:not([type=hidden]), select, textarea')) {
+      const card = field.closest('.web33-persona, .web-juego-row, .web-card, .web-nav-item, .web-list-row, .web32-news, .editor-bloque');
+      const heading = card && card.querySelector('.web-juego-nombre, h3, h2, b, label');
+      const name = heading ? (heading.value || heading.textContent).trim() : '';
+      const isFile = field.type === 'file';
+      const label = fieldLabel(field, labels) || (isFile ? 'Subir imagen o icono' : '');
+      if (!label) continue;
+      const text = [title, name !== label && name, label].filter(Boolean).join(' · ');
+      const value = isFile || field.type === 'checkbox' ? '' : field.value.slice(0, 200);
+      const searchable = norm([text, field.id, value, isFile && 'foto imagen archivo icono'].filter(Boolean).join(' '));
+      if (matches(searchable)) add(text, field, matches(norm(text)) ? 30 : 10);
+    }
+  }
+
+  hits.sort((a, b) => b.score - a.score);
+  for (const {label, element} of hits.slice(0, 25)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      search.value = '';
+      results.hidden = true;
+      if (element.dataset.web32) select(element.dataset.web32, true);
+      else reveal(element);
+    });
+    results.append(button);
+  }
+  if (!hits.length) results.textContent = 'No se encontraron ajustes. Prueba otra palabra.';
+}
+search.addEventListener('input',runSearch);search.addEventListener('keydown',e=>{if(e.key==='Escape'){search.value='';runSearch();}else if(e.key==='Enter'){const b=results.querySelector('button');if(b){e.preventDefault();b.click();}}});
+function sync(){const busy=WEB_CONFIG_CARGANDO||window.__PUBLICADOR_WEB_GUARDANDO_V28||window.__WEB32_RESTAURANDO, ready=WEB_CONFIG_CARGADA&&!WEB_CONFIG_CARGANDO;panels.inert=!ready;panels.setAttribute('aria-busy',String(!!busy));$('btnGuardarWeb').disabled=!ready||!!busy;$('btnWebMasAccionesV283').disabled=!ready||!!busy;$('web32Reload').disabled=!!busy;$('web32Reload').textContent=ready?'Recargar ajustes':'Cargar configuración';$('web32Load').textContent=WEB_CONFIG_CARGANDO?'Cargando configuración…':window.__WEB32_RESTAURANDO?'Restaurando configuración…':ready?'Configuración cargada · cambios de todas las pestañas se guardan juntos.':'Carga la configuración para habilitar la edición y el guardado.';}
+$('web32Reload').onclick=async()=>{if(window.Panel30&&Panel30.dirty.has('web')){const d=await decisionPublicador26({titulo:'Cambios sin guardar',texto:'Recargar descartará los cambios de WEB en pantalla. Guarda primero si deseas conservarlos.',botones:[{id:'no',texto:'Cancelar'},{id:'yes',texto:'Descartar y recargar',clase:'aviso'}]});if(d!=='yes')return;Panel30.clear('web');root.querySelectorAll('input[type=file]').forEach(el=>el.value='');}cargarConfiguracionWebPublicador(true);};
+function stage(n,msg){clearTimeout(timer);const p=$('web32Progress'),bar=p.querySelector('progress');p.hidden=false;if(n===null)bar.removeAttribute('value');else bar.value=n;p.querySelector('span').textContent=(n===100?'100% · ':'')+msg;sync();if(n===100)timer=setTimeout(()=>{p.hidden=true;},1400);}
+function fail(){clearTimeout(timer);$('web32Progress').hidden=true;sync();}
+window.Web32={sync,stage,fail,focus:reveal};sync();
+})();
+</script>
+
 </body>
 </html>

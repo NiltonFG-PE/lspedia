@@ -24,33 +24,36 @@ const HOJA_HISTORIAL_PUBLICADOR = 'PublicadorHistorial';
 const URL_WEB_APP_LSPEDIA = 'https://script.google.com/macros/s/AKfycbw9d7br5C8C4gfk4dJAY6FHRKTKTMI23bNQvO58OQ5TlPe9z5awMWjNIlCLILNLH0t51w/exec';
 
 
+// Dentro de una misma ejecución se reutiliza la hoja ya abierta. Antes se
+// escribía una propiedad del script en CADA llamada (decenas por solicitud).
+var SPREADSHEET_PUBLICADOR_MEMO_ = null;
+
 function obtenerSpreadsheetPublicador_() {
+  if (SPREADSHEET_PUBLICADOR_MEMO_) return SPREADSHEET_PUBLICADOR_MEMO_;
+
   const activo = SpreadsheetApp.getActiveSpreadsheet();
+  const props = PropertiesService.getScriptProperties();
 
   if (activo) {
-    PropertiesService
-      .getScriptProperties()
-      .setProperty(
-        PROP_PUBLICADOR_SPREADSHEET_ID,
-        activo.getId()
-      );
-
+    if (props.getProperty(PROP_PUBLICADOR_SPREADSHEET_ID) !== activo.getId()) {
+      props.setProperty(PROP_PUBLICADOR_SPREADSHEET_ID, activo.getId());
+    }
+    SPREADSHEET_PUBLICADOR_MEMO_ = activo;
     return activo;
   }
 
-  const id = PropertiesService
-    .getScriptProperties()
-    .getProperty(PROP_PUBLICADOR_SPREADSHEET_ID);
+  const id = props.getProperty(PROP_PUBLICADOR_SPREADSHEET_ID);
 
   if (!id) {
     throw new Error(
       'El Publicador móvil todavía no está vinculado al Google Sheet. ' +
       'Abre el Sheet Proyecto en computadora y ejecuta una vez ' +
-      'instalarPublicadorLSPedia().' 
+      'instalarPublicadorLSPedia().'
     );
   }
 
-  return SpreadsheetApp.openById(id);
+  SPREADSHEET_PUBLICADOR_MEMO_ = SpreadsheetApp.openById(id);
+  return SPREADSHEET_PUBLICADOR_MEMO_;
 }
 
 function asegurarClavePublicadorMovil_() {
@@ -384,6 +387,7 @@ function restaurarSnapshotFilaPublicador_(hoja, fila, snapshot) {
 
 function registrarHistorialPublicador_(accion, origen, hoja, fila, palabra, antes, despues) {
   try {
+    lspInvalidarCachePanelSeguro_();
     const historial = obtenerHojaHistorialPublicador_(true);
     historial.appendRow([
       Utilities.getUuid(),
@@ -1215,7 +1219,26 @@ function fechaDesdeHtmlPublicador_(valor) {
 }
 
 
+var CLAVE_CACHE_ICONOS_CATEGORIAS = 'lsp_iconos_categorias_v1';
+
+// Antes esto llamaba a GitHub en CADA apertura del panel, en cada resumen y
+// en cada publicación. Ahora se recuerda 10 minutos.
 function obtenerRutasIconosCategoriasPublicador_() {
+  const guardado = lspCacheLeerSeguro_(CLAVE_CACHE_ICONOS_CATEGORIAS);
+  if (guardado && typeof guardado === 'object' && !Array.isArray(guardado)) {
+    return guardado;
+  }
+
+  const mapa = obtenerRutasIconosCategoriasSinCachePublicador_();
+
+  if (mapa && Object.keys(mapa).length) {
+    lspCacheGuardarSeguro_(CLAVE_CACHE_ICONOS_CATEGORIAS, mapa, 600);
+  }
+
+  return mapa;
+}
+
+function obtenerRutasIconosCategoriasSinCachePublicador_() {
   const c = configPublicador_();
   const token = comprobarTokenPublicador_();
 
@@ -1299,30 +1322,34 @@ function obtenerValoresUnicosPublicador_(
   hoja,
   encabezado
 ) {
-  const datos =
-    hoja.getDataRange().getDisplayValues();
+  const ultimaFila = hoja.getLastRow();
+  const ultimaColumna = hoja.getLastColumn();
 
-  if (!datos.length) return [];
+  if (ultimaFila < 1 || ultimaColumna < 1) return [];
 
   const encabezados =
-    datos[0].map(function(valor) {
-      return normalizarClavePublicador_(valor);
-    });
+    hoja
+      .getRange(1, 1, 1, ultimaColumna)
+      .getDisplayValues()[0]
+      .map(function(valor) {
+        return normalizarClavePublicador_(valor);
+      });
 
   const columna =
     encabezados.indexOf(
       normalizarClavePublicador_(encabezado)
     );
 
-  if (columna === -1) return [];
+  if (columna === -1 || ultimaFila < 2) return [];
 
+  // Solo se lee la columna que interesa (antes se leía la hoja completa
+  // 4 veces al abrir el panel).
   const valores =
-    datos
-      .slice(1)
+    hoja
+      .getRange(2, columna + 1, ultimaFila - 1, 1)
+      .getDisplayValues()
       .map(function(fila) {
-        return String(
-          fila[columna] || ''
-        ).trim();
+        return String(fila[0] || '').trim();
       })
       .filter(Boolean);
 
@@ -2024,6 +2051,8 @@ function publicarDiccionario_(datos) {
     'Agregar/actualizar imagen de Diccionario: ' + palabra
   );
 
+  lspProgresoPublicacion31_(datos, 60, 'Recursos preparados. Guardando en Sheets…');
+
   const rutasFinales = anteriores.slice();
   imagenesPreparadas.forEach(function(imagenPreparada) {
     rutasFinales[Math.max(0, Number(imagenPreparada.posicion || 1) - 1)] = imagenPreparada.ruta;
@@ -2101,6 +2130,9 @@ function publicarDiccionario_(datos) {
   const fila = filaExistente
     ? actualizarFilaPublicador_(hoja, filaExistente, valores)
     : escribirFilaPublicador_(hoja, valores);
+
+  SpreadsheetApp.flush();
+  lspProgresoPublicacion31_(datos, 80, 'Guardado en Sheets. Finalizando sincronización…');
 
   const sincronizacion =
     ejecutarSincronizacionExistente_(
@@ -2261,6 +2293,8 @@ function publicarVocabulario_(datos) {
     'Agregar/actualizar imagen de Vocabulario: ' + palabra
   );
 
+  lspProgresoPublicacion31_(datos, 60, 'Recursos preparados. Guardando en Sheets…');
+
   const rutasFinales = anteriores.slice();
   imagenesPreparadas.forEach(function(imagenPreparada) {
     rutasFinales[Math.max(0, Number(imagenPreparada.posicion || 1) - 1)] = imagenPreparada.ruta;
@@ -2347,6 +2381,7 @@ function publicarVocabulario_(datos) {
     : escribirFilaPublicador_(hoja, valores);
 
   SpreadsheetApp.flush();
+  lspProgresoPublicacion31_(datos, 80, 'Guardado en Sheets. Finalizando sincronización…');
 
   const sincronizacion =
     sincronizarVocabularioJsonSinLockPublicador_();
@@ -2438,6 +2473,8 @@ function publicarEjemploAlfabetizacion_(datos) {
       palabra
   );
 
+  lspProgresoPublicacion31_(datos, 60, 'Recursos preparados. Guardando en Sheets…');
+
   asegurarEncabezadoPublicador_(
     hoja,
     'nivel'
@@ -2464,6 +2501,9 @@ function publicarEjemploAlfabetizacion_(datos) {
       }
     );
 
+  SpreadsheetApp.flush();
+  lspProgresoPublicacion31_(datos, 80, 'Guardado en Sheets. Finalizando sincronización…');
+
   const sincronizacion =
     ejecutarSincronizacionExistente_(
       hoja,
@@ -2487,7 +2527,8 @@ function publicarEjemploAlfabetizacion_(datos) {
     fila: fila,
     imagen: imagen.ruta,
     orden: orden,
-    sincronizacion: sincronizacion
+    sincronizacion: sincronizacion,
+    sincronizacionDiferida: true
   };
 }
 
@@ -2770,7 +2811,46 @@ function leerJsonGitHubPublicador_(ruta) {
     String(payload.content || '')
       .replace(/\s/g, '');
 
-  if (!contenido) {
+  let texto;
+
+  if (contenido) {
+    texto =
+      Utilities.newBlob(
+        Utilities.base64Decode(contenido)
+      ).getDataAsString('UTF-8');
+  } else if (Number(payload.size || 0) > 0) {
+    /*
+     * La API de GitHub devuelve el contenido VACÍO cuando el archivo pesa más
+     * de 1 MB. Antes eso se interpretaba como "archivo sin datos" y la
+     * protección contra sobrescrituras dejaba de funcionar justo cuando
+     * palabras.json crecía. Ahora se pide el contenido crudo.
+     */
+    const cruda =
+      UrlFetchApp.fetch(
+        url,
+        {
+          method: 'get',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            Accept: 'application/vnd.github.raw+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          },
+          muteHttpExceptions: true
+        }
+      );
+
+    if (cruda.getResponseCode() !== 200) {
+      throw new Error(
+        'No se pudo leer "' +
+        ruta +
+        '" (archivo grande) desde GitHub. Código ' +
+        cruda.getResponseCode() +
+        '.'
+      );
+    }
+
+    texto = cruda.getContentText('UTF-8');
+  } else {
     return {
       sha: payload.sha || '',
       datos: {
@@ -2779,11 +2859,6 @@ function leerJsonGitHubPublicador_(ruta) {
       }
     };
   }
-
-  const texto =
-    Utilities.newBlob(
-      Utilities.base64Decode(contenido)
-    ).getDataAsString('UTF-8');
 
   return {
     sha: payload.sha || '',
@@ -2812,6 +2887,8 @@ function validarSesionEditorPublicador_(datos) {
         'Vuelve a abrirlo desde el enlace privado.'
       );
     }
+  } else if (!SpreadsheetApp.getActiveSpreadsheet()) {
+    throw new Error('Abre el panel desde Sheets o desde su enlace privado.');
   }
 
   comprobarTokenPublicador_();
@@ -5467,6 +5544,8 @@ function guardarIconoCategoriaPublicador_(
       ('Actualizar icono de categoría: ' + categoria)
   );
 
+  lspCacheBorrarSeguro_(CLAVE_CACHE_ICONOS_CATEGORIAS);
+
   return ruta;
 }
 
@@ -5587,7 +5666,11 @@ function extraerBase64Publicador_(dataUrl) {
    GITHUB
    ============================================================ */
 
+var TOKEN_PUBLICADOR_MEMO_ = null;
+
 function comprobarTokenPublicador_() {
+  if (TOKEN_PUBLICADOR_MEMO_) return TOKEN_PUBLICADOR_MEMO_;
+
   const token =
     PropertiesService
       .getScriptProperties()
@@ -5602,6 +5685,7 @@ function comprobarTokenPublicador_() {
     );
   }
 
+  TOKEN_PUBLICADOR_MEMO_ = token;
   return token;
 }
 
@@ -5637,79 +5721,115 @@ function subirArchivoGitHubPublicador_(
     'X-GitHub-Api-Version': '2022-11-28'
   };
 
-  let sha = null;
+  /*
+   * GitHub responde 409 cuando el archivo cambió entre la lectura del sha y
+   * la escritura (por ejemplo, otro commit casi simultáneo). Ante 409, 429,
+   * errores 5xx o cortes de red se vuelve a leer el sha y se reintenta, hasta
+   * 3 intentos en total. Cualquier otro error se informa enseguida, igual
+   * que antes.
+   */
+  const MAX_INTENTOS = 3;
+  const CODIGOS_REINTENTABLES = [409, 429, 500, 502, 503, 504];
 
-  const actual =
-    UrlFetchApp.fetch(
-      url +
-      '?ref=' +
-      encodeURIComponent(c.githubRama),
-      {
-        method: 'get',
-        headers: headers,
-        muteHttpExceptions: true
-      }
-    );
+  let ultimoCodigo = 0;
+  let ultimoDetalle = '';
+  let ultimoError = null;
 
-  if (
-    actual.getResponseCode() === 200
-  ) {
+  for (let intento = 1; intento <= MAX_INTENTOS; intento++) {
     try {
-      sha =
-        JSON.parse(
-          actual.getContentText()
-        ).sha || null;
-    } catch (error) {}
-  }
+      let sha = null;
 
-  const payload = {
-    message: mensaje,
-    content: contenidoBase64,
-    branch: c.githubRama
-  };
+      const actual =
+        UrlFetchApp.fetch(
+          url +
+          '?ref=' +
+          encodeURIComponent(c.githubRama),
+          {
+            method: 'get',
+            headers: headers,
+            muteHttpExceptions: true
+          }
+        );
 
-  if (sha) {
-    payload.sha = sha;
-  }
-
-  const respuesta =
-    UrlFetchApp.fetch(
-      url,
-      {
-        method: 'put',
-        headers: headers,
-        contentType: 'application/json',
-        payload: JSON.stringify(payload),
-        muteHttpExceptions: true
+      if (
+        actual.getResponseCode() === 200
+      ) {
+        try {
+          sha =
+            JSON.parse(
+              actual.getContentText()
+            ).sha || null;
+        } catch (error) {}
       }
-    );
 
-  const codigo =
-    respuesta.getResponseCode();
+      const payload = {
+        message: mensaje,
+        content: contenidoBase64,
+        branch: c.githubRama
+      };
 
-  if (
-    codigo !== 200 &&
-    codigo !== 201
-  ) {
-    let detalle = '';
+      if (sha) {
+        payload.sha = sha;
+      }
 
-    try {
-      detalle =
-        JSON.parse(
-          respuesta.getContentText()
-        ).message || '';
-    } catch (error) {}
+      const respuesta =
+        UrlFetchApp.fetch(
+          url,
+          {
+            method: 'put',
+            headers: headers,
+            contentType: 'application/json',
+            payload: JSON.stringify(payload),
+            muteHttpExceptions: true
+          }
+        );
 
-    throw new Error(
-      'GitHub no pudo guardar "' +
-      ruta +
-      '". Código ' +
-      codigo +
-      (detalle ? ': ' + detalle : '')
-    );
+      const codigo =
+        respuesta.getResponseCode();
+
+      if (
+        codigo === 200 ||
+        codigo === 201
+      ) {
+        return ruta;
+      }
+
+      ultimoCodigo = codigo;
+      ultimoError = null;
+      ultimoDetalle = '';
+
+      try {
+        ultimoDetalle =
+          JSON.parse(
+            respuesta.getContentText()
+          ).message || '';
+      } catch (error) {}
+
+      if (CODIGOS_REINTENTABLES.indexOf(codigo) === -1) {
+        break;
+      }
+    } catch (error) {
+      ultimoError = error;
+      ultimoCodigo = 0;
+    }
+
+    if (intento < MAX_INTENTOS) {
+      Utilities.sleep(800 * intento);
+    }
   }
 
-  return ruta;
+  // Si el último fallo fue una excepción de red, se relanza tal cual (como antes).
+  if (ultimoError) {
+    throw ultimoError;
+  }
+
+  throw new Error(
+    'GitHub no pudo guardar "' +
+    ruta +
+    '". Código ' +
+    ultimoCodigo +
+    (ultimoDetalle ? ': ' + ultimoDetalle : '')
+  );
 }
 
 
@@ -6288,10 +6408,8 @@ function ejecutarSincronizacionExistente_(
       : '';
 
   /*
-   * Vocabulario y AlfabetizacionEjemplos ya se sincronizan mediante
-   * los procesos automáticos del repositorio. No debemos simular
-   * onEdit() en esas hojas porque ese onEdit pertenece al flujo
-   * antiguo y puede intentar llamar funciones que ya no existen.
+   * Vocabulario y Alfabetización se sincronizan desde el panel (botón
+   * "Sincronizar") o con "Sincronizar todo".
    */
   if (
     nombreHoja === c.hojaVocabulario ||
@@ -6308,52 +6426,41 @@ function ejecutarSincronizacionExistente_(
   }
 
   /*
-   * Diccionario conserva la sincronización existente por onEdit().
-   * El Diccionario todavía puede depender de ese flujo para
-   * reflejar la fila nueva en los datos publicados.
+   * Diccionario: antes se llamaba al viejo onEdit() de Código.gs, que
+   * volcaba la hoja "en crudo" sobre data/palabras.json y pisaba el formato
+   * correcto del Publicador. Ahora se usa directamente el constructor
+   * oficial (el mismo del botón "Sincronizar todo"). Quien llama ya tiene
+   * el bloqueo del script, por eso se usa la versión "SinLock".
    */
-  try {
-    if (
-      nombreHoja === c.hojaDiccionario &&
-      typeof onEdit === 'function'
-    ) {
-      const rango =
-        hoja.getRange(
-          fila,
-          1
-        );
-
-      onEdit({
-        range: rango,
-        source:
-          obtenerSpreadsheetPublicador_(),
-        value:
-          rango.getValue()
-      });
+  if (nombreHoja === c.hojaDiccionario) {
+    try {
+      SpreadsheetApp.flush();
+      const r = sincronizarDiccionarioJsonSinLockPublicador_();
 
       return {
         ok: true,
         mensaje:
-          'Sincronización del Diccionario solicitada.'
+          r.actualizado
+            ? 'Diccionario sincronizado con GitHub (' + r.total + ' fichas).'
+            : 'Diccionario ya estaba sincronizado.',
+        total: r.total,
+        actualizado: !!r.actualizado
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        mensaje:
+          'Contenido guardado en Sheets, pero no se pudo sincronizar el Diccionario: ' +
+          (error && error.message ? error.message : String(error)) +
+          ' Puedes reintentar con "Sincronizar todo".'
       };
     }
-
-    return {
-      ok: false,
-      mensaje:
-        nombreHoja === c.hojaDiccionario
-          ? 'El contenido fue guardado, pero no encontré onEdit() para sincronizar el Diccionario.'
-          : 'El contenido fue guardado.'
-    };
-
-  } catch (error) {
-    return {
-      ok: false,
-      mensaje:
-        'Contenido guardado. La sincronización automática respondió: ' +
-        error.message
-    };
   }
+
+  return {
+    ok: false,
+    mensaje: 'El contenido fue guardado.'
+  };
 }
 
 
@@ -8135,10 +8242,28 @@ function leerArchivoGitHubCrudoPublicador22_(ruta) {
     throw new Error('No se pudo leer ' + ruta + ' desde GitHub. Código ' + respuesta.getResponseCode() + '.');
   }
   const payload = JSON.parse(respuesta.getContentText());
+  let contenido = String(payload.content || '').replace(/\s/g, '');
+
+  // Archivos de más de 1 MB: GitHub no incluye el contenido; se pide crudo.
+  if (!contenido && Number(payload.size || 0) > 0) {
+    const cruda = UrlFetchApp.fetch(url, {
+      method: 'get',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/vnd.github.raw+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      },
+      muteHttpExceptions: true
+    });
+    if (cruda.getResponseCode() === 200) {
+      contenido = Utilities.base64Encode(cruda.getContent());
+    }
+  }
+
   return {
     ruta: ruta,
     sha: payload.sha || '',
-    contenido: String(payload.content || '').replace(/\s/g, ''),
+    contenido: contenido,
     tamano: Number(payload.size || 0)
   };
 }
@@ -8214,6 +8339,16 @@ function contarFilasConPalabraPublicador22_(hoja) {
 
 function obtenerDashboardPublicadorLSPedia(datos) {
   authControlPublicador22_(datos);
+
+  const guardado = lspCacheLeerSeguro_('lsp_dashboard_v1');
+  if (guardado) return guardado;
+
+  const resultado = obtenerDashboardSinCachePublicadorLSPedia_(datos);
+  lspCacheGuardarSeguro_('lsp_dashboard_v1', resultado, 60);
+  return resultado;
+}
+
+function obtenerDashboardSinCachePublicadorLSPedia_(datos) {
   const c = configPublicador_();
   const ss = obtenerSpreadsheetPublicador_();
   const dic = ss.getSheetByName(c.hojaDiccionario);
@@ -9422,6 +9557,19 @@ function publicarLotePublicadorLSPedia(datos) {
    ============================================================ */
 function obtenerPendientesPublicadorRapido22(datos) {
   authControlPublicador22_(datos || {});
+
+  // Cada "ver más" o cada letra escrita en el buscador releía las 4 hojas
+  // completas. Ahora se reutiliza el cálculo durante 60 s (y se invalida
+  // solo al guardar algo).
+  const guardado = lspCacheLeerSeguro_('lsp_pendientes_base_v1');
+  if (guardado) return guardado;
+
+  const resultado = obtenerPendientesSinCachePublicador22_(datos);
+  lspCacheGuardarSeguro_('lsp_pendientes_base_v1', resultado, 60);
+  return resultado;
+}
+
+function obtenerPendientesSinCachePublicador22_(datos) {
   const c = configPublicador_();
   const ss = obtenerSpreadsheetPublicador_();
   const salida = {
@@ -9505,10 +9653,30 @@ function obtenerPendientesPublicadorRapido22(datos) {
    img/web-admin/ o video/web-admin/. La web mantiene sus valores HTML
    actuales como respaldo si este archivo no existe o tiene un error.
    ============================================================ */
+function web33PerfilesDef_(){return {"nilton":{"nombre":"Nilton Fernández G.","etiqueta":"Creador de LSPedia","cargo":"Intérprete y traductor de LSP","detalle":"Creador audiovisual y vibecoder","foto":"assets/nilton-fernandez-lsp.jpg"},"carlos":{"nombre":"Carlos Díaz","etiqueta":"COLABORADOR","cargo":"Modelo lingüístico de LSP","detalle":"· Persona sorda","descripcion":"Su experiencia y conocimiento de la comunidad sorda enriquecen el contenido de LSPedia.","foto":"/assets/carlos-diaz-lsp.jpg"}};}
+function web33RecursosDef_(){return {"chat":{"nombre":"Chat en Español","descripcion":"Conversa y escribe","icono":"img/categorias/chat_espanol.webp","orden":1,"activo":true},"libros":{"nombre":"Libros digitales","descripcion":"Lee libros en pantalla","icono":"img/categorias/libros_digitales.webp","orden":5,"activo":true},"senasvoz":{"nombre":"Señas a texto y voz","descripcion":"Convierte señas en texto y voz","icono":"","orden":6,"activo":true,"etiqueta":"Próximamente"},"miembros":{"nombre":"Zona de miembros","icono":"","orden":7,"activo":true,"etiqueta":"Próximamente"}};}
+function web33SopaDef_(){return {"nombre":"Sopa de Señas","descripcion":"Encuentra palabras por temas","icono":"","orden":3,"etiqueta":"","activo":true};}
+function web33MigrarOrden_(cfg,anterior){if(anterior&&anterior.recursosExtra)return;var h=cfg.herramientas||{};if(h.alfabeto&&h.jugar&&h.subtitulos&&Number(h.alfabeto.orden)===1&&Number(h.jugar.orden)===2&&Number(h.subtitulos.orden)===3){h.alfabeto.orden=2;h.jugar.orden=3;h.subtitulos.orden=4;}}
+function web33NormalizarIcono_(valor) {
+  const icono = textoWebPublicador_(valor, 400);
+  if (!icono || !/[:/\\]/.test(icono)) return icono;
+  if (!/^(?:https:\/\/[^/]+\/|\/?(?:assets|img)\/)[^?#]+\.(?:png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$/i.test(icono)
+      || /[\\\u0000-\u001f]/.test(icono)) {
+    throw new Error('Usa un icono de imagen HTTPS, una ruta de assets o img, o un símbolo.');
+  }
+  return icono;
+}
+function web33Normalizar_(cfg,entrada){
+  const perfiles=entrada.perfiles||{},recursos=entrada.recursosExtra||{};
+  Object.keys(web33PerfilesDef_()).forEach(function(k){const src=perfiles[k]||{},dst=cfg.perfiles[k],def=web33PerfilesDef_()[k];Object.keys(def).forEach(function(f){if(f==='foto'||!Object.prototype.hasOwnProperty.call(src,f))return;const v=textoWebPublicador_(src[f],f==='descripcion'?1000:160);if(f==='nombre'&&!v)throw new Error('El nombre del perfil no puede quedar vacío.');dst[f]=v;});});
+  Object.keys(web33RecursosDef_()).forEach(function(k){const src=recursos[k]||{},dst=cfg.recursosExtra[k],def=web33RecursosDef_()[k];['nombre','descripcion','etiqueta'].forEach(function(f){if(!(f in def)||!Object.prototype.hasOwnProperty.call(src,f))return;const v=textoWebPublicador_(src[f],f==='descripcion'?240:100);if(f==='nombre'&&!v)throw new Error('El nombre del recurso no puede quedar vacío.');dst[f]=v;});if(Object.prototype.hasOwnProperty.call(src,'icono'))dst.icono=web33NormalizarIcono_(src.icono);if(Object.prototype.hasOwnProperty.call(src,'orden'))dst.orden=Math.max(1,Math.min(30,Number(src.orden)||def.orden));if(Object.prototype.hasOwnProperty.call(src,'activo'))dst.activo=src.activo!==false;});
+}
+
 function configWebPublicadorPorDefecto_() {
   return {
     version: 2,
     actualizadoEn: '',
+    perfiles:web33PerfilesDef_(), recursosExtra:web33RecursosDef_(),
     header: {
       logo: 'video/lspedia_transparente.webm',
       logoOscuro: '',
@@ -9517,7 +9685,7 @@ function configWebPublicadorPorDefecto_() {
       menu: {
         diccionario: { texto:'Diccionario', icono:'img/icons/nav/icono-diccionario.webp', visible:true },
         vocabulario: { texto:'Vocabulario', icono:'img/icons/nav/icono-vocabulario.webp', visible:true },
-        herramientas: { texto:'Herramientas', icono:'img/icons/nav/icono-herramientas.webp', visible:true },
+        herramientas: { texto:'Recursos', icono:'img/icons/nav/icono-herramientas.webp', visible:true },
         nosotros: { texto:'Sobre Nosotros', icono:'img/icons/nav/icono-nosotros.png', visible:true }
       }
     },
@@ -9567,13 +9735,14 @@ function configWebPublicadorPorDefecto_() {
     aviso:{activo:false,tipo:'info',titulo:'',mensaje:'',estilo:{tituloNegrita:true,tituloCursiva:false,mensajeNegrita:false,mensajeCursiva:false},botonTexto:'Ver más',url:'',inicio:'',fin:'',frecuencia:'siempre'},
     novedades:{activo:false,titulo:'Lo nuevo en LSPedia',items:[]},
     herramientas:{
-      alfabeto:{nombre:'Alfabeto y números',descripcion:'Mira, reconoce y practica letras y números',icono:'🔤',orden:1,activo:true},
-      jugar:{nombre:'Jugar',descripcion:'Aprende tocando, ordenando y resolviendo',icono:'🎮',orden:2,activo:true},
-      subtitulos:{nombre:'Subtítulos',descripcion:'Convierte la voz en texto en tiempo real',icono:'CC',orden:3,activo:true}
+      alfabeto:{nombre:'Alfabeto y números',descripcion:'Practica letras y números',icono:'🔤',orden:1,activo:true},
+      jugar:{nombre:'Jugar',descripcion:'Aprende jugando y resolviendo',icono:'🎮',orden:2,activo:true},
+      subtitulos:{nombre:'Subtítulos',descripcion:'Convierte la voz en texto',icono:'CC',orden:3,activo:true}
     },
     juegos:{
       adivina:{nombre:'Adivina qué soy',descripcion:'Mira las señas y mueve el celular',icono:'🎭',orden:1,etiqueta:'',activo:true},
       caras:{nombre:'Caras y gestos',descripcion:'Mira, expresa y adivina',icono:'😀',orden:2,etiqueta:'',activo:true},
+      sopa:web33SopaDef_(),
       chat:{nombre:'Chat en Español',descripcion:'Conversa, escribe y mejora',icono:'💬',orden:3,etiqueta:'',activo:true},
       completar:{nombre:'Completar la palabra',descripcion:'Lleva la letra al espacio',icono:'🔤',orden:4,etiqueta:'',activo:true},
       unir:{nombre:'Unir con flechas',descripcion:'Arrastra y conecta',icono:'🔗',orden:5,etiqueta:'',activo:true},
@@ -9660,6 +9829,8 @@ function enlaceWebPublicador_(valor, soloHttp) {
 function normalizarConfigWebPublicador_(entrada, anterior) {
   const cfg = mezclarConfigWebPublicador_(configWebPublicadorPorDefecto_(), anterior || {});
   entrada = entrada || {};
+  web33MigrarOrden_(cfg,anterior);
+  web33Normalizar_(cfg,entrada);
   const listaClaves = function(v, permitidas, maximo) {
     const out = [];
     (Array.isArray(v) ? v : []).forEach(function(x){
@@ -9864,6 +10035,7 @@ function obtenerConfiguracionWebLSPedia(datos) {
   const config = actual && actual.datos
     ? mezclarConfigWebPublicador_(base, actual.datos)
     : base;
+  web33MigrarOrden_(config,actual&&actual.datos);
   return { ok:true, existe:!!actual, config:config };
 }
 
@@ -9901,8 +10073,27 @@ function prepararArchivoWebPublicador_(archivo, nombreBase) {
 }
 
 
+function validarImagenWebPublicador_(archivo) {
+  // La firma se verifica con los primeros doce bytes, sin duplicar todo el archivo en memoria.
+  const bytes = Utilities.base64Decode(archivo.base64.slice(0, 16)).map(function(byte) {
+    return byte & 255;
+  });
+  const ext = extensionArchivoWebPublicador_(archivo.ruta);
+  const firmas = {png:[137,80,78,71,13,10,26,10],jpg:[255,216,255],webp:[82,73,70,70]};
+  const coincide = firmas[ext].every(function(byte, i) { return bytes[i] === byte; });
+  const esWebP = ext !== 'webp' || [87,69,66,80].every(function(byte, i) { return bytes[8+i] === byte; });
+  if (!coincide || !esWebP) throw new Error('El archivo seleccionado no contiene una imagen válida.');
+}
+
+
 function leerTextoRuntimeWebPublicador28_(ruta) {
-  const archivo = leerArchivoGitHubCrudoPublicador22_(ruta);
+  let archivo = null;
+  try {
+    archivo = leerArchivoGitHubCrudoPublicador22_(ruta);
+  } catch (_errorLectura) {
+    // La auditoría decide si puede continuar cuando falta un módulo.
+    return '';
+  }
   if (!archivo || !archivo.contenido) return '';
   try {
     return Utilities.newBlob(
@@ -9922,10 +10113,13 @@ function auditarRuntimeWebPublicador28_() {
   const base = leerTextoRuntimeWebPublicador28_('js/web-config.js');
 
   if (!avanzado) {
-    errores.push('No pude leer js/web-config-v27.js.');
+    errores.push('No pude verificar js/web-config-v27.js.');
     comprobaciones.push({ok:false,texto:'Módulo WEB avanzado disponible.'});
   } else {
     comprobaciones.push({ok:true,texto:'Módulo WEB avanzado disponible.'});
+    if (avanzado.indexOf('function web33Aplicar()') === -1 || avanzado.indexOf('web33Aplicar();') === -1) {
+      errores.push('La ampliación de Equipo y Recursos todavía no está disponible en GitHub.');
+    }
     const idempotente = avanzado.indexOf('let aplicando=false') !== -1 &&
       avanzado.indexOf('if(aplicando)return') !== -1;
     comprobaciones.push({ok:idempotente,texto:'Protección idempotente contra aplicaciones repetidas.'});
@@ -9942,7 +10136,7 @@ function auditarRuntimeWebPublicador28_() {
   }
 
   if (!base) {
-    errores.push('No pude leer js/web-config.js.');
+    errores.push('No pude verificar js/web-config.js.');
     comprobaciones.push({ok:false,texto:'Módulo WEB base disponible.'});
   } else {
     comprobaciones.push({ok:true,texto:'Módulo WEB base disponible.'});
@@ -10017,11 +10211,18 @@ function guardarConfiguracionWebLSPedia(datos) {
       throw new Error('La configuración WEB cambió desde que abriste el panel. Recarga WEB antes de guardar para no sobrescribir cambios más recientes.');
     }
 
+    LSP_FORMATOS_DESCARTADOS_ = [];
     const cfg = normalizarConfigWebPublicador_(datos && datos.config || {}, anterior);
     validarConfigWebCriticaPublicador28_(cfg);
     const archivos = datos && datos.archivos || {};
 
     const mapa = [
+      ['perfil_nilton','perfil-nilton',function(r){cfg.perfiles.nilton.foto=r;}],
+      ['perfil_carlos','perfil-carlos',function(r){cfg.perfiles.carlos.foto=r;}],
+      ['recurso_chat','recurso-chat',function(r){cfg.recursosExtra.chat.icono=r;}],
+      ['recurso_libros','recurso-libros',function(r){cfg.recursosExtra.libros.icono=r;}],
+      ['recurso_senasvoz','recurso-senasvoz',function(r){cfg.recursosExtra.senasvoz.icono=r;}],
+      ['recurso_miembros','recurso-miembros',function(r){cfg.recursosExtra.miembros.icono=r;}],
       ['logo','logo',function(r){cfg.header.logo=r;}],
       ['logoOscuro','logo-oscuro',function(r){cfg.header.logoOscuro=r;}],
       ['herramientaAlfabeto','herramienta-alfabeto',function(r){cfg.herramientas.alfabeto.icono=r;}],
@@ -10036,9 +10237,20 @@ function guardarConfiguracionWebLSPedia(datos) {
       ['seoImagen','seo-compartir',function(r){cfg.seo.imagenCompartir=r;}]
     ];
     const subidos = [];
-    mapa.forEach(function(item){
-      const preparado = prepararArchivoWebPublicador_(archivos[item[0]], item[1]);
-      if (!preparado) return;
+    const preparados = mapa.map(function(item){
+      if (/^(perfil_|recurso_)/.test(item[0])&&archivos[item[0]]&&!/^(png|jpg|webp)$/.test(extensionArchivoWebPublicador_(archivos[item[0]].nombre))) throw new Error('Las fotos e iconos nuevos deben ser imágenes PNG, JPG o WEBP.');
+      // Nuevas fotos e iconos: ruta única para conservar el recurso de los respaldos.
+      const nombreRecurso = /^(perfil_|recurso_)/.test(item[0]) ? item[1] + '-' + Date.now() : item[1];
+      const preparado = prepararArchivoWebPublicador_(archivos[item[0]], nombreRecurso);
+      if (!preparado) return null;
+      if (/^(perfil_|recurso_)/.test(item[0])) {
+        validarImagenWebPublicador_(preparado);
+      }
+      return {item:item, preparado:preparado};
+    }).filter(Boolean);
+    preparados.forEach(function(cambio) {
+      const item = cambio.item;
+      const preparado = cambio.preparado;
       subirArchivoGitHubPublicador_(preparado.ruta, preparado.base64, 'Actualizar recurso WEB: ' + item[1]);
       item[2](preparado.ruta);
       subidos.push(preparado.ruta);
@@ -10054,7 +10266,7 @@ function guardarConfiguracionWebLSPedia(datos) {
     // 1) Escribimos y releemos un archivo de preparación. La web pública NO lo consume.
     const staged = guardarJsonWebSeguroPublicador28_('data/web-config-next.json', cfg, 'Preparar configuración WEB antes de publicar');
     validarConfigWebCriticaPublicador28_(staged);
-    if (revisionWebPublicador28_(staged) !== revisionWebPublicador28_(cfg)) {
+    if (canonicoPanel30_(staged) !== canonicoPanel30_(cfg)) {
       throw new Error('La verificación previa de la configuración WEB no coincidió. No se modificó la configuración activa.');
     }
 
@@ -10070,7 +10282,7 @@ function guardarConfiguracionWebLSPedia(datos) {
     // 3) Solo después de validar staging y respaldos reemplazamos el archivo activo.
     const guardada = guardarJsonWebSeguroPublicador28_('data/web-config.json', cfg, 'Actualizar configuración WEB de LSPedia');
     validarConfigWebCriticaPublicador28_(guardada);
-    if (revisionWebPublicador28_(guardada) !== revisionWebPublicador28_(cfg)) {
+    if (canonicoPanel30_(guardada) !== canonicoPanel30_(cfg)) {
       throw new Error('La configuración WEB fue escrita, pero la verificación final no coincide. Usa Restaurar versión anterior antes de continuar.');
     }
 
@@ -10080,7 +10292,7 @@ function guardarConfiguracionWebLSPedia(datos) {
       revision:revisionWebPublicador28_(guardada),
       config:guardada,
       archivosSubidos:subidos,
-      mensaje:'Configuración WEB guardada y verificada correctamente.'
+      mensaje:'Configuración WEB guardada y verificada correctamente.' + (LSP_FORMATOS_DESCARTADOS_.length ? ' Nota: el formato (negrita/color) de ' + LSP_FORMATOS_DESCARTADOS_.length + ' texto(s) se reinició porque los editaste después de darles formato: ' + LSP_FORMATOS_DESCARTADOS_.join(', ') + '.' : '')
     };
   } finally {
     lock.releaseLock();
@@ -10162,21 +10374,37 @@ function obtenerDatosPublicadorLigero26() {
   const ejemplos = ss.getSheetByName(c.hojaEjemplos);
   if (!diccionario || !vocabulario || !ejemplos) throw new Error('Faltan hojas necesarias para iniciar el Publicador.');
 
-  prepararFechaPublicacionPublicador_(diccionario);
-  prepararFechaPublicacionPublicador_(vocabulario);
+  const avisos = [];
+
+  try {
+    prepararFechaPublicacionPublicador_(diccionario);
+    prepararFechaPublicacionPublicador_(vocabulario);
+  } catch (errorFechas) {
+    console.warn('[LSPedia] No se pudo preparar el formato de fechas:', errorFechas);
+  }
 
   let niveles = obtenerValoresUnicosPublicador_(vocabulario, 'nivel');
   if (!niveles.length) niveles = ['Fácil','Medio','Difícil'];
   let nivelesEjemplos = obtenerValoresUnicosPublicador_(ejemplos, 'nivel');
   if (!nivelesEjemplos.length) nivelesEjemplos = ['Fácil','Medio','Difícil'];
 
+  // Los iconos de categorías vienen de GitHub: si fallan, las categorías igual se muestran.
+  let iconos = {};
+  try {
+    iconos = obtenerRutasIconosCategoriasPublicador_() || {};
+  } catch (errorIconos) {
+    console.warn('[LSPedia] No se pudieron leer los iconos de categorías:', errorIconos);
+    avisos.push('No se pudieron cargar los iconos de las categorías.');
+  }
+
   return {
     categoriasDiccionario: obtenerValoresUnicosPublicador_(diccionario, 'categoria'),
     categoriasVocabulario: asegurarCategoriasVocabularioPublicador_(obtenerValoresUnicosPublicador_(vocabulario, 'categoria')),
     nivelesVocabulario: niveles,
     nivelesEjemplos: nivelesEjemplos,
-    rutasIconosCategorias: obtenerRutasIconosCategoriasPublicador_(),
+    rutasIconosCategorias: iconos,
     contenidosDiccionario: [], contenidosVocabulario: [], contenidosEjemplos: [], contenidosAlfabetizacion: [],
+    avisos: avisos,
     cargaLigera: true
   };
 }
@@ -10250,6 +10478,9 @@ function lspFechaPublicacionNueva_(valor) {
   return fecha;
 }
 
+// Claves cuyo formato (negritas, colores…) se descartó porque el texto cambió.
+var LSP_FORMATOS_DESCARTADOS_ = [];
+
 // Guarda únicamente texto y marcas permitidas; el sitio nunca recibe HTML del editor.
 function normalizarTextoEnriquecidoWeb_(entrada,cfg) {
   if(!entrada || typeof entrada!=='object' || Array.isArray(entrada))throw new Error('El formato WEB no es válido.');
@@ -10263,9 +10494,11 @@ function normalizarTextoEnriquecidoWeb_(entrada,cfg) {
   }
   keys.forEach(key=>{
     const d=entrada[key],text=valor(key);if(typeof text!=='string')return;
-    if(!d||typeof d.texto!=='string'||d.texto!==text||!Array.isArray(d.fragmentos)||d.fragmentos.length>1000)throw new Error('El texto y su formato no coinciden: '+key+'. Recarga WEB antes de guardar.');
+    // Si el texto cambió después de darle formato, manda el texto nuevo: se descarta solo el formato viejo de ese campo (antes se bloqueaba TODO el guardado, p. ej. al editar un aviso).
+    if(d&&typeof d.texto==='string'&&d.texto!==text){LSP_FORMATOS_DESCARTADOS_.push(key);return;}
+    if(!d||typeof d.texto!=='string'||!Array.isArray(d.fragmentos)||d.fragmentos.length>1000)throw new Error('El formato del texto no es válido: '+key+'. Recarga WEB antes de guardar.');
     const parts=d.fragmentos.map(p=>{if(!p||typeof p.texto!=='string'||p.texto.length>16000)throw new Error('Fragmento de texto inválido.');const r={texto:p.texto};['negrita','cursiva','subrayado'].forEach(k=>{if(typeof p[k]==='boolean')r[k]=p[k];});if(p.color){if(!/^#[0-9a-f]{6}$/i.test(p.color))throw new Error('Color de texto inválido.');r.color=p.color;}if(p.fuente){if(fonts.indexOf(p.fuente)===-1)throw new Error('Fuente de texto inválida.');r.fuente=p.fuente;}return r;});
-    if(parts.map(p=>p.texto).join('')!==text)throw new Error('El formato no cubre todo el texto.');
+    if(parts.map(p=>p.texto).join('')!==text){LSP_FORMATOS_DESCARTADOS_.push(key);return;}
     const r={texto:text,fragmentos:parts};[['interlineado',1,3],['espacioLetras',0,5],['espacioPalabras',0,12],['espacioBloque',0,48]].forEach(spec=>{const k=spec[0];if(Object.prototype.hasOwnProperty.call(d,k)){const n=Number(d[k]);if(!Number.isFinite(n)||n<spec[1]||n>spec[2])throw new Error('Espaciado fuera de rango.');r[k]=n;}});if(d.alineacion){if(['left','center','right','justify'].indexOf(d.alineacion)===-1)throw new Error('Alineación inválida.');r.alineacion=d.alineacion;}out[key]=r;
   });
   if(JSON.stringify(out).length>450000)throw new Error('El formato WEB supera el tamaño permitido.');
@@ -10331,4 +10564,77 @@ function lspMomentoPublicacionJson_(valor) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(s)) return '';
   const t = Date.parse(s);
   return Number.isFinite(t) ? new Date(t).toISOString() : '';
+}
+
+
+/* ============================================================
+   CACHÉ OPCIONAL (no depende de otro archivo)
+   ------------------------------------------------------------
+   El caché acelera el panel, pero el panel NO debe fallar si el archivo
+   CacheLSPedia no está instalado o si el caché de Google falla. Estas
+   funciones usan el caché cuando está disponible y, si no, siguen sin él.
+   ============================================================ */
+function lspCacheLeerSeguro_(clave) {
+  try {
+    if (typeof lspCacheLeer_ === 'function') return lspCacheLeer_(clave);
+  } catch (e) {}
+  return null;
+}
+
+function lspCacheGuardarSeguro_(clave, valor, segundos) {
+  try {
+    if (typeof lspCacheGuardar_ === 'function') return lspCacheGuardar_(clave, valor, segundos);
+  } catch (e) {}
+  return false;
+}
+
+function lspCacheBorrarSeguro_(clave) {
+  try {
+    if (typeof lspCacheBorrar_ === 'function') lspCacheBorrar_(clave);
+  } catch (e) {}
+}
+
+function lspInvalidarCachePanelSeguro_() {
+  try {
+    if (typeof lspInvalidarCachePanel_ === 'function') lspInvalidarCachePanel_();
+  } catch (e) {}
+}
+
+
+/* LSPedia: predicciones y progreso por etapas confirmadas. */
+function lspSugerencias31(datos) {
+  validarSesionEditorPublicador_(datos || {});
+  const c = configPublicador_(), ss = obtenerSpreadsheetPublicador_();
+  const salida = {};
+  [['diccionario',c.hojaDiccionario],['vocabulario',c.hojaVocabulario],['alfabetizacion',c.hojaEjemplos]].forEach(function(par){
+    const hoja = ss.getSheetByName(par[1]);
+    if (!hoja) return;
+    const mapa = mapaEncabezadosPublicador_(hoja), n = hoja.getLastRow()-1;
+    const registro = {};
+    ['palabra','variantes','etiquetas','categoria','nivel'].forEach(function(campo){
+      const col = mapa[normalizarClavePublicador_(campo)], unicos = new Map();
+      if (n > 0 && col) hoja.getRange(2,col,n,1).getDisplayValues().forEach(function(f){
+        const partes = ['variantes','etiquetas'].indexOf(campo)>=0 ? String(f[0]||'').split(/[,;|]/) : [f[0]];
+        partes.forEach(function(v){const t=String(v||'').trim(),k=normalizarClavePublicador_(t);if(t&&k&&!unicos.has(k))unicos.set(k,t);});
+      });
+      registro[campo] = Array.from(unicos.values()).sort(function(a,b){return a.localeCompare(b,'es',{sensitivity:'base'});});
+    });
+    salida[par[0]]=registro;
+  });
+  return salida;
+}
+function lspClaveProgreso31_(id) {
+  return /^[a-f0-9]{32}$/.test(String(id||'')) ? 'lsp_progreso31_'+id : '';
+}
+function lspProgresoPublicacion31_(datos, porcentaje, mensaje) {
+  const clave = lspClaveProgreso31_(datos && datos.progresoId31);
+  if (!clave) return;
+  try { CacheService.getUserCache().put(clave, JSON.stringify({porcentaje:porcentaje,mensaje:mensaje}), 600); } catch(e) { /* La publicación no depende de la caché. */ }
+}
+function lspConsultarProgreso31(datos) {
+  validarSesionEditorPublicador_(datos || {});
+  const clave = lspClaveProgreso31_(datos && datos.progresoId31);
+  if (!clave) return null;
+  const valor = CacheService.getUserCache().get(clave);
+  return valor ? JSON.parse(valor) : null;
 }
