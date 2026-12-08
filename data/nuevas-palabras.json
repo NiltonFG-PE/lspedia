@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T02:34:34Z",
+  "generadoEn": "2026-12-08T02:40:24Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 279,
+  "maxItems": 280,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Lambayeque",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/lambayeque.webp",
+      "fecha": "2026-12-08T02:39:51Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:39:51Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Pueblo",
