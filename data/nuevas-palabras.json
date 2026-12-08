@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T02:12:12Z",
+  "generadoEn": "2026-12-08T02:16:54Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 274,
+  "maxItems": 275,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Cajamarca",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/cajamarca.webp",
+      "fecha": "2026-12-08T02:16:26Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:16:26Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Lima",
