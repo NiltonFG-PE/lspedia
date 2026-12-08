@@ -1,9 +1,20 @@
 {
-  "generadoEn": "2026-12-08T02:40:24Z",
+  "generadoEn": "2026-12-08T02:46:01Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 280,
+  "maxItems": 281,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Iquitos",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/iquitos.webp",
+      "fecha": "2026-12-08T02:45:34Z",
+      "fechaPublicacion": "2026-12-07T05:00:00Z",
+      "publicadoEn": "2026-12-08T02:45:34Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Lambayeque",
