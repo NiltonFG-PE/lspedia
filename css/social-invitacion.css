@@ -8,7 +8,7 @@
     --invite-focus: #2874ca;
     position: fixed;
     inset: 0;
-    width: min(468px, calc(100% - 28px));
+    width: min(600px, calc(100% - 24px));
     max-width: none;
     max-height: calc(100dvh - 28px);
     margin: auto;
@@ -59,15 +59,15 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 15px 54px 15px 18px;
+    padding: 19px 60px 19px 24px;
     background: linear-gradient(114deg, #10274f, #194984);
     border-bottom: 3px solid #ffce48;
 }
 .lsp-social-invite-brand {
     display: grid;
     place-items: center;
-    flex: 0 0 40px;
-    height: 40px;
+    flex: 0 0 52px;
+    height: 52px;
     border-radius: 12px;
     background: #fff;
 }
@@ -75,7 +75,7 @@
 .lsp-social-invite-head .lsp-social-invite-title {
     margin: 0;
     color: #fff;
-    font-size: 1.13rem;
+    font-size: 1.4rem;
     font-weight: 750;
     line-height: 1.27;
 }
@@ -98,28 +98,28 @@
 .lsp-social-invite-close:hover { background: rgba(255, 255, 255, .15); }
 .lsp-social-invite :focus-visible { outline: 2px solid var(--invite-focus); outline-offset: 2px; }
 .lsp-social-invite-close:focus-visible { outline-color: #ffdb70; outline-offset: -3px; }
-.lsp-social-invite-inner { padding: 16px 18px 14px; }
+.lsp-social-invite-inner { padding: 22px 26px 20px; }
 .lsp-social-invite-text {
-    margin: 0 0 15px;
-    font-size: .85rem;
-    line-height: 1.58;
+    margin: 0 0 20px;
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 .lsp-social-invite-follow {
-    margin: 0 0 7px;
-    font-size: .77rem;
+    margin: 0 0 10px;
+    font-size: .95rem;
     font-weight: 700;
     color: var(--invite-heading);
 }
 .lsp-social-invite-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    gap: 10px;
 }
 .lsp-social-link {
     display: flex;
     min-width: 0;
-    min-height: 56px;
-    padding: 6px 2px;
+    min-height: 78px;
+    padding: 8px 4px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -128,7 +128,7 @@
     border-radius: 11px;
     background: var(--invite-tile);
     color: var(--invite-heading);
-    font-size: .65rem;
+    font-size: .85rem;
     font-weight: 650;
     text-decoration: none;
 }
@@ -139,11 +139,11 @@
 .lsp-social-link-icon {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 25px;
-    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
 }
-.lsp-social-link-icon svg { width: 16px; height: 16px; }
+.lsp-social-link-icon svg { width: 22px; height: 22px; }
 .lsp-social-tiktok .lsp-social-link-icon { background: #e9f9fa; color: #111; }
 .lsp-social-instagram .lsp-social-link-icon { background: #fce9f3; color: #ad235f; }
 .lsp-social-youtube .lsp-social-link-icon { background: #ffeded; color: #c5131d; }
@@ -153,15 +153,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 13px;
+    margin-top: 18px;
 }
 .lsp-social-support {
     display: flex;
     flex: 1;
     align-items: center;
     gap: 10px;
-    min-height: 51px;
-    padding: 7px 11px;
+    min-height: 66px;
+    padding: 10px 14px;
     border: 1px solid #efd381;
     border-radius: 11px;
     background: #fff4d4;
@@ -171,19 +171,19 @@
     cursor: pointer;
 }
 .lsp-social-support:hover { background: #ffedb6; }
-.lsp-social-support > span:first-child { font-size: 1.24rem; }
+.lsp-social-support > span:first-child { font-size: 1.75rem; }
 .lsp-social-support-copy { display: grid; line-height: 1.32; }
-.lsp-social-support-copy strong { font-size: .82rem; }
-.lsp-social-support-copy small { font-size: .66rem; }
+.lsp-social-support-copy strong { font-size: 1.02rem; }
+.lsp-social-support-copy small { font-size: .82rem; }
 .lsp-social-later {
-    min-height: 44px;
-    padding: 6px 9px;
+    min-height: 48px;
+    padding: 6px 10px;
     border: 0;
     border-radius: 8px;
     background: transparent;
     color: var(--invite-text);
     font: inherit;
-    font-size: .74rem;
+    font-size: .92rem;
     font-weight: 650;
     white-space: nowrap;
     cursor: pointer;
@@ -233,7 +233,7 @@ html[data-lsp-tema='dark'] .lsp-social-invite {
     position: relative;
     color: #fff;
     background: #25d366;
-    animation: lsp-contact-heartbeat 2.9s ease-in-out infinite, lsp-wa-glow 2.2s ease-in-out infinite;
+    animation: lsp-icon-pulse 2.9s ease-in-out infinite, lsp-wa-glow 2.2s ease-in-out infinite;
 }
 .lsp-wa-icon svg { position: relative; z-index: 1; width: 28px; height: 28px; }
 .lsp-wa-icon::before,
@@ -250,7 +250,7 @@ html[data-lsp-tema='dark'] .lsp-social-invite {
 .lsp-wa-icon::after { animation-delay: 1.2s; }
 @keyframes lsp-wa-wave {
     0% { transform: scale(1); opacity: .75; }
-    100% { transform: scale(1.9); opacity: 0; }
+    100% { transform: scale(1.65); opacity: 0; }
 }
 @keyframes lsp-wa-glow {
     0%, 100% { filter: drop-shadow(0 0 2px rgba(37, 211, 102, .45)); }
@@ -264,9 +264,49 @@ html[data-lsp-tema='dark'] .lsp-social-invite {
     0%, 100% { text-shadow: 0 0 0 rgba(37, 211, 102, 0); }
     50% { text-shadow: 0 0 9px rgba(37, 211, 102, .85); }
 }
+.lsp-mail-icon {
+    position: relative;
+    color: #fff;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    animation: lsp-icon-pulse 2.9s ease-in-out infinite, lsp-mail-glow 2.4s ease-in-out infinite;
+}
+.lsp-mail-icon svg { position: relative; z-index: 1; display: block; width: 26px; height: 26px; }
+.lsp-mail-icon::before,
+.lsp-mail-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid rgba(37, 99, 235, .65);
+    pointer-events: none;
+    opacity: 0;
+    animation: lsp-wa-wave 2.4s ease-out infinite;
+}
+.lsp-mail-icon::after { animation-delay: 1.2s; }
+@keyframes lsp-icon-pulse {
+    0%, 36%, 100% { transform: scale(1); }
+    9% { transform: scale(1.12); }
+    19% { transform: scale(1); }
+    26% { transform: scale(1.07); }
+}
+@keyframes lsp-mail-glow {
+    0%, 100% { filter: drop-shadow(0 0 2px rgba(37, 99, 235, .4)); }
+    50% { filter: drop-shadow(0 0 10px rgba(37, 99, 235, .9)); }
+}
+.lsp-mail-user {
+    color: #1d4ed8;
+    animation: lsp-mail-text-glow 2.4s ease-in-out infinite;
+}
+@keyframes lsp-mail-text-glow {
+    0%, 100% { text-shadow: 0 0 0 rgba(37, 99, 235, 0); }
+    50% { text-shadow: 0 0 8px rgba(37, 99, 235, .6); }
+}
 @media (max-width: 767.98px) {
-    .lsp-social-invite-inner { padding: 13px 14px 12px; }
-    .lsp-social-invite-head { padding-left: 14px; }
+    .lsp-social-invite-inner { padding: 16px 16px 14px; }
+    .lsp-social-invite-head { padding-left: 16px; }
+    .lsp-social-invite-head .lsp-social-invite-title { font-size: 1.22rem; }
+    .lsp-social-invite-text { font-size: 1rem; }
+    .lsp-social-link { font-size: .74rem; min-height: 72px; }
 }
 @media (max-width: 300px) {
     .lsp-social-invite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -280,6 +320,10 @@ html[data-lsp-tema='dark'] .lsp-social-invite {
     .lsp-wa-icon::before,
     .lsp-wa-icon::after,
     .lsp-wa-user,
+    .lsp-mail-icon,
+    .lsp-mail-icon::before,
+    .lsp-mail-icon::after,
+    .lsp-mail-user,
     .nosotros-apoyo-card-interprete .lsp-contact-pulse,
     .lsp-contact-icon { animation: none; }
 }
