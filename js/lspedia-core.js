@@ -281,7 +281,7 @@
 
     if (!document.querySelector('script[data-lspedia-web-v27]')) {
       const avanzado = document.createElement('script');
-      avanzado.src = 'js/web-config-v27.js?v=20261208-web';
+      avanzado.src = 'js/web-config-v27.js?v=20261210-comunidad-2';
       avanzado.async = true;
       avanzado.dataset.lspediaWebV27 = '1';
       avanzado.onerror = function () {

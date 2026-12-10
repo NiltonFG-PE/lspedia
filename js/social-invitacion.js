@@ -9,7 +9,7 @@
     const SESSION_KEY='lsp_social_invite_session_v'+VERSION;
     const NEXT_KEY='lsp_social_invite_next_v'+VERSION;
     const VISIT_KEY='lsp_social_invite_social_visit_v'+VERSION;
-    const TIEMPO_VISIBLE=60*1000;
+    const TIEMPO_VISIBLE=15*1000;
     const MAX_SESION=1;
     const INICIO=Date.now();
     const MODO_PRUEBA=(function(){
@@ -38,21 +38,21 @@
 
     const TEXTOS={
         es:{
-            title:'Gracias por visitar LSPedia',
-            text:'Tu apoyo nos ayuda a crear más videos en Lengua de Señas Peruana y a mantener LSPedia gratis para todos.',
+            title:'Que más personas conozcan LSPedia',
+            text:'Sigue a LSPedia para estar al día con los nuevos videos en Lengua de Señas Peruana. Si alguno te sirve, compártelo con alguien a quien también pueda ayudar.',
             follow:'Síguenos en redes',
             support:'Invítame un café',
-            detail:'Aporte voluntario',
+            detail:'Un gesto para que LSPedia siga siendo gratis',
             later:'Ahora no',
             close:'Cerrar invitación',
             network:'LSPedia en '
         },
         en:{
-            title:'Thanks for visiting LSPedia',
-            text:'Your support helps us make more videos in Peruvian Sign Language and keep LSPedia free for everyone.',
+            title:'Help more people discover LSPedia',
+            text:'Follow LSPedia for new videos in Peruvian Sign Language. If a video helps you, share it with someone who might find it useful, too.',
             follow:'Follow us',
             support:'Buy me a coffee',
-            detail:'Optional contribution',
+            detail:'A small gesture to help keep LSPedia free',
             later:'Not now',
             close:'Close invitation',
             network:'LSPedia on '
@@ -185,21 +185,10 @@
         registrarGA('social_invite_close',{reason:motivo||'dismiss',appearance:aparicionesSesion()});
 
         const cerrada=tarjeta;
-        if(motivo!=='support'&&cerrada.contains(document.activeElement))devolverFoco();
-        cerrada.inert=true;
-        cerrada.classList.remove('is-visible');
-        setTimeout(function(){
-            cerrada.remove();
-            if(tarjeta===cerrada)tarjeta=null;
-        },240);
-    }
-
-    function cerrarPorTiempo(){
-        if(tarjeta?.contains(document.activeElement)){
-            temporizadorCierre=setTimeout(cerrarPorTiempo,TIEMPO_VISIBLE);
-            return;
-        }
-        cerrar('auto');
+        tarjeta=null;
+        cerrada.close();
+        cerrada.remove();
+        if(motivo!=='support'&&document.activeElement===document.body)devolverFoco();
     }
 
     function abrirApoyo(){
@@ -214,10 +203,8 @@
 
     function crear(){
         if(tarjeta)return tarjeta;
-        const cont=document.createElement('aside');
+        const cont=document.createElement('dialog');
         cont.className='lsp-social-invite';
-        cont.setAttribute('role','dialog');
-        cont.setAttribute('aria-modal','false');
         cont.setAttribute('aria-labelledby','lspSocialInviteTitle');
         cont.setAttribute('aria-describedby','lspSocialInviteText');
         cont.innerHTML=`
@@ -226,7 +213,7 @@
                     <div class="lsp-social-invite-brand">
                         <img src="img/favicon.png" width="30" height="30" alt="">
                     </div>
-                    <h2 id="lspSocialInviteTitle" class="lsp-social-invite-title" data-social-i18n="title"></h2>
+                    <h2 id="lspSocialInviteTitle" class="lsp-social-invite-title" tabindex="-1" autofocus data-social-i18n="title"></h2>
                     <button type="button" class="lsp-social-invite-close"><span aria-hidden="true">×</span></button>
                 </div>
                 <div class="lsp-social-invite-inner">
@@ -234,16 +221,17 @@
                     <p id="lspSocialFollow" class="lsp-social-invite-follow" data-social-i18n="follow"></p>
                     <div class="lsp-social-invite-grid" role="group" aria-labelledby="lspSocialFollow"></div>
                     <div class="lsp-social-invite-foot">
-                        <button type="button" class="lsp-social-support" aria-describedby="lspSocialSupportDetail">
+                        <button type="button" class="lsp-social-support" aria-labelledby="lspSocialSupportLabel" aria-describedby="lspSocialSupportDetail">
                             <span aria-hidden="true">☕</span>
                             <span class="lsp-social-support-copy">
-                                <strong data-social-i18n="support"></strong>
+                                <strong id="lspSocialSupportLabel" data-social-i18n="support"></strong>
                                 <small id="lspSocialSupportDetail" data-social-i18n="detail"></small>
                             </span>
                         </button>
                         <button type="button" class="lsp-social-later" data-social-i18n="later"></button>
                     </div>
                 </div>
+                <div class="lsp-social-invite-timer" aria-hidden="true"><span></span></div>
             </div>`;
 
         const grid=cont.querySelector('.lsp-social-invite-grid');
@@ -261,13 +249,13 @@
         cont.querySelector('.lsp-social-invite-close').addEventListener('click',function(){cerrar('close');});
         cont.querySelector('.lsp-social-later').addEventListener('click',function(){cerrar('later');});
         cont.querySelector('.lsp-social-support').addEventListener('click',abrirApoyo);
-        cont.addEventListener('keydown',function(e){
-            if(e.key==='Escape'){
-                e.preventDefault();
-                cerrar('close');
-            }
+        cont.addEventListener('cancel',function(e){
+            e.preventDefault();
+            cerrar('close');
         });
-        cont.inert=true;
+        cont.addEventListener('click',function(e){
+            if(e.target===cont)cerrar('backdrop');
+        });
         document.body.appendChild(cont);
         tarjeta=cont;
         actualizarTextos();
@@ -280,9 +268,11 @@
         if(!MODO_PRUEBA)aplazarHastaManana();
         visible=true;
         const el=crear();
-        requestAnimationFrame(function(){requestAnimationFrame(function(){if(visible){el.inert=false;el.classList.add('is-visible');}});});
+        el.style.setProperty('--invite-duration',TIEMPO_VISIBLE+'ms');
+        el.showModal();
+        el.classList.add('is-visible');
         clearTimeout(temporizadorCierre);
-        temporizadorCierre=setTimeout(cerrarPorTiempo,TIEMPO_VISIBLE);
+        temporizadorCierre=setTimeout(function(){cerrar('auto');},TIEMPO_VISIBLE);
         registrarGA('social_invite_view',{points:puntos,seconds:Math.round((ahora()-INICIO)/1000),appearance:numero});
         return true;
     }
