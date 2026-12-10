@@ -1,13 +1,4 @@
-/* LSPedia — invitación inteligente a redes sociales.
-   - Desde 15 s con interés o 25 s, siempre en una pausa de actividad.
-   - Espera durante búsquedas, lectura de resultados y uso de videos.
-   - Máximo una aparición por día, según la fecha local del visitante.
-   - Cada aparición permanece hasta 60 s.
-   - Tocar una red NO cierra la invitación.
-   - X y “Ahora no” cierran con desintegración de partículas.
-   - El autocierre conserva una salida breve y discreta.
-   - Cerrar o visitar una red permite volver a mostrarla al día siguiente.
-*/
+/* Invitación diaria a seguir y apoyar a LSPedia. Aparece en pausas de uso. */
 (function(){
     'use strict';
 
@@ -37,7 +28,6 @@
     let temporizadorCierre=0;
     let tarjeta=null;
     let visitoRed=false;
-    let desintegrando=false;
 
     const REDES=[
         {id:'tiktok',nombre:'TikTok',href:'https://www.tiktok.com/@lspedia',clase:'lsp-social-tiktok',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82c-.7-.77-1.14-1.75-1.24-2.82h-3.1v13.44c0 1.5-1.22 2.72-2.72 2.72a2.72 2.72 0 0 1-2.72-2.72 2.72 2.72 0 0 1 2.72-2.72c.29 0 .56.04.82.12v-3.14a5.9 5.9 0 0 0-.82-.06A5.86 5.86 0 0 0 3.68 16.5a5.86 5.86 0 0 0 5.86 5.86 5.86 5.86 0 0 0 5.86-5.86V9.01a8.9 8.9 0 0 0 5.2 1.67V7.58a5.8 5.8 0 0 1-4-1.76z"/></svg>'},
@@ -47,8 +37,26 @@
     ];
 
     const TEXTOS={
-        es:{eyebrow:'COMUNIDAD LSPEDIA',title:'¿Te está ayudando LSPedia? 🤟',text:'Síguenos para descubrir nuevas palabras, videos y contenido visual sobre Lengua de Señas Peruana.',note:'Una invitación al día.',later:'Ahora no',close:'Cerrar invitación a redes sociales'},
-        en:{eyebrow:'LSPEDIA COMMUNITY',title:'Is LSPedia helping you? 🤟',text:'Follow us for new words, videos and visual content about Peruvian Sign Language.',note:'One invitation per day.',later:'Not now',close:'Close social media invitation'}
+        es:{
+            title:'Gracias por visitar LSPedia',
+            text:'Tu apoyo nos ayuda a crear más videos en Lengua de Señas Peruana y a mantener LSPedia gratis para todos.',
+            follow:'Síguenos en redes',
+            support:'Invítame un café',
+            detail:'Aporte voluntario',
+            later:'Ahora no',
+            close:'Cerrar invitación',
+            network:'LSPedia en '
+        },
+        en:{
+            title:'Thanks for visiting LSPedia',
+            text:'Your support helps us make more videos in Peruvian Sign Language and keep LSPedia free for everyone.',
+            follow:'Follow us',
+            support:'Buy me a coffee',
+            detail:'Optional contribution',
+            later:'Not now',
+            close:'Close invitation',
+            network:'LSPedia on '
+        }
     };
 
     function idioma(){
@@ -106,6 +114,7 @@
     }
     function registrarActividad(e){
         if(tarjeta&&e.target&&tarjeta.contains(e.target))return;
+        if(e.type==='keydown'&&e.key==='Tab')return;
         ultimaActividad=ahora();
         if(visible)cerrar('activity');
         evaluar();
@@ -127,7 +136,7 @@
     }
 
     function elegible(){
-        if(visible||tarjeta||desintegrando||sesionCompleta()||bloqueadoTemporalmente())return false;
+        if(visible||tarjeta||sesionCompleta()||bloqueadoTemporalmente())return false;
         if(!MODO_PRUEBA&&leerLocalNumero(NEXT_KEY)>ahora())return false;
         const transcurrido=ahora()-INICIO;
         return(transcurrido>=6000&&puntos>=1)||transcurrido>=10000;
@@ -136,9 +145,13 @@
     function actualizarTextos(){
         if(!tarjeta)return;
         const t=TEXTOS[idioma()];
-        const mapa=[['eyebrow','[data-social-i18n="eyebrow"]'],['title','[data-social-i18n="title"]'],['text','[data-social-i18n="text"]'],['note','[data-social-i18n="note"]'],['later','[data-social-i18n="later"]']];
-        mapa.forEach(function(par){const el=tarjeta.querySelector(par[1]);if(el)el.textContent=t[par[0]];});
-        const close=tarjeta.querySelector('.lsp-social-invite-close');if(close)close.setAttribute('aria-label',t.close);
+        tarjeta.querySelectorAll('[data-social-i18n]').forEach(function(el){
+            el.textContent=t[el.dataset.socialI18n];
+        });
+        tarjeta.querySelector('.lsp-social-invite-close').setAttribute('aria-label',t.close);
+        tarjeta.querySelectorAll('.lsp-social-link').forEach(function(el){
+            el.setAttribute('aria-label',t.network+el.querySelector('.lsp-social-link-name').textContent);
+        });
     }
 
     function registrarVisitaRed(redId){
@@ -149,65 +162,54 @@
         aplazarHastaManana();
     }
 
-    function guardarResultadoCierre(){
-        if(!MODO_PRUEBA)aplazarHastaManana();
-    }
-
-    function finalizarCierre(cerrada,espera){
-        setTimeout(function(){
-            if(cerrada&&cerrada.parentNode)cerrada.remove();
-            if(tarjeta===cerrada)tarjeta=null;
-            desintegrando=false;
-        },espera);
-    }
-
-    function crearParticulas(caja){
-        if(!caja||caja.querySelector('.lsp-social-polvo'))return;
-        const rect=caja.getBoundingClientRect();
-        const ancho=Math.max(220,rect.width||caja.offsetWidth||320);
-        const alto=Math.max(120,rect.height||caja.offsetHeight||180);
-        const colores=['#0f172a','#13264e','#1b3567','#1769e0','#ffffff','#ffd84f','#f5b914','#93a4bf'];
-        const cantidad=ancho<300?42:56;
-        for(let i=0;i<cantidad;i+=1){
-            const p=document.createElement('span');
-            p.className='lsp-social-polvo';
-            const sesgo=Math.pow(Math.random(),.55);
-            const x=Math.round(ancho*(.08+sesgo*.90));
-            const y=Math.round(alto*(.05+Math.random()*.90));
-            p.style.setProperty('--px',x+'px');
-            p.style.setProperty('--py',y+'px');
-            p.style.setProperty('--ps',(2.2+Math.random()*6.2).toFixed(1)+'px');
-            p.style.setProperty('--pdx',Math.round(28+Math.random()*92)+'px');
-            p.style.setProperty('--pdy',Math.round(-48+Math.random()*92)+'px');
-            p.style.setProperty('--prot',Math.round(-170+Math.random()*340)+'deg');
-            p.style.setProperty('--pdelay',(Math.random()*.28).toFixed(2)+'s');
-            p.style.setProperty('--pd',(.76+Math.random()*.58).toFixed(2)+'s');
-            p.style.setProperty('--pc',colores[Math.floor(Math.random()*colores.length)]);
-            caja.appendChild(p);
+    function devolverFoco(){
+        const destinos=['#btnToggleAccesos','#mobileBottomNav .mbn-item.active','#btnInicio','#btnCategorias'];
+        for(const selector of destinos){
+            const destino=document.querySelector(selector);
+            if(!elementoVisible(destino))continue;
+            destino.focus({preventScroll:true});
+            if(document.activeElement===destino)return;
+        }
+        const contenido=document.getElementById('contenidoPrincipalApp');
+        if(contenido){
+            contenido.setAttribute('tabindex','-1');
+            contenido.focus({preventScroll:true});
         }
     }
 
     function cerrar(motivo){
-        if(!tarjeta||desintegrando)return;
+        if(!visible||!tarjeta)return;
         clearTimeout(temporizadorCierre);
         visible=false;
-        guardarResultadoCierre();
+        if(!MODO_PRUEBA)aplazarHastaManana();
         registrarGA('social_invite_close',{reason:motivo||'dismiss',appearance:aparicionesSesion()});
 
         const cerrada=tarjeta;
-        const manual=motivo==='close'||motivo==='later';
-        const reducirMovimiento=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(motivo!=='support'&&cerrada.contains(document.activeElement))devolverFoco();
+        cerrada.inert=true;
+        cerrada.classList.remove('is-visible');
+        setTimeout(function(){
+            cerrada.remove();
+            if(tarjeta===cerrada)tarjeta=null;
+        },240);
+    }
 
-        if(manual&&!reducirMovimiento){
-            desintegrando=true;
-            crearParticulas(cerrada);
-            cerrada.classList.add('lsp-social-desintegrando');
-            finalizarCierre(cerrada,1500);
+    function cerrarPorTiempo(){
+        if(tarjeta?.contains(document.activeElement)){
+            temporizadorCierre=setTimeout(cerrarPorTiempo,TIEMPO_VISIBLE);
             return;
         }
+        cerrar('auto');
+    }
 
-        cerrada.classList.remove('is-visible');
-        finalizarCierre(cerrada,reducirMovimiento&&manual?140:420);
+    function abrirApoyo(){
+        const modal=document.getElementById('modalDonacion');
+        const Modal=window.bootstrap?.Modal;
+        if(!modal||!Modal)return;
+        modal.addEventListener('hidden.bs.modal',devolverFoco,{once:true});
+        registrarGA('social_invite_support',{appearance:aparicionesSesion()});
+        cerrar('support');
+        Modal.getOrCreateInstance(modal).show();
     }
 
     function crear(){
@@ -217,19 +219,32 @@
         cont.setAttribute('role','dialog');
         cont.setAttribute('aria-modal','false');
         cont.setAttribute('aria-labelledby','lspSocialInviteTitle');
-        cont.innerHTML=''
-            +'<div class="lsp-social-invite-card">'
-            +'<span class="lsp-social-invite-glow" aria-hidden="true"></span>'
-            +'<button type="button" class="lsp-social-invite-close" aria-label="Cerrar">×</button>'
-            +'<div class="lsp-social-invite-inner">'
-            +'<div class="lsp-social-invite-head">'
-            +'<div class="lsp-social-invite-brand"><img src="img/favicon.png" alt="" aria-hidden="true"></div>'
-            +'<div class="lsp-social-invite-copy"><p class="lsp-social-invite-eyebrow" data-social-i18n="eyebrow"></p><h2 id="lspSocialInviteTitle" class="lsp-social-invite-title" data-social-i18n="title"></h2></div>'
-            +'</div>'
-            +'<p class="lsp-social-invite-text" data-social-i18n="text"></p>'
-            +'<div class="lsp-social-invite-grid"></div>'
-            +'<div class="lsp-social-invite-foot"><span class="lsp-social-invite-note" data-social-i18n="note"></span><button type="button" class="lsp-social-later" data-social-i18n="later"></button></div>'
-            +'</div></div>';
+        cont.setAttribute('aria-describedby','lspSocialInviteText');
+        cont.innerHTML=`
+            <div class="lsp-social-invite-card">
+                <div class="lsp-social-invite-head">
+                    <div class="lsp-social-invite-brand">
+                        <img src="img/favicon.png" width="30" height="30" alt="">
+                    </div>
+                    <h2 id="lspSocialInviteTitle" class="lsp-social-invite-title" data-social-i18n="title"></h2>
+                    <button type="button" class="lsp-social-invite-close"><span aria-hidden="true">×</span></button>
+                </div>
+                <div class="lsp-social-invite-inner">
+                    <p id="lspSocialInviteText" class="lsp-social-invite-text" data-social-i18n="text"></p>
+                    <p id="lspSocialFollow" class="lsp-social-invite-follow" data-social-i18n="follow"></p>
+                    <div class="lsp-social-invite-grid" role="group" aria-labelledby="lspSocialFollow"></div>
+                    <div class="lsp-social-invite-foot">
+                        <button type="button" class="lsp-social-support" aria-describedby="lspSocialSupportDetail">
+                            <span aria-hidden="true">☕</span>
+                            <span class="lsp-social-support-copy">
+                                <strong data-social-i18n="support"></strong>
+                                <small id="lspSocialSupportDetail" data-social-i18n="detail"></small>
+                            </span>
+                        </button>
+                        <button type="button" class="lsp-social-later" data-social-i18n="later"></button>
+                    </div>
+                </div>
+            </div>`;
 
         const grid=cont.querySelector('.lsp-social-invite-grid');
         REDES.forEach(function(red){
@@ -238,14 +253,21 @@
             a.href=red.href;
             a.target='_blank';
             a.rel='noopener noreferrer';
-            a.setAttribute('aria-label','LSPedia en '+red.nombre);
             a.dataset.red=red.id;
-            a.innerHTML='<span class="lsp-social-link-icon">'+red.svg+'</span><span>'+red.nombre+'</span>';
+            a.innerHTML='<span class="lsp-social-link-icon">'+red.svg+'</span><span class="lsp-social-link-name">'+red.nombre+'</span>';
             a.addEventListener('click',function(){registrarVisitaRed(red.id);});
             grid.appendChild(a);
         });
         cont.querySelector('.lsp-social-invite-close').addEventListener('click',function(){cerrar('close');});
         cont.querySelector('.lsp-social-later').addEventListener('click',function(){cerrar('later');});
+        cont.querySelector('.lsp-social-support').addEventListener('click',abrirApoyo);
+        cont.addEventListener('keydown',function(e){
+            if(e.key==='Escape'){
+                e.preventDefault();
+                cerrar('close');
+            }
+        });
+        cont.inert=true;
         document.body.appendChild(cont);
         tarjeta=cont;
         actualizarTextos();
@@ -257,11 +279,10 @@
         const numero=registrarAparicionSesion();
         if(!MODO_PRUEBA)aplazarHastaManana();
         visible=true;
-        desintegrando=false;
         const el=crear();
-        requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('is-visible');});});
+        requestAnimationFrame(function(){requestAnimationFrame(function(){if(visible){el.inert=false;el.classList.add('is-visible');}});});
         clearTimeout(temporizadorCierre);
-        temporizadorCierre=setTimeout(function(){cerrar('auto');},TIEMPO_VISIBLE);
+        temporizadorCierre=setTimeout(cerrarPorTiempo,TIEMPO_VISIBLE);
         registrarGA('social_invite_view',{points:puntos,seconds:Math.round((ahora()-INICIO)/1000),appearance:numero});
         return true;
     }
@@ -269,7 +290,7 @@
     function evaluar(){
         clearTimeout(temporizador);
         if(mostrar())return;
-        if(sesionCompleta()||visible||desintegrando)return;
+        if(sesionCompleta()||visible)return;
         if(!MODO_PRUEBA&&leerLocalNumero(NEXT_KEY)>ahora())return;
         temporizador=setTimeout(evaluar,2000);
     }
@@ -350,7 +371,7 @@
     window.LSPediaSocialInvite={
         mostrar:function(){puntos=5;return mostrar();},
         cerrar:cerrar,
-        estado:function(){return{puntos:puntos,visible:visible,apariciones:aparicionesSesion(),maximo:MAX_SESION,proxima:leerLocalNumero(NEXT_KEY),prueba:MODO_PRUEBA,bloqueado:bloqueadoTemporalmente(),visitoRed:visitoRed,desintegrando:desintegrando};}
+        estado:function(){return{puntos:puntos,visible:visible,apariciones:aparicionesSesion(),maximo:MAX_SESION,proxima:leerLocalNumero(NEXT_KEY),prueba:MODO_PRUEBA,bloqueado:bloqueadoTemporalmente(),visitoRed:visitoRed};}
     };
 
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});
