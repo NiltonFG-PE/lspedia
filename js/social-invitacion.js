@@ -1,16 +1,16 @@
-/* Invitación a seguir y apoyar a LSPedia (hasta 3 veces al día en pausas de uso). */
+/* Invitación a seguir y apoyar a LSPedia (hasta 4 veces al día, a los 4 s de cargar la página). */
 (function(){
     'use strict';
 
     if(window.__LSPEDIA_SOCIAL_INVITE_RUNNING__) return;
     window.__LSPEDIA_SOCIAL_INVITE_RUNNING__=true;
 
-    const VERSION='3';
+    const VERSION='4';
     const DAY_COUNT_KEY='lsp_social_invite_day_count_v'+VERSION;
     const NEXT_KEY='lsp_social_invite_next_v'+VERSION;
     const VISIT_KEY='lsp_social_invite_social_visit_v'+VERSION;
-    const TIEMPO_VISIBLE=15*1000;
-    const MAX_DIARIO=3;
+    const TIEMPO_VISIBLE=20*1000;
+    const MAX_DIARIO=4;
     const ESPERA_ENTRE_APARICIONES=2*60*60*1000;
     const INICIO=Date.now();
     const MODO_PRUEBA=(function(){
@@ -148,7 +148,7 @@
             return false;
         }
         const transcurrido=ahora()-INICIO;
-        return(transcurrido>=6000&&puntos>=1)||transcurrido>=10000;
+        return transcurrido>=4000;
     }
 
     function actualizarTextos(){
@@ -366,9 +366,7 @@
         cargarRepeticionInstalacion();
         observarInteres();
         if(!MODO_PRUEBA&&(limiteDiarioAlcanzado()||leerLocalNumero(NEXT_KEY)>ahora()))return;
-        setTimeout(function(){puntos=Math.max(puntos,1);evaluar();},6000);
-        temporizador=setTimeout(evaluar,7000);
-        setTimeout(evaluar,10000);
+        temporizador=setTimeout(evaluar,4000);
     }
 
     window.LSPediaSocialInvite={
