@@ -1805,7 +1805,7 @@
 </section>
 
         <!-- BLOQUE DE APOYO: mismas 4 tarjetas (Sugerir palabra / Enviar
-             una idea / Apoyar LSPedia / Contratar un intérprete) que ya
+             una idea / Apoyar LSPedia / Contáctanos) que ya
              usa la sección "Sobre Nosotros" (ver #nosotrosApoyoRow), acá
              reutilizadas en Diccionario y Vocabulario. Mantiene el id
              "seccionSugerencias" para que mostrarBloqueInicio() /
@@ -1813,32 +1813,25 @@
              ocultando igual que antes, sin tocar esa lógica. -->
         <section id="seccionSugerencias" class="mt-5 pt-4 border-top">
             <div class="row g-3">
-                <div class="col-6 col-md-3">
+                <div class="col-6 col-md-4">
                     <div class="nosotros-apoyo-card nosotros-apoyo-card-sugerencia h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalSugerencia">
                         <div class="nosotros-apoyo-icono" aria-hidden="true">💡</div>
                         <div class="nosotros-apoyo-titulo">Sugerir palabra</div>
                         <div class="nosotros-apoyo-desc">¿No encuentras una palabra? Sugiérela.</div>
                     </div>
                 </div>
-                <div class="col-6 col-md-3">
-                    <div class="nosotros-apoyo-card nosotros-apoyo-card-idea h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalEnviarIdea">
-                        <div class="nosotros-apoyo-icono" aria-hidden="true">💬</div>
-                        <div class="nosotros-apoyo-titulo">Enviar una idea</div>
-                        <div class="nosotros-apoyo-desc">Comparte sugerencias para mejorar LSPedia.</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
+                <div class="col-6 col-md-4">
                     <div class="nosotros-apoyo-card nosotros-apoyo-card-donacion h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalDonacion">
                         <div class="nosotros-apoyo-icono" aria-hidden="true">❤️</div>
                         <div class="nosotros-apoyo-titulo">Apoyar LSPedia</div>
                         <div class="nosotros-apoyo-desc">Ayuda a mantener el proyecto gratuito y en crecimiento.</div>
                     </div>
                 </div>
-                <div class="col-6 col-md-3">
+                <div class="col-6 col-md-4">
                     <div class="nosotros-apoyo-card nosotros-apoyo-card-interprete h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalInterprete">
-                        <div class="nosotros-apoyo-icono" aria-hidden="true">🎤</div>
-                        <div class="nosotros-apoyo-titulo">Contratar un intérprete</div>
-                        <div class="nosotros-apoyo-desc">Solicita servicios de interpretación en LSP.</div>
+                        <div class="nosotros-apoyo-icono lsp-contact-pulse" aria-hidden="true">💬</div>
+                        <div class="nosotros-apoyo-titulo">Contáctanos</div>
+                        <div class="nosotros-apoyo-desc">Escríbenos por WhatsApp o correo.</div>
                     </div>
                 </div>
             </div>
@@ -1911,34 +1904,27 @@
                     <p class="text-secondary mb-5" style="line-height: 1.7;">Gracias por tu apoyo 🙏, porque gracias a eso LSPedia sigue progresando, y la inclusión y el aprendizaje de los sordos siguen impulsándose. 🤟💙</p>
                 </div>
 
-                <!-- Bloque de 4 tarjetas: formas concretas de apoyar, al final de todo el texto -->
+                <!-- Acciones al final de Sobre nosotros -->
                 <div class="row g-3 mb-5" id="nosotrosApoyoRow">
-                    <div class="col-6 col-md-3">
+                    <div class="col-6 col-md-4">
                         <div class="nosotros-apoyo-card nosotros-apoyo-card-sugerencia h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalSugerencia">
                             <div class="nosotros-apoyo-icono" aria-hidden="true">💡</div>
                             <div class="nosotros-apoyo-titulo">Sugerir palabra</div>
                             <div class="nosotros-apoyo-desc">¿No encuentras una palabra? Sugiérela.</div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-3">
-                        <div class="nosotros-apoyo-card nosotros-apoyo-card-idea h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalEnviarIdea">
-                            <div class="nosotros-apoyo-icono" aria-hidden="true">💬</div>
-                            <div class="nosotros-apoyo-titulo">Enviar una idea</div>
-                            <div class="nosotros-apoyo-desc">Comparte sugerencias para mejorar LSPedia.</div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-md-3">
+                    <div class="col-6 col-md-4">
                         <div class="nosotros-apoyo-card nosotros-apoyo-card-donacion h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalDonacion">
                             <div class="nosotros-apoyo-icono" aria-hidden="true">❤️</div>
                             <div class="nosotros-apoyo-titulo">Apoyar LSPedia</div>
                             <div class="nosotros-apoyo-desc">Ayuda a mantener el proyecto gratuito y en crecimiento.</div>
                         </div>
                     </div>
-                    <div class="col-6 col-md-3">
+                    <div class="col-6 col-md-4">
                         <div class="nosotros-apoyo-card nosotros-apoyo-card-interprete h-100 text-center" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#modalInterprete">
-                            <div class="nosotros-apoyo-icono" aria-hidden="true">🎤</div>
-                            <div class="nosotros-apoyo-titulo">Contratar un intérprete</div>
-                            <div class="nosotros-apoyo-desc">Solicita servicios de interpretación en LSP.</div>
+                            <div class="nosotros-apoyo-icono lsp-contact-pulse" aria-hidden="true">💬</div>
+                            <div class="nosotros-apoyo-titulo">Contáctanos</div>
+                            <div class="nosotros-apoyo-desc">Escríbenos por WhatsApp o correo.</div>
                         </div>
                     </div>
                 </div>
@@ -1965,21 +1951,6 @@
         </div>
     </div>
 
-    <!-- MODAL ENVIAR UNA IDEA (botón "Enviar una idea" de Sobre Nosotros) -->
-    <div class="modal fade" id="modalEnviarIdea" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg">
-                <div class="modal-header py-3" style="background-color: #343a40 !important;">
-                    <h6 class="modal-title fw-bold" style="color: #ffffff !important; font-size: 16px;">Enviar una idea</h6>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-0">
-                    <iframe loading="lazy" referrerpolicy="no-referrer" src="https://docs.google.com/forms/d/e/1FAIpQLSfZIrEAW_AODrgkiYne4-JxID9x46-YlK7nNeJ3FOAb90gRbw/viewform?embedded=true" width="100%" height="450" frameborder="0" marginheight="0" marginwidth="0" title="Formulario para enviar una idea">Cargando…</iframe>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- MODAL APOYAR LSPEDIA (botón "Apoyar LSPedia" de Sobre Nosotros) -->
     <div class="modal fade" id="modalDonacion" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -1989,45 +1960,45 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <p class="text-secondary mb-3" style="line-height: 1.7;">LSPedia es un proyecto independiente financiado con recursos propios. Puedes contactarme para cualquier aporte o sugerencia.</p>
-                    <p class="text-secondary mb-4" style="line-height: 1.7;">Si deseas brindar un apoyo económico, escríbeme por WhatsApp y con gusto te compartiré los medios de pago disponibles.</p>
+                    <p class="text-secondary mb-3" style="line-height: 1.7;">Si LSPedia te ha sido útil y quieres invitarme un café, puedes escribirme por WhatsApp.</p>
+                    <p class="text-secondary mb-4" style="line-height: 1.7;">Gracias por ayudar a que los recursos de LSPedia sigan al alcance de todos.</p>
                     <div class="d-grid gap-3 mb-4">
-                        <a href="https://wa.me/51928789623" target="_blank" rel="noopener" class="btn-contacto-interprete d-flex align-items-center text-decoration-none">
-                            <span class="btn-contacto-icono" style="background-color:#dcfce7; color:#16a34a;" aria-hidden="true">📱</span>
+                        <a href="https://wa.me/lspedia.site" data-whatsapp-usuario target="_blank" rel="noopener noreferrer" class="btn-contacto-interprete d-flex align-items-center text-decoration-none">
+                            <span class="btn-contacto-icono lsp-contact-icon lsp-contact-whatsapp" aria-hidden="true">💬</span>
                             <span class="flex-grow-1 text-start">
                                 <span class="d-block fw-bold text-dark">WhatsApp</span>
-                                <span class="d-block small text-muted">+51 928 789 623 · Nilton L. F. G.</span>
+                                <span class="d-block small text-muted">@lspedia.site</span>
                             </span>
                             <span class="text-muted" aria-hidden="true">›</span>
                         </a>
                     </div>
-                    <p class="text-center small text-muted mb-0">Cada aporte, por pequeño que sea, contribuye a crear más contenido y mantener LSPedia gratuita para todos.</p>
+                    <p class="text-center small text-muted mb-0">También puedes buscar @lspedia.site en WhatsApp.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL CONTRATAR UN INTÉRPRETE (botón "Contratar un intérprete" de Sobre Nosotros) -->
+    <!-- MODAL CONTRATAR UN INTÉRPRETE (botón "Contáctanos" de Sobre Nosotros) -->
     <div class="modal fade" id="modalInterprete" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg">
                 <div class="modal-header py-3" style="background-color: #343a40 !important;">
-                    <h6 class="modal-title fw-bold d-flex align-items-center" style="color: #ffffff !important; font-size: 16px;"><span class="me-2">🎤</span> Contratar un intérprete</h6>
+                    <h6 class="modal-title fw-bold d-flex align-items-center" style="color: #ffffff !important; font-size: 16px;"><span class="me-2">💬</span> Contáctanos</h6>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <p class="text-center text-secondary mb-4">Escríbenos por el medio que prefieras y coordinamos los detalles de tu solicitud. Puedes contactarme para ofertas de trabajo o servicios de traducción e interpretación.</p>
+                    <p class="text-center text-secondary mb-4">Escríbenos para consultas, colaboraciones o servicios de traducción e interpretación en LSP.</p>
                     <div class="d-grid gap-3">
-                        <a href="https://wa.me/51928789623" target="_blank" rel="noopener" class="btn-contacto-interprete d-flex align-items-center text-decoration-none">
-                            <span class="btn-contacto-icono" style="background-color:#dcfce7; color:#16a34a;" aria-hidden="true">💬</span>
+                        <a href="https://wa.me/lspedia.site" data-whatsapp-usuario target="_blank" rel="noopener noreferrer" class="btn-contacto-interprete d-flex align-items-center text-decoration-none">
+                            <span class="btn-contacto-icono lsp-contact-icon lsp-contact-whatsapp" aria-hidden="true">💬</span>
                             <span class="flex-grow-1 text-start">
                                 <span class="d-block fw-bold text-dark">WhatsApp</span>
-                                <span class="d-block small text-muted">+51 928 789 623 · Nilton L. F. G.</span>
+                                <span class="d-block small text-muted">@lspedia.site</span>
                             </span>
                             <span class="text-muted" aria-hidden="true">›</span>
                         </a>
                         <a href="mailto:proyectolspedia@gmail.com" class="btn-contacto-interprete d-flex align-items-center text-decoration-none">
-                            <span class="btn-contacto-icono" style="background-color:#dbeafe; color:#2563eb;" aria-hidden="true">✉️</span>
+                            <span class="btn-contacto-icono lsp-contact-icon lsp-contact-mail" aria-hidden="true">✉</span>
                             <span class="flex-grow-1 text-start">
                                 <span class="d-block fw-bold text-dark">Correo electrónico</span>
                                 <span class="d-block small text-muted">proyectolspedia@gmail.com · Nilton L. F. G.</span>
@@ -2094,7 +2065,7 @@
     <script defer src="vendor/bootstrap/5.3.7/js/bootstrap.bundle.min.js"></script>
     <script defer src="js/lazy-modules.js?v=20261119-2"></script>
     <script defer src="js/lspedia-media.js?v=20261113-2"></script>
-    <script defer src="js/lspedia-core.js?v=20261208-web"></script>
+    <script defer src="js/lspedia-core.js?v=20261210-comunidad-2"></script>
     <script defer src="js/busqueda-core.js?v=20261007-preguntas-1"></script>
     <!-- script.js: 350 KB — mayor ganancia de rendimiento al diferir.
          Con defer se descarga en paralelo al HTML pero ejecuta tras el parseo
@@ -2340,7 +2311,7 @@
     </div>
 </footer>
 
-<script defer src="js/mejoras-producto.js?v=20261210-apoyo"></script>
+<script defer src="js/mejoras-producto.js?v=20261210-comunidad-2"></script>
 <script defer src="js/buscador-enfoque.js?v=20261119-1"></script>
 <script id="lsp-nav-movil-scroll">
 (function () {
