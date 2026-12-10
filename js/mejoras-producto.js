@@ -279,7 +279,7 @@
         cargarCss('css/fab-dock-delgado.css?v=20260916-1');
         cargarCss('css/compatibilidad-captura-movil.css?v=20261003-1');
         cargarCss('css/lo-nuevo-premium.css?v=20261010-reloj-1');
-        cargarCss('css/social-invitacion.css?v=20261210-comunidad-2');
+        cargarCss('css/social-invitacion.css?v=20261210-apoyo-4');
         cargarCss('css/detalles-3d.css?v=20261007-nav-1');
 
         const movilLigero = window.matchMedia('(max-width: 1199.98px), (pointer: coarse)').matches;
@@ -307,7 +307,7 @@
             cargar('js/rendimiento-movil.js?v=20261007-light-1', function(){
                 cargar('js/mejoras-producto-base.js?v=20261119-3', function(){
                     cargar('js/lo-nuevo.js?v=20261119-1');
-                    cargar('js/i18n.js?v=20261210-comunidad-2', function(){
+                    cargar('js/i18n.js?v=20261210-apoyo-4', function(){
                         cargar('js/i18n-restaurar.js?v=20261003-mision-2', function(){
                             cargar('js/i18n-auto.js?v=20260925-3', function(){
                                 cargar('js/i18n-nosotros.js?v=20261024-textos-1', function(){

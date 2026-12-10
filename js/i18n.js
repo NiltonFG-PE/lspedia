@@ -127,6 +127,7 @@
         'Ayuda a mantener el proyecto gratuito y en crecimiento.':'Help keep the project free and growing.',
         'Contáctanos':'Contact us','Escríbenos por WhatsApp o correo.':'Contact us on WhatsApp or by email.',
         'Escríbenos para consultas, colaboraciones o servicios de traducción e interpretación en LSP.':'Contact us for inquiries, collaborations, or Peruvian Sign Language translation and interpreting services.',
+        '¿Te gustaría aportar señas a LSPedia de forma voluntaria? Si eres una persona sorda, nos encantaría conocer las señas que usas en tu comunidad. También puedes escribirnos si buscas a alguien para un trabajo de interpretación o traducción en Lengua de Señas Peruana.':'Would you like to volunteer signs for LSPedia? If you are a Deaf person, we would love to learn the signs used in your community. You can also write to us if you are looking for someone for an interpreting or translation job in Peruvian Sign Language.',
         'Si LSPedia te ha sido útil y quieres invitarme un café, puedes escribirme por WhatsApp.':'If LSPedia has been helpful and you would like to buy me a coffee, you can reach me on WhatsApp.',
         'Gracias por ayudar a que los recursos de LSPedia sigan al alcance de todos.':'Thank you for helping keep LSPedia resources available to everyone.',
         'También puedes buscar @lspedia.site en WhatsApp.':'You can also search for @lspedia.site on WhatsApp.',

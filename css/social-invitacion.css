@@ -218,6 +218,17 @@ html[data-lsp-tema='dark'] .lsp-social-invite {
     19% { scale: 1; }
     26% { scale: 1.07; }
 }
+.lsp-social-invite.is-visible .lsp-social-link-icon {
+    animation: lsp-contact-heartbeat 3.2s ease-in-out infinite;
+}
+.lsp-social-invite.is-visible .lsp-social-tiktok .lsp-social-link-icon { animation-delay: 0s; }
+.lsp-social-invite.is-visible .lsp-social-instagram .lsp-social-link-icon { animation-delay: .45s; }
+.lsp-social-invite.is-visible .lsp-social-youtube .lsp-social-link-icon { animation-delay: .9s; }
+.lsp-social-invite.is-visible .lsp-social-facebook .lsp-social-link-icon { animation-delay: 1.35s; }
+.lsp-social-invite.is-visible .lsp-social-support > span:first-child {
+    display: inline-block;
+    animation: lsp-contact-heartbeat 2.4s ease-in-out infinite;
+}
 @media (max-width: 767.98px) {
     .lsp-social-invite-inner { padding: 13px 14px 12px; }
     .lsp-social-invite-head { padding-left: 14px; }
@@ -228,6 +239,8 @@ html[data-lsp-tema='dark'] .lsp-social-invite {
 @media (prefers-reduced-motion: reduce) {
     .lsp-social-invite[open],
     .lsp-social-invite.is-visible .lsp-social-invite-timer span,
+    .lsp-social-invite.is-visible .lsp-social-link-icon,
+    .lsp-social-invite.is-visible .lsp-social-support > span:first-child,
     .nosotros-apoyo-card-interprete .lsp-contact-pulse,
     .lsp-contact-icon { animation: none; }
 }
