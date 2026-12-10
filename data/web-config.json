@@ -1,6 +1,54 @@
 {
   "version": 2,
-  "actualizadoEn": "2026-12-10T21:32:37.337Z",
+  "actualizadoEn": "2026-12-10T22:12:08.980Z",
+  "perfiles": {
+    "nilton": {
+      "nombre": "Nilton Fernández G.",
+      "etiqueta": "Creador de LSPedia",
+      "cargo": "Intérprete y traductor de LSP",
+      "detalle": "Creador audiovisual y vibecoder",
+      "foto": "assets/nilton-fernandez-lsp.jpg"
+    },
+    "carlos": {
+      "nombre": "Carlos Díaz",
+      "etiqueta": "COLABORADOR",
+      "cargo": "Modelo lingüístico de LSP",
+      "detalle": "· Persona sorda",
+      "descripcion": "Su experiencia y conocimiento de la comunidad sorda enriquecen el contenido de LSPedia.",
+      "foto": "/assets/carlos-diaz-lsp.jpg"
+    }
+  },
+  "recursosExtra": {
+    "chat": {
+      "nombre": "Chat en Español",
+      "descripcion": "Conversa y escribe",
+      "icono": "img/categorias/chat_espanol.webp",
+      "orden": 1,
+      "activo": true
+    },
+    "libros": {
+      "nombre": "Libros digitales",
+      "descripcion": "Lee libros en pantalla",
+      "icono": "img/categorias/libros_digitales.webp",
+      "orden": 5,
+      "activo": true
+    },
+    "senasvoz": {
+      "nombre": "Señas a texto y voz",
+      "descripcion": "Convierte señas en texto y voz",
+      "icono": "",
+      "orden": 6,
+      "activo": true,
+      "etiqueta": "Próximamente"
+    },
+    "miembros": {
+      "nombre": "Zona de miembros",
+      "icono": "",
+      "orden": 7,
+      "activo": true,
+      "etiqueta": "Próximamente"
+    }
+  },
   "header": {
     "logo": "video/lspedia_transparente.webm",
     "logoOscuro": "",
@@ -78,7 +126,7 @@
   },
   "contacto": {
     "correo": "proyectolspedia@gmail.com",
-    "whatsapp": "@lspedia.site"
+    "whatsapp": ""
   },
   "footer": {
     "copyright": "© 2026 LSPedia — Nilton F. G. Todos los derechos reservados.",
@@ -138,7 +186,7 @@
     }
   },
   "aviso": {
-    "activo": true,
+    "activo": false,
     "tipo": "nuevo",
     "titulo": "Nuevos videos agregados",
     "mensaje": "",
@@ -164,21 +212,21 @@
       "nombre": "Alfabeto y números",
       "descripcion": "Practica letras y números",
       "icono": "🔤",
-      "orden": 1,
+      "orden": 2,
       "activo": true
     },
     "jugar": {
       "nombre": "Jugar",
       "descripcion": "Aprende jugando y resolviendo",
       "icono": "🎮",
-      "orden": 2,
+      "orden": 3,
       "activo": true
     },
     "subtitulos": {
       "nombre": "Subtítulos",
       "descripcion": "Convierte la voz en texto",
       "icono": "CC",
-      "orden": 3,
+      "orden": 4,
       "activo": true
     }
   },
@@ -196,6 +244,14 @@
       "descripcion": "Mira, expresa y adivina",
       "icono": "😀",
       "orden": 2,
+      "etiqueta": "",
+      "activo": true
+    },
+    "sopa": {
+      "nombre": "Sopa de Señas",
+      "descripcion": "Encuentra palabras por temas",
+      "icono": "",
+      "orden": 3,
       "etiqueta": "",
       "activo": true
     },
