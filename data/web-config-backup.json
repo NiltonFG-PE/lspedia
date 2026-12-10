@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "actualizadoEn": "2026-11-03T13:21:05.635Z",
+  "actualizadoEn": "2026-12-10T21:32:37.337Z",
   "header": {
     "logo": "video/lspedia_transparente.webm",
     "logoOscuro": "",
@@ -78,7 +78,7 @@
   },
   "contacto": {
     "correo": "proyectolspedia@gmail.com",
-    "whatsapp": "51928789623"
+    "whatsapp": "@lspedia.site"
   },
   "footer": {
     "copyright": "© 2026 LSPedia — Nilton F. G. Todos los derechos reservados.",
@@ -117,7 +117,7 @@
       "contenido": "Comparte sugerencias para mejorar LSPedia.",
       "url": "",
       "icono": "💬",
-      "visible": true,
+      "visible": false,
       "nuevaPestana": true
     },
     "apoyar": {
@@ -129,16 +129,16 @@
       "nuevaPestana": true
     },
     "interprete": {
-      "nombre": "Contratar un intérprete",
-      "contenido": "Solicita servicios de interpretación en LSP.",
+      "nombre": "Contáctanos",
+      "contenido": "Escríbenos por WhatsApp o correo.",
       "url": "",
-      "icono": "🎤",
+      "icono": "💬",
       "visible": true,
       "nuevaPestana": true
     }
   },
   "aviso": {
-    "activo": false,
+    "activo": true,
     "tipo": "nuevo",
     "titulo": "Nuevos videos agregados",
     "mensaje": "",
@@ -150,8 +150,8 @@
     },
     "botonTexto": "",
     "url": "",
-    "inicio": "2026-11-03T08:15",
-    "fin": "2026-09-30T16:25",
+    "inicio": "2026-12-08T18:02",
+    "fin": "2026-12-13T16:25",
     "frecuencia": "siempre"
   },
   "novedades": {
