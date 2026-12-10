@@ -1,16 +1,17 @@
-/* Invitación diaria a seguir y apoyar a LSPedia. Aparece en pausas de uso. */
+/* Invitación a seguir y apoyar a LSPedia (hasta 3 veces al día en pausas de uso). */
 (function(){
     'use strict';
 
     if(window.__LSPEDIA_SOCIAL_INVITE_RUNNING__) return;
     window.__LSPEDIA_SOCIAL_INVITE_RUNNING__=true;
 
-    const VERSION='2';
-    const SESSION_KEY='lsp_social_invite_session_v'+VERSION;
+    const VERSION='3';
+    const DAY_COUNT_KEY='lsp_social_invite_day_count_v'+VERSION;
     const NEXT_KEY='lsp_social_invite_next_v'+VERSION;
     const VISIT_KEY='lsp_social_invite_social_visit_v'+VERSION;
     const TIEMPO_VISIBLE=15*1000;
-    const MAX_SESION=1;
+    const MAX_DIARIO=3;
+    const ESPERA_ENTRE_APARICIONES=2*60*60*1000;
     const INICIO=Date.now();
     const MODO_PRUEBA=(function(){
         try{return new URLSearchParams(window.location.search).get('socialtest')==='1';}
@@ -28,6 +29,7 @@
     let temporizadorCierre=0;
     let tarjeta=null;
     let visitoRed=false;
+    let mostradoEnPrueba=false;
 
     const REDES=[
         {id:'tiktok',nombre:'TikTok',href:'https://www.tiktok.com/@lspedia',clase:'lsp-social-tiktok',svg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82c-.7-.77-1.14-1.75-1.24-2.82h-3.1v13.44c0 1.5-1.22 2.72-2.72 2.72a2.72 2.72 0 0 1-2.72-2.72 2.72 2.72 0 0 1 2.72-2.72c.29 0 .56.04.82.12v-3.14a5.9 5.9 0 0 0-.82-.06A5.86 5.86 0 0 0 3.68 16.5a5.86 5.86 0 0 0 5.86 5.86 5.86 5.86 0 0 0 5.86-5.86V9.01a8.9 8.9 0 0 0 5.2 1.67V7.58a5.8 5.8 0 0 1-4-1.76z"/></svg>'},
@@ -38,21 +40,21 @@
 
     const TEXTOS={
         es:{
-            title:'Que más personas conozcan LSPedia',
-            text:'Sigue a LSPedia para estar al día con los nuevos videos en Lengua de Señas Peruana. Si alguno te sirve, compártelo con alguien a quien también pueda ayudar.',
+            title:'Tu apoyo mantiene vivo este espacio',
+            text:'Síguenos para conocer las novedades de LSPedia. Comparte nuestro contenido para que llegue a más personas.',
             follow:'Síguenos en redes',
-            support:'Invítame un café',
-            detail:'Un gesto para que LSPedia siga siendo gratis',
+            support:'Donar al proyecto',
+            detail:'Tu aporte ayuda a que LSPedia siga siendo gratis.',
             later:'Ahora no',
             close:'Cerrar invitación',
             network:'LSPedia en '
         },
         en:{
-            title:'Help more people discover LSPedia',
-            text:'Follow LSPedia for new videos in Peruvian Sign Language. If a video helps you, share it with someone who might find it useful, too.',
+            title:'Your support keeps this space alive',
+            text:'Follow us to stay up to date with LSPedia news. Share our content so it reaches more people.',
             follow:'Follow us',
-            support:'Buy me a coffee',
-            detail:'A small gesture to help keep LSPedia free',
+            support:'Donate to the project',
+            detail:'Your contribution helps keep LSPedia free.',
             later:'Not now',
             close:'Close invitation',
             network:'LSPedia on '
@@ -68,13 +70,16 @@
     function ahora(){return Date.now();}
     function guardarLocal(clave,valor){try{localStorage.setItem(clave,String(valor));}catch(_e){}}
     function leerLocalNumero(clave){try{const n=Number(localStorage.getItem(clave)||0);return Number.isFinite(n)?n:0;}catch(_e){return 0;}}
-    function leerSesionNumero(clave){try{const n=Number(sessionStorage.getItem(clave)||0);return Number.isFinite(n)?n:0;}catch(_e){return 0;}}
-    function guardarSesion(clave,valor){try{sessionStorage.setItem(clave,String(valor));}catch(_e){}}
-    function claveSesionDelDia(){const fecha=new Date(ahora());return SESSION_KEY+'_'+fecha.getFullYear()+'-'+fecha.getMonth()+'-'+fecha.getDate();}
-    function aparicionesSesion(){return Math.min(MAX_SESION,Math.max(0,leerSesionNumero(claveSesionDelDia())));}
-    function registrarAparicionSesion(){const n=Math.min(MAX_SESION,aparicionesSesion()+1);guardarSesion(claveSesionDelDia(),n);return n;}
-    function sesionCompleta(){return aparicionesSesion()>=MAX_SESION;}
-    function aplazarHastaManana(){const fecha=new Date(ahora());fecha.setHours(24,0,0,0);guardarLocal(NEXT_KEY,fecha.getTime());}
+    function medianocheManana(){const fecha=new Date(ahora());fecha.setHours(24,0,0,0);return fecha.getTime();}
+    function claveDiaLocal(){const fecha=new Date(ahora());return DAY_COUNT_KEY+'_'+fecha.getFullYear()+'-'+fecha.getMonth()+'-'+fecha.getDate();}
+    function aparicionesHoy(){return Math.min(MAX_DIARIO,Math.max(0,leerLocalNumero(claveDiaLocal())));}
+    function registrarAparicionHoy(){const n=Math.min(MAX_DIARIO,aparicionesHoy()+1);guardarLocal(claveDiaLocal(),n);return n;}
+    function limiteDiarioAlcanzado(){return aparicionesHoy()>=MAX_DIARIO;}
+    function programarProxima(conteo){
+        const limiteDia=medianocheManana();
+        const siguiente=(conteo>=MAX_DIARIO)?limiteDia:Math.min(limiteDia,ahora()+ESPERA_ENTRE_APARICIONES);
+        guardarLocal(NEXT_KEY,siguiente);
+    }
 
     function registrarGA(nombre,parametros){
         try{if(typeof window.gtag==='function')window.gtag('event',nombre,Object.assign({feature:'social_invite',test:MODO_PRUEBA?1:0},parametros||{}));}catch(_e){}
@@ -136,8 +141,12 @@
     }
 
     function elegible(){
-        if(visible||tarjeta||sesionCompleta()||bloqueadoTemporalmente())return false;
-        if(!MODO_PRUEBA&&leerLocalNumero(NEXT_KEY)>ahora())return false;
+        if(visible||tarjeta||bloqueadoTemporalmente())return false;
+        if(MODO_PRUEBA){
+            if(mostradoEnPrueba)return false;
+        }else if(limiteDiarioAlcanzado()||leerLocalNumero(NEXT_KEY)>ahora()){
+            return false;
+        }
         const transcurrido=ahora()-INICIO;
         return(transcurrido>=6000&&puntos>=1)||transcurrido>=10000;
     }
@@ -156,10 +165,10 @@
 
     function registrarVisitaRed(redId){
         visitoRed=true;
-        registrarGA('social_invite_click',{network:redId,appearance:aparicionesSesion()});
+        registrarGA('social_invite_click',{network:redId,appearance:aparicionesHoy()});
         if(MODO_PRUEBA)return;
         guardarLocal(VISIT_KEY,ahora());
-        aplazarHastaManana();
+        programarProxima(aparicionesHoy());
     }
 
     function devolverFoco(){
@@ -181,8 +190,8 @@
         if(!visible||!tarjeta)return;
         clearTimeout(temporizadorCierre);
         visible=false;
-        if(!MODO_PRUEBA)aplazarHastaManana();
-        registrarGA('social_invite_close',{reason:motivo||'dismiss',appearance:aparicionesSesion()});
+        if(!MODO_PRUEBA)programarProxima(aparicionesHoy());
+        registrarGA('social_invite_close',{reason:motivo||'dismiss',appearance:aparicionesHoy()});
 
         const cerrada=tarjeta;
         tarjeta=null;
@@ -196,7 +205,7 @@
         const Modal=window.bootstrap?.Modal;
         if(!modal||!Modal)return;
         modal.addEventListener('hidden.bs.modal',devolverFoco,{once:true});
-        registrarGA('social_invite_support',{appearance:aparicionesSesion()});
+        registrarGA('social_invite_support',{appearance:aparicionesHoy()});
         cerrar('support');
         Modal.getOrCreateInstance(modal).show();
     }
@@ -222,7 +231,7 @@
                     <div class="lsp-social-invite-grid" role="group" aria-labelledby="lspSocialFollow"></div>
                     <div class="lsp-social-invite-foot">
                         <button type="button" class="lsp-social-support" aria-labelledby="lspSocialSupportLabel" aria-describedby="lspSocialSupportDetail">
-                            <span aria-hidden="true">☕</span>
+                            <span aria-hidden="true">❤️</span>
                             <span class="lsp-social-support-copy">
                                 <strong id="lspSocialSupportLabel" data-social-i18n="support"></strong>
                                 <small id="lspSocialSupportDetail" data-social-i18n="detail"></small>
@@ -264,8 +273,13 @@
 
     function mostrar(){
         if(!elegible())return false;
-        const numero=registrarAparicionSesion();
-        if(!MODO_PRUEBA)aplazarHastaManana();
+        let numero=1;
+        if(MODO_PRUEBA){
+            mostradoEnPrueba=true;
+        }else{
+            numero=registrarAparicionHoy();
+            programarProxima(numero);
+        }
         visible=true;
         const el=crear();
         el.style.setProperty('--invite-duration',TIEMPO_VISIBLE+'ms');
@@ -280,7 +294,7 @@
     function evaluar(){
         clearTimeout(temporizador);
         if(mostrar())return;
-        if(sesionCompleta()||visible)return;
+        if((MODO_PRUEBA?mostradoEnPrueba:limiteDiarioAlcanzado())||visible)return;
         if(!MODO_PRUEBA&&leerLocalNumero(NEXT_KEY)>ahora())return;
         temporizador=setTimeout(evaluar,2000);
     }
@@ -319,9 +333,8 @@
             if(target)sumarPunto('nav');
             const social=e.target.closest&&e.target.closest('.footer-red-tiktok,.footer-red-instagram,.footer-red-youtube,.footer-red-facebook,.stat2-red-tiktok,.stat2-red-instagram,.stat2-red-youtube,.stat2-red-facebook');
             if(social&&!MODO_PRUEBA){
-                guardarSesion(claveSesionDelDia(),MAX_SESION);
                 guardarLocal(VISIT_KEY,ahora());
-                aplazarHastaManana();
+                programarProxima(aparicionesHoy());
             }
         },true);
         document.addEventListener('visibilitychange',function(){if(!document.hidden)evaluar();});
@@ -352,7 +365,7 @@
     function iniciar(){
         cargarRepeticionInstalacion();
         observarInteres();
-        if(sesionCompleta()||(!MODO_PRUEBA&&leerLocalNumero(NEXT_KEY)>ahora()))return;
+        if(!MODO_PRUEBA&&(limiteDiarioAlcanzado()||leerLocalNumero(NEXT_KEY)>ahora()))return;
         setTimeout(function(){puntos=Math.max(puntos,1);evaluar();},6000);
         temporizador=setTimeout(evaluar,7000);
         setTimeout(evaluar,10000);
@@ -361,7 +374,7 @@
     window.LSPediaSocialInvite={
         mostrar:function(){puntos=5;return mostrar();},
         cerrar:cerrar,
-        estado:function(){return{puntos:puntos,visible:visible,apariciones:aparicionesSesion(),maximo:MAX_SESION,proxima:leerLocalNumero(NEXT_KEY),prueba:MODO_PRUEBA,bloqueado:bloqueadoTemporalmente(),visitoRed:visitoRed};}
+        estado:function(){return{puntos:puntos,visible:visible,apariciones:aparicionesHoy(),maximo:MAX_DIARIO,proxima:leerLocalNumero(NEXT_KEY),prueba:MODO_PRUEBA,bloqueado:bloqueadoTemporalmente(),visitoRed:visitoRed};}
     };
 
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});
