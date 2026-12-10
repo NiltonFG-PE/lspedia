@@ -277,7 +277,7 @@
     cuandoEstable(function(){
         cargarCss('css/accesibilidad-segura.css?v=20260914-1');
         cargarCss('css/fab-dock-delgado.css?v=20260916-1');
-        cargarCss('css/boton-flotante.css?v=20261210-fab-1');
+        cargarCss('css/boton-flotante.css?v=20261210-fab-2');
         cargarCss('css/compatibilidad-captura-movil.css?v=20261003-1');
         cargarCss('css/lo-nuevo-premium.css?v=20261010-reloj-1');
         cargarCss('css/social-invitacion.css?v=20261210-apoyo-9');
@@ -294,7 +294,7 @@
         cargar('js/categorias-compartir.js?v=20260915d');
         cargar('js/mi-lspedia-secciones.js?v=20261119-1');
         cargar('js/social-invitacion.js?v=20261210-apoyo-9');
-        cargar('js/boton-flotante.js?v=20261210-fab-1');
+        cargar('js/boton-flotante.js?v=20261210-fab-2');
         cargar('js/youtube-diagnostico.js?v=20260916-1');
 
         function cargarMejorasConCore(){

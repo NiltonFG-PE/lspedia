@@ -1,17 +1,21 @@
 /* ==========================================================
-   LSPedia — Pelota flotante arrastrable + animación tipo spinner
+   LSPedia — Pelota flotante arrastrable + física de rebote + spinner
    Funciona en escritorio, tablet y móvil sobre #fabMenuAccesos.
    Usa únicamente transform (translate3d / scale / rotate) para
-   máxima fluidez (60 fps) y compatibilidad total en celulares.
+   máxima fluidez (60-120 fps) y compatibilidad total en celulares.
    ========================================================== */
 :root {
+    --bf-azul-oscuro-1: #1e4282;
+    --bf-azul-oscuro-2: #10274f;
+    --bf-azul-oscuro-3: #0a1730;
     --bf-amarillo: #ffc107;
     --bf-amarillo-claro: #ffe46b;
     --bf-azul: #2563eb;
     --bf-celeste: #38bdf8;
 }
 
-/* Mostrar el botón flotante también en móvil y tablet (salvo en el buscador a pantalla completa) */
+/* Mostrar el botón flotante en móvil, tablet y escritorio (salvo en el buscador a pantalla completa).
+   Sin transition por defecto en el contenedor para que el arrastre siga al dedo sin ningún retraso. */
 body:not(.lsp-search-overlay-active) #fabMenuAccesos.bf-contenedor {
     display: flex !important;
     position: fixed !important;
@@ -23,6 +27,7 @@ body:not(.lsp-search-overlay-active) #fabMenuAccesos.bf-contenedor {
     z-index: 1040;
     will-change: transform;
     touch-action: none;
+    transition: none !important;
 }
 
 body.lsp-search-overlay-active #fabMenuAccesos.bf-contenedor,
@@ -33,24 +38,30 @@ body.lsp-search-overlay-active .bf-aura-capa {
     pointer-events: none !important;
 }
 
-/* Transición suave solo cuando se imanta a los bordes o se reacomoda */
+/* Transición suave solo cuando se activa imantación opcional a los bordes */
 #fabMenuAccesos.bf-contenedor.bf-asentando,
 .bf-aura.bf-asentando {
-    transition: transform .48s cubic-bezier(.34, 1.45, .5, 1);
+    transition: transform .45s cubic-bezier(.34, 1.45, .5, 1) !important;
 }
 
-/* ---------- Botón principal (la pelota flotante) ---------- */
+/* ---------- Botón principal (pelota azul oscuro estilo LSPedia) ---------- */
 #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton {
     position: relative;
     width: 66px;
     height: 66px;
     border-radius: 50%;
-    border: 2.5px solid var(--bf-azul);
-    background: radial-gradient(circle at 32% 28%, #ffe259 0%, #ffc719 58%, #f5a600 100%);
+    border: 2.5px solid var(--bf-amarillo) !important;
+    background: radial-gradient(
+        circle at 32% 26%,
+        var(--bf-azul-oscuro-1) 0%,
+        var(--bf-azul-oscuro-2) 56%,
+        var(--bf-azul-oscuro-3) 100%
+    ) !important;
+    color: #ffffff !important;
     box-shadow:
-        0 0 0 3px rgba(232, 239, 255, .94),
-        0 10px 24px rgba(15, 23, 42, .24),
-        inset 0 2px 4px rgba(255, 255, 255, .78);
+        0 0 0 3px rgba(37, 99, 235, .28),
+        0 12px 26px rgba(10, 23, 48, .44),
+        inset 0 2px 5px rgba(255, 255, 255, .25) !important;
     touch-action: none;
     cursor: grab;
     user-select: none;
@@ -58,17 +69,40 @@ body.lsp-search-overlay-active .bf-aura-capa {
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
     will-change: transform;
-    transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), box-shadow .22s ease, filter .22s ease, background .22s ease;
+    animation: bf-latido-sutil 2.8s ease-in-out infinite;
+    transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, background .2s ease;
+}
+
+#fabMenuAccesos.bf-contenedor .fab-menu-toggle-icono {
+    font-size: 27px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4));
+}
+
+@keyframes bf-latido-sutil {
+    0%, 100% {
+        box-shadow:
+            0 0 0 3px rgba(37, 99, 235, .28),
+            0 12px 26px rgba(10, 23, 48, .44),
+            inset 0 2px 5px rgba(255, 255, 255, .25);
+    }
+    50% {
+        box-shadow:
+            0 0 0 6px rgba(255, 193, 7, .24),
+            0 14px 30px rgba(10, 23, 48, .5),
+            inset 0 2px 6px rgba(255, 255, 255, .32);
+    }
 }
 
 #fabMenuAccesos.bf-contenedor.fab-menu-abierto .fab-menu-toggle.bf-boton {
-    border-color: #60a5fa;
-    background: radial-gradient(circle at 32% 28%, #475569 0%, #1e293b 100%);
-    color: #ffffff;
+    animation: none;
+    border-color: #60a5fa !important;
+    background: radial-gradient(circle at 32% 26%, #334155 0%, #0f172a 100%) !important;
+    color: #ffd54a !important;
     box-shadow:
-        0 0 0 3px rgba(219, 234, 254, .88),
-        0 12px 26px rgba(15, 23, 42, .3),
-        inset 0 1px 2px rgba(255, 255, 255, .22);
+        0 0 0 3px rgba(96, 165, 250, .32),
+        0 12px 26px rgba(15, 23, 42, .38),
+        inset 0 1px 3px rgba(255, 255, 255, .22) !important;
 }
 
 #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton * {
@@ -81,32 +115,87 @@ body.lsp-search-overlay-active .bf-aura-capa {
     transform: scale(.91) !important;
 }
 
-/* Al arrastrar como pelota flotante */
+/* Al arrastrar rápido como pelota flotante */
 #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton.bf-arrastrando {
-    transform: scale(1.13) !important;
+    transform: scale(1.12) !important;
     cursor: grabbing;
     animation: none !important;
+    transition: none !important;
     box-shadow:
-        0 0 0 4px rgba(56, 189, 248, .5),
-        0 16px 30px rgba(15, 23, 42, .36),
-        inset 0 2px 4px rgba(255, 255, 255, .85) !important;
+        0 0 0 4px rgba(255, 193, 7, .55),
+        0 18px 32px rgba(10, 23, 48, .48),
+        inset 0 2px 5px rgba(255, 255, 255, .36) !important;
 }
 
-/* ---------- Orientación inteligente de la lista desplegable ---------- */
+/* Efecto elástico de pelota de goma al rebotar contra las paredes de la ventana */
+#fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton.bf-rebote-x {
+    animation: bf-choque-x .34s cubic-bezier(.25, 1.5, .5, 1) both !important;
+}
+
+#fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton.bf-rebote-y {
+    animation: bf-choque-y .34s cubic-bezier(.25, 1.5, .5, 1) both !important;
+}
+
+@keyframes bf-choque-x {
+    0%   { transform: scale(1, 1); }
+    28%  { transform: scale(.8, 1.2); }
+    64%  { transform: scale(1.09, .92); }
+    100% { transform: scale(1, 1); }
+}
+
+@keyframes bf-choque-y {
+    0%   { transform: scale(1, 1); }
+    28%  { transform: scale(1.2, .8); }
+    64%  { transform: scale(.92, 1.09); }
+    100% { transform: scale(1, 1); }
+}
+
+/* ---------- Orientación inteligente y modo órbita de la lista interior ---------- */
 #fabMenuAccesos.bf-contenedor .fab-menu-lista {
     left: 50% !important;
     right: auto !important;
     bottom: calc(100% + 14px) !important;
     top: auto !important;
+    overflow: visible !important;
     transform: translateX(-50%) translateY(14px) scale(.92) !important;
     transform-origin: bottom center !important;
+    transition:
+        opacity .2s ease,
+        transform .3s cubic-bezier(.22, 1, .36, 1),
+        background-color .26s ease,
+        border-color .26s ease,
+        box-shadow .26s ease !important;
 }
 
 #fabMenuAccesos.bf-contenedor.fab-menu-abierto .fab-menu-lista {
     transform: translateX(-50%) translateY(0) scale(1) !important;
 }
 
-/* Si la pelota se arrastra a la parte alta de la pantalla, despliega hacia abajo */
+/* Mientras los 5 botones giran en spinner antes de formar la fila */
+#fabMenuAccesos.bf-contenedor.bf-lista-girando .fab-menu-lista {
+    transform: translateX(-50%) translateY(0) scale(1) !important;
+    opacity: 1 !important;
+    transition: background-color .24s ease, border-color .24s ease, box-shadow .24s ease !important;
+}
+
+#fabMenuAccesos.bf-contenedor.bf-lista-sin-fondo .fab-menu-lista {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+#fabMenuAccesos.bf-contenedor.bf-lista-girando .fab-item {
+    transition: none !important;
+    will-change: transform, opacity;
+}
+
+#fabMenuAccesos.bf-contenedor.bf-lista-girando .fab-item-etiqueta {
+    opacity: 0 !important;
+}
+
+/* Si la pelota se arrastra a la parte alta de la pantalla, despliega la fila hacia abajo */
 #fabMenuAccesos.bf-contenedor.bf-abrir-abajo .fab-menu-lista {
     bottom: auto !important;
     top: calc(100% + 14px) !important;
@@ -115,7 +204,8 @@ body.lsp-search-overlay-active .bf-aura-capa {
     transform-origin: top center !important;
 }
 
-#fabMenuAccesos.bf-contenedor.bf-abrir-abajo.fab-menu-abierto .fab-menu-lista {
+#fabMenuAccesos.bf-contenedor.bf-abrir-abajo.fab-menu-abierto .fab-menu-lista,
+#fabMenuAccesos.bf-contenedor.bf-abrir-abajo.bf-lista-girando .fab-menu-lista {
     transform: translateX(-50%) translateY(0) scale(1) !important;
 }
 
@@ -146,6 +236,7 @@ body.lsp-search-overlay-active .bf-aura-capa {
     top: 0;
     pointer-events: none;
     will-change: transform;
+    transition: none !important;
 }
 
 .bf-aura > i {
@@ -159,36 +250,36 @@ body.lsp-search-overlay-active .bf-aura-capa {
     inset: -16px;
     background: radial-gradient(
         circle,
-        rgba(255, 193, 7, 0) 44%,
-        rgba(255, 193, 7, .55) 60%,
-        rgba(37, 99, 235, .38) 76%,
+        rgba(16, 39, 79, 0) 42%,
+        rgba(255, 193, 7, .58) 58%,
+        rgba(56, 189, 248, .44) 75%,
         rgba(37, 99, 235, 0) 100%
     );
     opacity: 0;
     transform: scale(.82);
-    transition: opacity .22s ease, transform .22s ease;
+    transition: opacity .2s ease, transform .2s ease;
 }
 
 .bf-aura.bf-activo .bf-glow {
-    opacity: .88;
-    transform: scale(1.08);
+    opacity: .9;
+    transform: scale(1.1);
 }
 
-/* Aro tipo spinner de 3 aspas luminosas (azul → celeste → dorado → destello blanco) */
+/* Aro tipo spinner de 3 aspas luminosas (dorado → celeste → azul → destello blanco) */
 .bf-arco {
     inset: -10px;
     background: repeating-conic-gradient(
         from 0deg,
         rgba(37, 99, 235, 0) 0deg 18deg,
-        #2563eb 18deg 54deg,
-        #38bdf8 54deg 78deg,
+        #2563eb 18deg 52deg,
+        #38bdf8 52deg 78deg,
         #ffc107 78deg 108deg,
         #ffffff 108deg 116deg,
         rgba(255, 255, 255, 0) 116deg 120deg
     );
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-    filter: drop-shadow(0 0 6px rgba(56, 189, 248, .65));
+    filter: drop-shadow(0 0 6px rgba(255, 193, 7, .65));
     opacity: 0;
 }
 
@@ -198,8 +289,8 @@ body.lsp-search-overlay-active .bf-aura-capa {
     background: repeating-conic-gradient(
         from 40deg,
         rgba(255, 193, 7, 0) 0deg 65deg,
-        rgba(255, 213, 74, .92) 65deg 86deg,
-        rgba(56, 189, 248, .92) 86deg 96deg,
+        rgba(255, 213, 74, .95) 65deg 86deg,
+        rgba(56, 189, 248, .95) 86deg 96deg,
         rgba(56, 189, 248, 0) 96deg 120deg
     );
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.2px));
@@ -207,7 +298,7 @@ body.lsp-search-overlay-active .bf-aura-capa {
     opacity: 0;
 }
 
-/* Ondas expansivas al activar el spinner */
+/* Ondas expansivas al activar el spinner o chocar contra una pared */
 .bf-onda {
     inset: 0;
     border: 2.5px solid var(--bf-amarillo);
@@ -215,10 +306,19 @@ body.lsp-search-overlay-active .bf-aura-capa {
 }
 
 .bf-onda-2 {
-    border-color: var(--bf-azul);
+    border-color: var(--bf-celeste);
 }
 
-/* ---------- Animación tipo spinner al tocar ---------- */
+.bf-aura.bf-choque-onda .bf-onda {
+    animation: bf-onda-choque .46s ease-out both;
+}
+
+@keyframes bf-onda-choque {
+    0%   { opacity: .85; transform: scale(.96); }
+    100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* ---------- Animación tipo spinner del botón principal al tocar ---------- */
 #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton.bf-girando {
     animation: bf-giro-spinner .82s cubic-bezier(.2, .85, .28, 1) both !important;
 }
@@ -236,11 +336,11 @@ body.lsp-search-overlay-active .bf-aura-capa {
 }
 
 .bf-aura.bf-corriendo .bf-onda {
-    animation: bf-onda-exp .82s cubic-bezier(.18, .66, .28, 1) .14s both;
+    animation: bf-onda-exp .82s cubic-bezier(.18, .66, .28, 1) .12s both;
 }
 
 .bf-aura.bf-corriendo .bf-onda-2 {
-    animation-delay: .3s;
+    animation-delay: .28s;
 }
 
 @keyframes bf-giro-spinner {
@@ -280,33 +380,33 @@ body.lsp-search-overlay-active .bf-aura-capa {
 /* ---------- Ajustes compactos para móvil y tablet ---------- */
 @media (max-width: 991.98px) {
     #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton {
-        width: 56px;
-        height: 56px;
+        width: 58px;
+        height: 58px;
     }
 
     #fabMenuAccesos.bf-contenedor .fab-menu-toggle-icono {
-        font-size: 22px;
+        font-size: 24px;
     }
 
     #fabMenuAccesos.bf-contenedor .fab-menu-lista,
     #fabMenuAccesos.bf-contenedor.fab-menu-abierto .fab-menu-lista {
-        width: 64px !important;
-        min-width: 64px !important;
-        max-width: 64px !important;
+        width: 66px !important;
+        min-width: 66px !important;
+        max-width: 66px !important;
         padding: 8px 6px !important;
         gap: 8px !important;
         border-radius: 26px !important;
     }
 
     #fabMenuAccesos.bf-contenedor .fab-item-btn {
-        width: 46px !important;
-        height: 46px !important;
-        flex: 0 0 46px !important;
-        border-radius: 15px !important;
+        width: 48px !important;
+        height: 48px !important;
+        flex: 0 0 48px !important;
+        border-radius: 16px !important;
     }
 
     #fabMenuAccesos.bf-contenedor .fab-item-btn-corazon > span {
-        font-size: 20px !important;
+        font-size: 21px !important;
     }
 
     /* En pantallas táctiles ocultamos los tooltips laterales para no tapar ni desbordar */
@@ -319,12 +419,16 @@ body.lsp-search-overlay-active .bf-aura-capa {
 @media (prefers-reduced-motion: reduce) {
     #fabMenuAccesos.bf-contenedor.bf-asentando,
     .bf-aura.bf-asentando {
-        transition: none;
+        transition: none !important;
     }
+    #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton,
     #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton.bf-girando,
+    #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton.bf-rebote-x,
+    #fabMenuAccesos.bf-contenedor .fab-menu-toggle.bf-boton.bf-rebote-y,
     .bf-aura.bf-corriendo .bf-arco,
     .bf-aura.bf-corriendo .bf-orbita,
-    .bf-aura.bf-corriendo .bf-onda {
+    .bf-aura.bf-corriendo .bf-onda,
+    .bf-aura.bf-choque-onda .bf-onda {
         animation: none !important;
     }
     .bf-aura.bf-corriendo .bf-glow {
