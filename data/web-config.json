@@ -319,7 +319,7 @@
     "imagenCompartir": "https://lspedia.site/img/lspedia.png"
   },
   "pwa": {
-    "activo": true,
+    "activo": false,
     "titulo": "Instalar LSPedia",
     "subtitulo": "Usar como app",
     "ayuda": "Si no aparece la ventana de instalación, abre el menú del navegador y elige Instalar aplicación o Agregar a pantalla de inicio."

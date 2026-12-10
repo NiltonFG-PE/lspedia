@@ -9,6 +9,8 @@
 (function(){
     'use strict';
 
+    const BOTON_INSTALAR_VISIBLE = false;
+    if(!BOTON_INSTALAR_VISIBLE) return;
     if(window.__LSPEDIA_PWA_REPEAT_RUNNING__) return;
     window.__LSPEDIA_PWA_REPEAT_RUNNING__=true;
 

@@ -11,6 +11,7 @@
 (function () {
     'use strict';
 
+    const BOTON_INSTALAR_VISIBLE = false;
     const ID_CONTENEDOR = 'lspPwaInstalar';
     const CLAVE_INSTALADA = 'lspedia_pwa_instalada_v1';
     const CLAVE_OCULTA_SESION = 'lspedia_pwa_instalar_oculta_sesion';
@@ -21,6 +22,7 @@
     let desintegrando = false;
 
     function permitido() {
+        if (!BOTON_INSTALAR_VISIBLE) return false;
         try {
             return !window.LSPediaSecurity || window.LSPediaSecurity.permitirPWA();
         } catch (_e) {
