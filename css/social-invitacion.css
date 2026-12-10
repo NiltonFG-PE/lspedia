@@ -168,9 +168,10 @@
     color: #3f2f11;
     font: inherit;
     text-align: start;
+    text-decoration: none;
     cursor: pointer;
 }
-.lsp-social-support:hover { background: #ffedb6; }
+.lsp-social-support:hover { background: #ffedb6; color: #3f2f11; }
 .lsp-social-support > span:first-child { font-size: 1.75rem; }
 .lsp-social-support-copy { display: grid; line-height: 1.32; }
 .lsp-social-support-copy strong { font-size: 1.02rem; }

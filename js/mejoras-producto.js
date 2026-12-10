@@ -279,7 +279,7 @@
         cargarCss('css/fab-dock-delgado.css?v=20260916-1');
         cargarCss('css/compatibilidad-captura-movil.css?v=20261003-1');
         cargarCss('css/lo-nuevo-premium.css?v=20261010-reloj-1');
-        cargarCss('css/social-invitacion.css?v=20261210-apoyo-8');
+        cargarCss('css/social-invitacion.css?v=20261210-apoyo-9');
         cargarCss('css/detalles-3d.css?v=20261007-nav-1');
 
         const movilLigero = window.matchMedia('(max-width: 1199.98px), (pointer: coarse)').matches;
@@ -292,7 +292,7 @@
 
         cargar('js/categorias-compartir.js?v=20260915d');
         cargar('js/mi-lspedia-secciones.js?v=20261119-1');
-        cargar('js/social-invitacion.js?v=20261210-apoyo-5');
+        cargar('js/social-invitacion.js?v=20261210-apoyo-9');
         cargar('js/youtube-diagnostico.js?v=20260916-1');
 
         function cargarMejorasConCore(){

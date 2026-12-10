@@ -197,17 +197,17 @@
         tarjeta=null;
         cerrada.close();
         cerrada.remove();
-        if(motivo!=='support'&&document.activeElement===document.body)devolverFoco();
+        if(document.activeElement===document.body)devolverFoco();
+    }
+
+    function obtenerUrlWhatsappApoyo(){
+        const enlace=document.querySelector('#modalDonacion a[data-whatsapp-usuario]');
+        return(enlace&&enlace.href)||'https://wa.me/lspedia.site';
     }
 
     function abrirApoyo(){
-        const modal=document.getElementById('modalDonacion');
-        const Modal=window.bootstrap?.Modal;
-        if(!modal||!Modal)return;
-        modal.addEventListener('hidden.bs.modal',devolverFoco,{once:true});
         registrarGA('social_invite_support',{appearance:aparicionesHoy()});
-        cerrar('support');
-        Modal.getOrCreateInstance(modal).show();
+        setTimeout(function(){cerrar('support');},0);
     }
 
     function crear(){
@@ -230,13 +230,13 @@
                     <p id="lspSocialFollow" class="lsp-social-invite-follow" data-social-i18n="follow"></p>
                     <div class="lsp-social-invite-grid" role="group" aria-labelledby="lspSocialFollow"></div>
                     <div class="lsp-social-invite-foot">
-                        <button type="button" class="lsp-social-support" aria-labelledby="lspSocialSupportLabel" aria-describedby="lspSocialSupportDetail">
+                        <a class="lsp-social-support" href="${obtenerUrlWhatsappApoyo()}" target="_blank" rel="noopener noreferrer" aria-labelledby="lspSocialSupportLabel" aria-describedby="lspSocialSupportDetail">
                             <span aria-hidden="true">❤️</span>
                             <span class="lsp-social-support-copy">
                                 <strong id="lspSocialSupportLabel" data-social-i18n="support"></strong>
                                 <small id="lspSocialSupportDetail" data-social-i18n="detail"></small>
                             </span>
-                        </button>
+                        </a>
                         <button type="button" class="lsp-social-later" data-social-i18n="later"></button>
                     </div>
                 </div>
