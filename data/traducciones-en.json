@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-08T20:26:10Z",
+  "actualizado": "2026-12-10T09:36:31Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -816,7 +816,7 @@
       "categoria": "Economía",
       "ingles": "Balance sheet",
       "aliases": [],
-      "definicionIngles": "Statement showing assets, liabilities and equity on a specific date."
+      "definicionIngles": "Statement showing assets, liabilities and equity on a given date."
     },
     {
       "fuente": "diccionario",
@@ -1600,7 +1600,7 @@
       "categoria": "Trámites",
       "ingles": "Conciliation",
       "aliases": [],
-      "definicionIngles": "Mechanism to seek an agreement with the help of a mediator and avoid or end a conflict."
+      "definicionIngles": "Mechanism to seek an agreement with the help of a conciliator and avoid or end a conflict."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2016,7 +2016,7 @@
       "categoria": "Comunicación",
       "ingles": "Journalistic chronicle",
       "aliases": [],
-      "definicionIngles": "A journalistic account that tells real events in a specific order and provides details of the context."
+      "definicionIngles": "A journalistic account that tells real events following an order and providing details of the context."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -2144,7 +2144,7 @@
       "categoria": "Política",
       "ingles": "Civil code",
       "aliases": [],
-      "definicionIngles": "A set of rules concerning people, family, contracts, property, and other civil matters."
+      "definicionIngles": "Set of rules on people, family, contracts, property and other civil matters."
     },
     {
       "fuente": "diccionario",
@@ -2896,7 +2896,7 @@
       "categoria": "Trabajo",
       "ingles": "Efficiency",
       "aliases": [],
-      "definicionIngles": "Ability to perform a job in the best possible way with fewer resources."
+      "definicionIngles": "Ability to perform a job to the best of one's ability with fewer resources."
     },
     {
       "fuente": "diccionario",
@@ -3000,7 +3000,7 @@
       "categoria": "Trabajo",
       "ingles": "Sales funnel",
       "aliases": [],
-      "definicionIngles": "Representation of the stages a person goes through from the moment they learn about an offer until they make a purchase."
+      "definicionIngles": "Representation of the stages a person goes through from learning about an offer until they make a purchase."
     },
     {
       "fuente": "diccionario",
@@ -3888,7 +3888,7 @@
       "categoria": "Filosofía",
       "ingles": "Philosophy",
       "aliases": [],
-      "definicionIngles": "Study of the fundamental principles of life, truth, and knowledge."
+      "definicionIngles": "Study of the fundamental principles about life, truth, and knowledge."
     },
     {
       "fuente": "diccionario",
@@ -3968,7 +3968,7 @@
       "categoria": "Economía",
       "ingles": "Cash flow",
       "aliases": [],
-      "definicionIngles": "Record of money coming in and going out over a period of time."
+      "definicionIngles": "Record of money coming in and going out over a period."
     },
     {
       "fuente": "diccionario",
@@ -4352,7 +4352,7 @@
       "categoria": "Economía",
       "ingles": "Assessment",
       "aliases": [],
-      "definicionIngles": "A charge or tax that is applied to something."
+      "definicionIngles": "Charge or tax that is applied to something."
     },
     {
       "fuente": "diccionario",
@@ -4560,7 +4560,7 @@
       "categoria": "Trabajo",
       "ingles": "Schedule",
       "aliases": [],
-      "definicionIngles": "A schedule is a word that encompasses everything related to time, primarily used to describe a table or time period that organizes when activities occur, although it also refers to the clock hand that marks the hours and serves to describe the direction or division of time.\n\nExample: My work schedule is from eight in the morning to five in the afternoon."
+      "definicionIngles": "A schedule is a word that encompasses everything related to time, primarily used as a table or time period that organizes when activities occur, although it also refers to the clock hand that marks the hours and serves to describe the direction or division of time.\n\nExample: My work schedule is from eight in the morning to five in the afternoon."
     },
     {
       "fuente": "diccionario",
@@ -4736,7 +4736,7 @@
       "categoria": "Sociedad",
       "ingles": "Social inclusion",
       "aliases": [],
-      "definicionIngles": "Process to ensure that all people can participate and access opportunities and services without exclusion."
+      "definicionIngles": "Process to ensure that all people can participate in and access opportunities and services without exclusion."
     },
     {
       "fuente": "diccionario",
@@ -5304,7 +5304,7 @@
       "categoria": "Familia",
       "ingles": "Mother",
       "aliases": [],
-      "definicionIngles": "It's the word for your mother, the woman who is your mom within the family.\n\nExample: My mom cooks delicious meals on Sundays."
+      "definicionIngles": "It's the word for your mother, the woman who is your mom within the family.\n\nExample: My mom cooks delicious food on Sundays."
     },
     {
       "fuente": "diccionario",
@@ -5864,7 +5864,7 @@
       "categoria": "Familia",
       "ingles": "Grandson",
       "aliases": [],
-      "definicionIngles": "It's your grandson or granddaughter. Example: My grandmother plays with her grandson every afternoon."
+      "definicionIngles": "It's your grandson or granddaughter. For example: My grandmother plays with her grandson every afternoon."
     },
     {
       "fuente": "diccionario",
@@ -5872,7 +5872,7 @@
       "categoria": "Trabajo",
       "ingles": "Technical standard",
       "aliases": [],
-      "definicionIngles": "Document that establishes technical requirements or criteria for products, processes or services."
+      "definicionIngles": "Document that establishes technical requirements or criteria for products, processes, or services."
     },
     {
       "fuente": "diccionario",
@@ -6104,7 +6104,7 @@
       "categoria": "Deportes",
       "ingles": "Game",
       "aliases": [],
-      "definicionIngles": "It's a game between two teams or two people in a sport.\n\nExample: We watched the soccer game on television."
+      "definicionIngles": "It's a game between two teams or people in a sport.\n\nExample: We watched the soccer game on television."
     },
     {
       "fuente": "diccionario",
@@ -6158,7 +6158,7 @@
       "fuente": "diccionario",
       "palabra": "Patrimonio contable",
       "categoria": "Economía",
-      "ingles": "accounting equity",
+      "ingles": "Accounting equity",
       "aliases": [],
       "definicionIngles": "Economic value resulting from assets less liabilities."
     },
@@ -6192,7 +6192,7 @@
       "categoria": "Ocio",
       "ingles": "Movie",
       "aliases": [],
-      "definicionIngles": "It's a story you see on television or at the movies, with moving images.\n\nExample: We saw an adventure movie on Saturday."
+      "definicionIngles": "It's a story that you see on television or at the movies, with moving images.\n\nExample: We saw an adventure movie on Saturday."
     },
     {
       "fuente": "diccionario",
@@ -6222,7 +6222,7 @@
       "fuente": "diccionario",
       "palabra": "Percepción tributaria",
       "categoria": "Economía",
-      "ingles": "Tax collection",
+      "ingles": "Tax perception",
       "aliases": [],
       "definicionIngles": "Additional amount that is charged in advance in some transactions with respect to taxes."
     },
@@ -6448,7 +6448,7 @@
       "categoria": "Sociedad",
       "ingles": "Vulnerable population",
       "aliases": [],
-      "definicionIngles": "Group of people who face greater risks or barriers and may need special protection or support."
+      "definicionIngles": "A group of people who face greater risks or barriers and may need special protection or support."
     },
     {
       "fuente": "diccionario",
@@ -6472,7 +6472,7 @@
       "categoria": "Política",
       "ingles": "Judicial Branch",
       "aliases": [],
-      "definicionIngles": "State institution responsible for administering justice."
+      "definicionIngles": "State institution in charge of administering justice."
     },
     {
       "fuente": "diccionario",
@@ -6536,7 +6536,7 @@
       "categoria": "Comida",
       "ingles": "Dessert",
       "aliases": [],
-      "definicionIngles": "It's a dessert that's eaten at the end of a meal.\n\nExample: We had gelatin for dessert."
+      "definicionIngles": "It's a sweet treat eaten at the end of a meal.\n\nExample: We had gelatin for dessert."
     },
     {
       "fuente": "diccionario",
@@ -6568,7 +6568,7 @@
       "categoria": "Comunicación",
       "ingles": "Ask",
       "aliases": [],
-      "definicionIngles": "It's asking someone for information about something you don't know.\n\nExample: I asked the teacher about the homework."
+      "definicionIngles": "It's asking someone else for information about something you don't know.\n\nExample: I asked the teacher about the homework."
     },
     {
       "fuente": "diccionario",
@@ -6768,7 +6768,7 @@
       "categoria": "Economía",
       "ingles": "Tip",
       "aliases": [],
-      "definicionIngles": "Additional money that a person voluntarily gives as a thank you for a service."
+      "definicionIngles": "Additional money that a person voluntarily gives as thanks for a service."
     },
     {
       "fuente": "diccionario",
@@ -7504,7 +7504,7 @@
       "categoria": "Universidad",
       "ingles": "Semester",
       "aliases": [],
-      "definicionIngles": "It's one of the two parts into which a university year is divided.\n\nExample: This semester I'm taking five courses."
+      "definicionIngles": "It's one of the two parts into which a university academic year is divided.\n\nExample: This semester I'm taking five courses."
     },
     {
       "fuente": "diccionario",
@@ -7616,7 +7616,7 @@
       "categoria": "Transporte",
       "ingles": "Steering system",
       "aliases": [],
-      "definicionIngles": "Set of parts that allows the driver to steer the wheels and change direction."
+      "definicionIngles": "Set of parts that allows the driver to orient the wheels and change direction."
     },
     {
       "fuente": "diccionario",
@@ -8208,7 +8208,7 @@
       "categoria": "Psicología",
       "ingles": "Obsessive-compulsive disorder",
       "aliases": [],
-      "definicionIngles": "Disorder with obsessions and compulsions that consume time or affect daily life."
+      "definicionIngles": "Disorder with time-consuming or life-threatening obsessions and compulsions."
     },
     {
       "fuente": "diccionario",
@@ -8632,7 +8632,7 @@
       "categoria": "Deportes",
       "ingles": "Referee",
       "aliases": [],
-      "definicionIngles": "This is the person who officiates a match and decides whether something is allowed or not.\n\nExample: The referee called a foul in the match."
+      "definicionIngles": "It's the person who officiates a match and decides whether something is allowed or not.\n\nExample: The referee called a foul in the match."
     },
     {
       "fuente": "diccionario",
