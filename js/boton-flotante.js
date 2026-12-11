@@ -13,7 +13,7 @@
     if (window.BotonFlotante && window.__LSPEDIA_BOTON_FLOTANTE_ACTIVO__) return;
     window.__LSPEDIA_BOTON_FLOTANTE_ACTIVO__ = true;
 
-    var CLAVE_POS_MOVIL = 'lspedia_boton_flotante_pos_movil_v1';
+    var CLAVE_POS_MOVIL = 'lspedia_boton_flotante_pos_movil_v2';
     var CLAVE_POS_WEB = 'lspedia_boton_flotante_pos_web_v1';
 
     var DEFECTO = {
@@ -22,7 +22,7 @@
         umbralArrastre: 6,
         imantarALosLados: false,
         recordarPosicion: true,
-        margenInicialInferiorMovil: 96,
+        margenInicialInferiorMovil: 14,
         margenInicialLateralMovil: 14,
         margenInicialInferiorWeb: 30,
         margenInicialLateralWeb: 26,
@@ -95,6 +95,17 @@
         est.aura.style.height = est.alto + 'px';
     }
 
+    function pisoBarraMovil() {
+        var nav = document.getElementById('mobileBottomNav');
+        if (!nav) return 0;
+        var cs = window.getComputedStyle(nav);
+        if (!cs || cs.display === 'none') return 0;
+        var altoNav = nav.offsetHeight || 0;
+        if (altoNav <= 0) return 0;
+        var bottomCss = parseFloat(cs.bottom) || 0;
+        return altoNav + Math.max(0, bottomCss) + 16;
+    }
+
     function limites() {
         var m = est.cfg.margen;
         var s = est.seguros;
@@ -102,13 +113,15 @@
         var vh = window.innerHeight || document.documentElement.clientHeight || 640;
         var minX = m + s.izq;
         var minY = m + s.arr;
+        var reservaAbajo = Math.max(s.aba, pisoBarraMovil());
         return {
             vw: vw,
             vh: vh,
+            reservaAbajo: reservaAbajo,
             minX: minX,
             minY: minY,
             maxX: Math.max(minX, vw - est.ancho - m - s.der),
-            maxY: Math.max(minY, vh - est.alto - m - s.aba)
+            maxY: Math.max(minY, vh - est.alto - m - reservaAbajo)
         };
     }
 
@@ -143,7 +156,7 @@
         var movil = esVistaMovil();
         var lat = movil ? est.cfg.margenInicialLateralMovil : est.cfg.margenInicialLateralWeb;
         var inf = movil ? est.cfg.margenInicialInferiorMovil : est.cfg.margenInicialInferiorWeb;
-        colocar(l.vw - est.ancho - lat - est.seguros.der, l.vh - est.alto - inf - est.seguros.aba, true);
+        colocar(l.vw - est.ancho - lat - est.seguros.der, l.vh - est.alto - inf - l.reservaAbajo, true);
     }
 
     function colocarPorFraccion() {

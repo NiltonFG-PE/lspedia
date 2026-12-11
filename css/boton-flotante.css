@@ -24,18 +24,24 @@ body:not(.lsp-search-overlay-active) #fabMenuAccesos.bf-contenedor {
     right: auto !important;
     bottom: auto !important;
     margin: 0 !important;
-    z-index: 1040;
+    z-index: 2020 !important;
     will-change: transform;
     touch-action: none;
     transition: none !important;
 }
 
 body.lsp-search-overlay-active #fabMenuAccesos.bf-contenedor,
+body.lsp-search-overlay-active .bf-aura-capa,
+body.modal-open #fabMenuAccesos.bf-contenedor,
+body.modal-open .bf-aura-capa {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body.lsp-search-overlay-active #fabMenuAccesos.bf-contenedor,
 body.lsp-search-overlay-active .bf-aura-capa {
     display: none !important;
     visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
 }
 
 /* Transición suave solo cuando se activa imantación opcional a los bordes */
@@ -227,7 +233,7 @@ body.lsp-search-overlay-active .bf-aura-capa {
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    z-index: 1039;
+    z-index: 2019 !important;
 }
 
 .bf-aura {

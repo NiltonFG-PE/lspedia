@@ -67,7 +67,7 @@ html:not([data-lsp-tema="dark"]) .categoria-dicc-card [style*="#15803d"] {
   }
   #mobileBottomNav .mbn-item .mbn-label,
   html.modo-movil-real body #mobileBottomNav .mbn-item .mbn-label {
-    font-size: clamp(9px, calc(3.3vw - 1.4px), 12px) !important;
+    font-size: clamp(9px, calc(3.1vw - 1.2px), 11px) !important;
     letter-spacing: 0 !important;
   }
 }

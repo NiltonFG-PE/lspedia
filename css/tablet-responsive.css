@@ -193,11 +193,11 @@
     bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
     width: min(720px, calc(100vw - 44px)) !important;
     max-width: 720px !important;
-    min-height: 70px !important;
-    padding: 6px 10px !important;
-    gap: 7px !important;
+    min-height: 62px !important;
+    padding: 5px 9px !important;
+    gap: 6px !important;
     border: 1px solid rgba(148,163,184,.24) !important;
-    border-radius: 22px !important;
+    border-radius: 20px !important;
     background: rgba(255,255,255,.97) !important;
     box-shadow: 0 10px 32px rgba(15,23,42,.16), 0 1px 2px rgba(15,23,42,.06) !important;
     transform: translateX(-50%) !important;
@@ -209,29 +209,29 @@
   }
   html.modo-movil-real body #mobileBottomNav .mbn-item {
     min-width: 0 !important;
-    min-height: 56px !important;
-    padding: 4px 6px !important;
-    gap: 3px !important;
-    border-radius: 15px !important;
+    min-height: 48px !important;
+    padding: 3px 5px !important;
+    gap: 2px !important;
+    border-radius: 14px !important;
   }
   html.modo-movil-real body #mobileBottomNav .mbn-icon-wrap {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 11px !important;
+  }
+  html.modo-movil-real body #mobileBottomNav .mbn-item.active .mbn-icon-wrap {
     width: 36px !important;
     height: 36px !important;
     border-radius: 12px !important;
-  }
-  html.modo-movil-real body #mobileBottomNav .mbn-item.active .mbn-icon-wrap {
-    width: 40px !important;
-    height: 40px !important;
-    border-radius: 13px !important;
     transform: translateY(-2px) !important;
     box-shadow: 0 4px 10px rgba(146,103,11,.16) !important;
   }
   html.modo-movil-real body #mobileBottomNav .mbn-icon {
-    width: 20px !important;
-    height: 20px !important;
+    width: 18px !important;
+    height: 18px !important;
   }
   html.modo-movil-real body #mobileBottomNav .mbn-label {
-    font-size: 11.5px !important;
+    font-size: 11px !important;
     line-height: 1.2 !important;
     font-weight: 700 !important;
   }

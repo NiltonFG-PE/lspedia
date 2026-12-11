@@ -34,10 +34,10 @@
 
 /* Ajuste 2026-09-10: pulido táctil y áreas seguras en móvil/tablet. */
 @media(max-width:1199.98px){
-    body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
-    .mobile-bottom-nav{min-height:72px}
-    .mbn-item{min-height:56px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    .lsp-share-toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+    body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+    .mobile-bottom-nav{min-height:60px}
+    .mbn-item{min-height:46px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .lsp-share-toast{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:767.98px){
     .lsp-nuevas-lista{scroll-snap-type:x proximity;scroll-padding-inline:1px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;padding-bottom:9px}
