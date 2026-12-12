@@ -10782,10 +10782,11 @@ function portadaDoc(){
   const content=doc.implementation.createHTMLDocument('Portada editable de LSPedia');
   const base=content.createElement('base');
   base.href='https://lspedia.site/';
+  const assetOrigin=new URL(base.href).origin;
   content.head.prepend(base);
   for(const link of doc.querySelectorAll('head link[rel="stylesheet"][href]')){
     const url=new URL(link.getAttribute('href'),base.href);
-    if(url.origin!==base.origin)continue;
+    if(url.origin!==assetOrigin)continue;
     const sheet=content.createElement('link');
     sheet.rel='stylesheet';
     sheet.href=url.href;
@@ -10829,7 +10830,7 @@ function portadaDoc(){
       if(!['src','poster'].includes(attr.name))continue;
       let url;
       try{url=new URL(attr.value,base.href);}catch(_error){}
-      if(url?.origin===base.origin)item.setAttribute(attr.name,url.href);
+      if(url?.origin===assetOrigin)item.setAttribute(attr.name,url.href);
       else item.removeAttribute(attr.name);
     }
   }
