@@ -3335,6 +3335,12 @@
 #webVisualStudio .lv-toolbar button[aria-pressed="true"]{background:#145ba6;border-color:#145ba6;color:#fff}
 #webVisualStudio button:disabled{cursor:default;opacity:.55}
 #webVisualStudio .lv-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,28%)}
+#webVisualStudio[data-view="publicada"] .lv-workspace{grid-template-columns:minmax(0,1fr)}
+#webVisualStudio[data-view="publicada"] :is(#lvStage,.lv-inspector),#lvPublished[hidden]{display:none}
+#lvPublished{min-width:0;padding:12px;background:#eaf1f8}
+#lvPublishedBar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;font-size:12px;color:#324e6d}
+#lvPublishedViewport{position:relative;margin-inline:auto;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 8px 20px #10284922}
+#lvPublishedFrame{display:block;border:0;transform-origin:top left;background:#fff}
 #lvStage{background:#eaf1f8;min-width:0;overflow:auto;padding:clamp(12px,3vw,28px);min-height:320px}
 #lvSheet{box-sizing:border-box;width:100%;max-width:650px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(68px,24%);align-items:center;gap:14px;background:#fff;border:1px solid #d4e2f1;border-radius:14px;padding:clamp(14px,3vw,30px);box-shadow:0 10px 25px #15355c12}
 #lvSheet.lv-mobile{max-width:320px;grid-template-columns:minmax(0,1fr);text-align:center}
@@ -3362,15 +3368,25 @@
   #lvStage{min-height:0}
 }
 </style>
-<dialog id="webVisualStudio" aria-labelledby="webVisualTitle">
+<dialog id="webVisualStudio" aria-labelledby="webVisualTitle" data-view="publicada">
   <header class="lv-toolbar">
     <h2 id="webVisualTitle">Editor visual de LSPedia</h2>
     <label>Portada <select id="lvPage"><option value="diccionario">Diccionario</option><option value="vocabulario">Vocabulario</option></select></label>
+    <div role="group" aria-label="Modo del lienzo">
+      <button type="button" id="lvViewPublished" aria-pressed="true">Web publicada</button>
+      <button type="button" id="lvViewEdit" aria-pressed="false">Editar portada</button>
+    </div>
     <div role="group" aria-label="Tamaño de la vista"><button type="button" data-mode="desktop" aria-pressed="true">Escritorio</button><button type="button" data-mode="mobile" aria-pressed="false">Celular</button></div>
     <div role="group" aria-label="Historial"><button type="button" id="lvUndo" disabled>Deshacer</button><button type="button" id="lvRedo" disabled>Rehacer</button></div>
     <button type="button" id="lvClose">Volver a WEB</button>
   </header>
   <div class="lv-workspace">
+    <div id="lvPublished">
+      <div id="lvPublishedBar"><span id="lvPublishedStatus">Versión publicada. Para modificar el borrador, elige Editar portada.</span><a id="lvPublishedLink" href="https://lspedia.site/" target="_blank" rel="noopener noreferrer">Abrir web ↗</a></div>
+      <div id="lvPublishedViewport">
+        <iframe id="lvPublishedFrame" title="Vista de la web publicada" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"></iframe>
+      </div>
+    </div>
     <div class="lv-stage" id="lvStage">
       <div class="lv-sheet" id="lvSheet" aria-label="Vista previa de la portada">
         <button type="button" class="lv-layer lv-title" data-layer="titulo"></button>
@@ -10768,6 +10784,40 @@ const defaults={x:0,y:0,scale:100,effect:'none',duration:650};
 const limit=(value,min,max,fallback)=>value!==''&&Number.isFinite(Number(value))?Math.min(max,Math.max(min,Math.round(Number(value)))):fallback;
 let selected='titulo', past=[], future=[], drag=null, previewAnimation, copiedDesign;
 const pendingMedia=new Map();
+const published=$('lvPublished'),publishedFrame=$('lvPublishedFrame');
+let sizeMode='desktop',publishedUrl='';
+function fitPublished(){
+  if(!studio.open||studio.dataset.view!=='publicada')return;
+  const viewportWidth=published.clientWidth-24;
+  if(viewportWidth<=0)return;
+  const [width,height]=sizeMode==='mobile'?[390,844]:[1280,850];
+  const scale=Math.min(1,viewportWidth/width);
+  $('lvPublishedViewport').style.width=(width*scale)+'px';
+  $('lvPublishedViewport').style.height=(height*scale)+'px';
+  publishedFrame.style.width=width+'px';
+  publishedFrame.style.height=height+'px';
+  publishedFrame.style.transform='scale('+scale+')';
+}
+function showPublished(){
+  if(studio.dataset.view!=='publicada')return;
+  const url=page()==='vocabulario'?'https://lspedia.site/?vista=vocabulario':'https://lspedia.site/';
+  if(publishedUrl!==url){
+    publishedUrl=url;
+    publishedFrame.src=url;
+    $('lvPublishedLink').href=url;
+  }
+  fitPublished();
+}
+function setView(view){
+  studio.dataset.view=view;
+  $('lvViewPublished').setAttribute('aria-pressed',String(view==='publicada'));
+  $('lvViewEdit').setAttribute('aria-pressed',String(view==='edicion'));
+  if(view==='publicada')showPublished();
+  else draw();
+}
+new ResizeObserver(fitPublished).observe(published);
+$('lvViewPublished').onclick=()=>setView('publicada');
+$('lvViewEdit').onclick=()=>setView('edicion');
 const page=()=>$('lvPage').value;
 const prefix=()=>page()==='diccionario'?'webDic':'webVoc';
 const field=key=>$(prefix()+({titulo:'Titulo',subtitulo:'Subtitulo',buscador:'BuscarPlaceholder',avatar:'Avatar'}[key]));
@@ -10855,7 +10905,7 @@ function menu(x,y){
 }
 $('webVisualOpen').onclick=()=>{
   if(typeof WEB_CONFIG_CARGADA!=='undefined'&&!WEB_CONFIG_CARGADA){document.getElementById('web32Reload')?.click();return;}
-  past=[];future=[];buttons();draw();studio.showModal();
+  past=[];future=[];buttons();studio.showModal();setView('publicada');
 };
 $('lvClose').onclick=()=>studio.close();
 studio.addEventListener('close',()=>{
@@ -10863,12 +10913,15 @@ studio.addEventListener('close',()=>{
   previewAnimation?.cancel();
   for(const {url} of pendingMedia.values())URL.revokeObjectURL(url);
   pendingMedia.clear();
+  publishedFrame.removeAttribute('src');
+  publishedUrl='';
 });
-$('lvPage').onchange=()=>{context.hidden=true;draw();};
+$('lvPage').onchange=()=>{context.hidden=true;setView(studio.dataset.view);};
 studio.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
-  sheet.classList.toggle('lv-mobile',button.dataset.mode==='mobile');
+  sizeMode=button.dataset.mode;
+  sheet.classList.toggle('lv-mobile',sizeMode==='mobile');
   studio.querySelectorAll('[data-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  draw();
+  setView(studio.dataset.view);
 });
 sheet.onclick=event=>{const el=event.target.closest('[data-layer]');if(el){selected=el.dataset.layer;draw();}};
 sheet.oncontextmenu=event=>{const el=event.target.closest('[data-layer]');if(!el)return;event.preventDefault();selected=el.dataset.layer;draw();menu(event.clientX,event.clientY);};
