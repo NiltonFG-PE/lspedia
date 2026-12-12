@@ -10846,7 +10846,7 @@ function portadaDoc(){
     else video.replaceWith(image);
   }
   const style=content.createElement('style');
-  style.textContent='[data-lv-key]{cursor:grab!important;user-select:none} [data-lv-key]:hover,[data-lv-key][data-lv-active]{outline:2px solid #1475d5!important;outline-offset:2px} #lspResizeDraft{position:fixed;z-index:10000;width:18px;height:18px;border:2px solid white;border-radius:4px;background:#146dc1;color:white;cursor:nwse-resize;touch-action:none;padding:0;font:12px sans-serif}';
+  style.textContent='#logoLspediaFallback,#avatarHeroFallback{display:block!important;visibility:visible!important;opacity:1!important} @media(min-width:992px){#senalDelDia{display:block!important}} [data-lv-key]{cursor:grab!important;user-select:none} [data-lv-key]:hover,[data-lv-key][data-lv-active]{outline:2px solid #1475d5!important;outline-offset:2px} #lspResizeDraft{position:fixed;z-index:10000;width:18px;height:18px;border:2px solid white;border-radius:4px;background:#146dc1;color:white;cursor:nwse-resize;touch-action:none;padding:0;font:12px sans-serif}';
   content.head.append(style);
   return '<!doctype html>'+content.documentElement.outerHTML;
 }
@@ -11055,7 +11055,7 @@ function draw(){
       }
     }else if(text!==node.dataset.lvText){
       node.dataset.lvText=text;
-      if(key==='buscador')node.placeholder=text;
+      if(key==='buscador'&&text)node.placeholder=text;
       else if(key==='titulo'&&text){
         const [first,...rest]=text.trim().split(/\s+/);
         const accent=node.ownerDocument.createElement('span');
@@ -11080,7 +11080,7 @@ function draw(){
   $('lvSelected').textContent=labels[selected];
   $('lvTextLabel').hidden=selected==='avatar';
   $('lvAsset').hidden=selected!=='avatar';
-  if(selected!=='avatar'&&document.activeElement!==$('lvText'))$('lvText').value=field(selected).value;
+  if(selected!=='avatar'&&document.activeElement!==$('lvText'))$('lvText').value=field(selected).value||targets[selected]?.placeholder||targets[selected]?.textContent.trim()||'';
   const state=layerState(selected);
   for(const [id,key] of [['lvX','x'],['lvY','y'],['lvScale','scale'],['lvEffect','effect'],['lvTime','duration']])$(id).value=state[key];
   $('lvPlay').disabled=!ready||state.effect==='none';
