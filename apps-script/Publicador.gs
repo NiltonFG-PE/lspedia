@@ -9834,7 +9834,8 @@ function normalizarEditorVisualWeb_(value) {
     for (const key of ['titulo', 'subtitulo', 'avatar', 'buscador']) {
       const item = value && value[page] && value[page][key];
       if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
-      (result[page] ||= {})[key] = {
+      if (!result[page]) result[page] = {};
+      result[page][key] = {
         x: segment(item.x, 0, -60, 60),
         y: segment(item.y, 0, -60, 60),
         scale: segment(item.scale, 100, 75, 125),
