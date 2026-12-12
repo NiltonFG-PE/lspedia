@@ -3312,10 +3312,17 @@
   <!-- =======================================================
        WEB — CONTENIDO GENERAL DEL SITIO
        ======================================================= -->
-<section class="oculto" id="web"><button type="button" id="webVisualOpen" class="web32-visual-open">Abrir editor visual</button>
+<section class="oculto" id="web">
 <input type="hidden" id="webVisualLayout" value="{}">
 <style>
-#webVisualOpen{margin:0 0 12px;border:0;border-radius:10px;background:#145ba6;color:#fff;padding:10px 15px;font-weight:700}
+#webSaveBarV283 .web-save-main-v283{grid-template-columns:minmax(0,1fr) auto auto}
+#webSaveBarV283 #webVisualOpen{width:auto;min-height:48px;margin:0;padding:9px 13px;border:1px solid #8bb7e0;border-radius:12px;background:#eaf4ff;color:#104a7c;font-weight:750;line-height:1.2}
+#webSaveBarV283 #webVisualOpen:hover{background:#dceeff}
+#webSaveBarV283 #webVisualOpen:focus-visible{outline:2px solid #1469c6;outline-offset:2px}
+@media(max-width:620px){
+  #webSaveBarV283 .web-save-main-v283{grid-template-columns:minmax(0,1fr) auto}
+  #webSaveBarV283 #webVisualOpen{grid-column:1 / -1;min-height:40px}
+}
 #webVisualStudio{box-sizing:border-box;width:min(960px,calc(100% - 20px));max-width:none;max-height:calc(100% - 16px);padding:0;border:1px solid #d2dfed;border-radius:16px;background:#fff;color:#17233c;box-shadow:0 18px 65px #10284936;overflow:auto}
 #webVisualStudio::backdrop{background:#14223899}
 #webVisualStudio button:focus-visible,#webVisualStudio input:focus-visible,#webVisualStudio select:focus-visible,#webVisualStudio textarea:focus-visible{outline:2px solid #1469c6;outline-offset:2px}
@@ -3659,6 +3666,7 @@
 </div>
 </details></div></div><div class="web-save-bar" id="webSaveBarV283"><div hidden="" id="web32Progress" role="status"><progress aria-label="Progreso de guardado WEB" max="100" value="0"></progress><span></span></div>
 <div class="web-save-main-v283">
+<button type="button" id="webVisualOpen" aria-haspopup="dialog" aria-controls="webVisualStudio">Abrir editor visual</button>
 <button class="publicar web-save-primary-v283" id="btnGuardarWeb" onclick="guardarConfiguracionWebPublicador()" type="button">💾 Guardar cambios de la WEB</button>
 <button aria-controls="webSaveMoreMenuV283" aria-expanded="false" class="accion-secundaria web-save-more-btn-v283" id="btnWebMasAccionesV283" onclick="alternarMasAccionesWebV283(event)" type="button">••• Más acciones</button>
 <div aria-hidden="true" class="web-save-more-menu-v283" id="webSaveMoreMenuV283" role="menu">
