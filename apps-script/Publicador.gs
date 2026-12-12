@@ -10048,6 +10048,19 @@ function obtenerSeccionesNosotrosActualesPublicador_() {
   }
 }
 
+function obtenerPortadaEditorVisualLSPedia() {
+  const respuesta = UrlFetchApp.fetch('https://lspedia.site/', {
+    followRedirects: false,
+    muteHttpExceptions: true
+  });
+  if (respuesta.getResponseCode() !== 200) throw new Error('No se pudo leer la portada de LSPedia.');
+  const html = respuesta.getContentText();
+  if (html.length > 500000 || html.indexOf('id="filaHeroPrincipal"') < 0) {
+    throw new Error('La estructura de la portada de LSPedia cambió.');
+  }
+  return html;
+}
+
 function obtenerConfiguracionWebLSPedia(datos) {
   validarSesionEditorPublicador_(datos || {});
   const actual = leerJsonGitHubPublicador_('data/web-config.json');
