@@ -3382,7 +3382,7 @@
   </header>
   <div class="lv-workspace">
     <div id="lvPublished">
-      <div id="lvPublishedBar"><span id="lvPublishedStatus">Versión publicada. Para modificar el borrador, elige Editar portada.</span><a id="lvPublishedLink" href="https://lspedia.site/" target="_blank" rel="noopener noreferrer">Abrir web ↗</a></div>
+      <div id="lvPublishedBar"><span id="lvPublishedStatus" role="status">Versión publicada. Para modificar el borrador, elige Editar portada.</span><a id="lvPublishedLink" href="https://lspedia.site/" target="_blank" rel="noopener noreferrer">Abrir web ↗</a></div>
       <div id="lvPublishedViewport">
         <iframe id="lvPublishedFrame" title="Vista de la web publicada" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"></iframe>
       </div>
@@ -10817,7 +10817,15 @@ function setView(view){
 }
 new ResizeObserver(fitPublished).observe(published);
 $('lvViewPublished').onclick=()=>setView('publicada');
-$('lvViewEdit').onclick=()=>setView('edicion');
+$('lvViewEdit').onclick=()=>{
+  if(typeof WEB_CONFIG_CARGADA!=='undefined'&&!WEB_CONFIG_CARGADA){
+    $('lvPublishedStatus').textContent='Para editar, primero carga la configuración WEB. Si aparece un error, vuelve a WEB para revisarlo.';
+    $('web32Reload').click();
+    return;
+  }
+  $('lvPublishedStatus').textContent='Versión publicada. Para modificar el borrador, elige Editar portada.';
+  setView('edicion');
+};
 const page=()=>$('lvPage').value;
 const prefix=()=>page()==='diccionario'?'webDic':'webVoc';
 const field=key=>$(prefix()+({titulo:'Titulo',subtitulo:'Subtitulo',buscador:'BuscarPlaceholder',avatar:'Avatar'}[key]));
@@ -10904,7 +10912,6 @@ function menu(x,y){
   context.firstElementChild.focus();
 }
 $('webVisualOpen').onclick=()=>{
-  if(typeof WEB_CONFIG_CARGADA!=='undefined'&&!WEB_CONFIG_CARGADA){document.getElementById('web32Reload')?.click();return;}
   past=[];future=[];buttons();studio.showModal();setView('publicada');
 };
 $('lvClose').onclick=()=>studio.close();
