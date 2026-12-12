@@ -9826,11 +9826,34 @@ function enlaceWebPublicador_(valor, soloHttp) {
   throw new Error('Usa un enlace https:// válido' + (soloHttp ? '.' : ', una ruta interna, mailto: o tel:.'));
 }
 
+function normalizarEditorVisualWeb_(value) {
+  const result = {};
+  const segment = (raw, fallback, min, max) =>
+    typeof raw === 'number' && Number.isFinite(raw) ? Math.min(max, Math.max(min, Math.round(raw))) : fallback;
+  for (const page of ['diccionario', 'vocabulario']) {
+    for (const key of ['titulo', 'subtitulo', 'avatar', 'buscador']) {
+      const item = value && value[page] && value[page][key];
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      (result[page] ||= {})[key] = {
+        x: segment(item.x, 0, -60, 60),
+        y: segment(item.y, 0, -60, 60),
+        scale: segment(item.scale, 100, 75, 125),
+        duration: segment(item.duration, 650, 200, 2000),
+        effect: ['none','fade','rise','pulse'].includes(item.effect) ? item.effect : 'none'
+      };
+    }
+  }
+  return result;
+}
+
 function normalizarConfigWebPublicador_(entrada, anterior) {
   const cfg = mezclarConfigWebPublicador_(configWebPublicadorPorDefecto_(), anterior || {});
   entrada = entrada || {};
   web33MigrarOrden_(cfg,anterior);
   web33Normalizar_(cfg,entrada);
+  if (Object.prototype.hasOwnProperty.call(entrada, 'editorVisual')) {
+    cfg.editorVisual = normalizarEditorVisualWeb_(entrada.editorVisual);
+  }
   const listaClaves = function(v, permitidas, maximo) {
     const out = [];
     (Array.isArray(v) ? v : []).forEach(function(x){

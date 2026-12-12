@@ -270,7 +270,7 @@
   function cargarConfiguracionWeb() {
     if (!document.querySelector('script[data-lspedia-web-config]')) {
       const script = document.createElement('script');
-      script.src = 'js/web-config.js?v=20261010-rich-1';
+      script.src = 'js/web-config.js?v=lienzo-web-1';
       script.async = true;
       script.dataset.lspediaWebConfig = '1';
       script.onerror = function () {

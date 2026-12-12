@@ -3312,7 +3312,42 @@
   <!-- =======================================================
        WEB — CONTENIDO GENERAL DEL SITIO
        ======================================================= -->
-<section class="oculto" id="web"><div class="web-admin-intro">
+<section class="oculto" id="web"><button type="button" id="webVisualOpen" class="web32-visual-open">Abrir editor visual</button>
+<input type="hidden" id="webVisualLayout" value="{}">
+<dialog id="webVisualStudio" aria-labelledby="webVisualTitle">
+  <header class="lv-toolbar">
+    <h2 id="webVisualTitle">Editor visual de LSPedia</h2>
+    <label>Portada <select id="lvPage"><option value="diccionario">Diccionario</option><option value="vocabulario">Vocabulario</option></select></label>
+    <div role="group" aria-label="Tamaño de la vista"><button type="button" data-mode="desktop" aria-pressed="true">Escritorio</button><button type="button" data-mode="mobile" aria-pressed="false">Celular</button></div>
+    <div role="group" aria-label="Historial"><button type="button" id="lvUndo" disabled>Deshacer</button><button type="button" id="lvRedo" disabled>Rehacer</button></div>
+    <button type="button" id="lvClose">Volver a WEB</button>
+  </header>
+  <div class="lv-workspace">
+    <div class="lv-stage" id="lvStage">
+      <div class="lv-sheet" id="lvSheet" aria-label="Vista previa de la portada">
+        <button type="button" class="lv-layer lv-title" data-layer="titulo"></button>
+        <button type="button" class="lv-layer lv-sub" data-layer="subtitulo"></button>
+        <button type="button" class="lv-layer lv-avatar" data-layer="avatar"></button>
+        <button type="button" class="lv-layer lv-search" data-layer="buscador"></button>
+      </div>
+    </div>
+    <aside class="lv-inspector" aria-label="Propiedades del elemento">
+      <div class="lv-inspector-head"><h3 id="lvSelected">Propiedades</h3><button type="button" id="lvMore" aria-label="Más opciones">⋯</button></div>
+      <label id="lvTextLabel">Texto<textarea id="lvText" rows="3"></textarea></label>
+      <button type="button" id="lvAsset" hidden>Reemplazar imagen o video</button>
+      <div class="lv-numbers">
+        <label>X (px)<input id="lvX" type="number" min="-60" max="60"></label>
+        <label>Y (px)<input id="lvY" type="number" min="-60" max="60"></label>
+        <label>Tamaño (%)<input id="lvScale" type="number" min="75" max="125"></label>
+      </div>
+      <label>Animación <select id="lvEffect"><option value="none">Sin efecto</option><option value="fade">Aparecer</option><option value="rise">Elevar</option><option value="pulse">Latido</option></select></label>
+      <label>Duración (ms)<input id="lvTime" type="number" min="200" max="2000" step="50"></label>
+      <button type="button" id="lvPlay">Probar animación</button>
+      <p id="lvStatus" role="status">Los ajustes se incorporan al borrador WEB.</p>
+    </aside>
+  </div>
+  <div id="lvContext" role="group" aria-label="Opciones de la capa" hidden></div>
+</dialog><div class="web-admin-intro">
 <div aria-hidden="true" class="web-admin-intro-icono">🌐</div>
 <div>
 <b>Editor de la web LSPedia</b>
@@ -9399,6 +9434,7 @@ var WEB_CONFIG_CARGADA = false;
     webValor('webLegalCorreo', cfgGet(cfg,['legal','correo'],'proyectolspedia@gmail.com'));
     webValor('webLegalIntro', cfgGet(cfg,['legal','intro'],'Información clara sobre el uso de LSPedia, el tratamiento de datos personales, los formularios, los servicios externos y la propiedad intelectual.'));
     renderSeccionesLegalWeb(cfgGet(cfg,['legal','secciones'],webLegalSeccionesPorDefecto()));
+    webValor('webVisualLayout',JSON.stringify(cfg.editorVisual||{}));
     if(window.WebTextoEditor)window.WebTextoEditor.load(cfg);
   }
 
@@ -9505,6 +9541,7 @@ var WEB_CONFIG_CARGADA = false;
       };
       var auth = payloadAutorizacionEditor();
       web33Collect(cfg);
+      cfg.editorVisual=JSON.parse(document.getElementById('webVisualLayout').value||'{}');
       if(window.WebTextoEditor)cfg.textoEnriquecido=window.WebTextoEditor.collect();
       if(window.Web32)Web32.stage(null,'Archivos preparados. GitHub está guardando y verificando la configuración…');
       google.script.run
@@ -10671,5 +10708,164 @@ window.Web32={sync,stage,fail,focus:reveal};sync();
 })();
 </script>
 
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const studio=$('webVisualStudio'), storage=$('webVisualLayout'), sheet=$('lvSheet'), context=$('lvContext');
+const labels={titulo:'Título principal',subtitulo:'Descripción',avatar:'Avatar',buscador:'Buscador'};
+const effects=['none','fade','rise','pulse'];
+const defaults={x:0,y:0,scale:100,effect:'none',duration:650};
+const limit=(value,min,max,fallback)=>value!==''&&Number.isFinite(Number(value))?Math.min(max,Math.max(min,Math.round(Number(value)))):fallback;
+let selected='titulo', past=[], future=[], drag=null, previewAnimation, copiedDesign;
+const pendingMedia=new Map();
+const page=()=>$('lvPage').value;
+const prefix=()=>page()==='diccionario'?'webDic':'webVoc';
+const field=key=>$(prefix()+({titulo:'Titulo',subtitulo:'Subtitulo',buscador:'BuscarPlaceholder',avatar:'Avatar'}[key]));
+const read=()=>{try{return JSON.parse(storage.value)||{};}catch(_){return {};}};
+const layerState=key=>({...defaults,...read()[page()]?.[key]});
+function write(value){storage.value=JSON.stringify(value);storage.dispatchEvent(new Event('input',{bubbles:true}));}
+function update(es){
+  const all=read();
+  (all[page()]??={})[selected]=es;
+  write(all);draw();
+}
+function snapshot(){
+  return {layout:storage.value,text:['webDicTitulo','webDicSubtitulo','webDicBuscarPlaceholder','webVocTitulo','webVocSubtitulo','webVocBuscarPlaceholder'].map(id=>[id,$(id).value])};
+}
+function record(){
+  past.push(snapshot());
+  if(past.length>30)past.shift();
+  future=[];
+  buttons();
+}
+function buttons(){$('lvUndo').disabled=!past.length;$('lvRedo').disabled=!future.length;}
+function restore(state){
+  storage.value=state.layout;
+  storage.dispatchEvent(new Event('input',{bubbles:true}));
+  for(const [id,text] of state.text){const el=$(id);if(el.value===text)continue;el.value=text;el.dispatchEvent(new Event('input',{bubbles:true}));}
+  draw();buttons();
+}
+function geometry(node,state){node.style.translate=(sheet.classList.contains('lv-mobile')?state.x/2:state.x)+'px '+state.y+'px';node.style.scale=state.scale/100;}
+function draw(){
+  for(const node of sheet.querySelectorAll('[data-layer]')){
+    const key=node.dataset.layer;
+    node.setAttribute('aria-pressed',String(key===selected));
+    if(key==='avatar'){
+      node.setAttribute('aria-label',labels.avatar);
+      const input=field('avatar'), file=input?.files?.[0];
+      let pending=pendingMedia.get(input);
+      if(pending?.file!==file){
+        if(pending)URL.revokeObjectURL(pending.url);
+        pending=file?{file,url:URL.createObjectURL(file)}:undefined;
+        if(pending)pendingMedia.set(input,pending);
+        else pendingMedia.delete(input);
+      }
+      const media=$(prefix()+'AvatarActual')?.querySelector('img,video');
+      const src=pending?.url||media?.getAttribute('src')||'';
+      if(src!==node.dataset.source||!node.childNodes.length){
+        node.dataset.source=src;node.replaceChildren();
+        if(pending){
+          const copy=document.createElement(file.type.startsWith('video/')||/\.(mp4|webm)$/i.test(file.name)?'video':'img');
+          copy.src=src;copy.setAttribute('aria-hidden','true');
+          if(copy.tagName==='VIDEO'){copy.muted=true;copy.playsInline=true;copy.preload='metadata';}
+          node.append(copy);
+        }else if(media){const copy=media.cloneNode(false);copy.removeAttribute('controls');copy.removeAttribute('autoplay');copy.setAttribute('aria-hidden','true');node.append(copy);}
+        else node.textContent='Avatar';
+      }
+    }else node.textContent=field(key)?.value||labels[key];
+    geometry(node,layerState(key));
+  }
+  $('lvSelected').textContent=labels[selected];
+  $('lvTextLabel').hidden=selected==='avatar';$('lvAsset').hidden=selected!=='avatar';
+  if(selected!=='avatar')$('lvText').value=field(selected).value;
+  const state=layerState(selected);
+  for(const [id,key] of [['lvX','x'],['lvY','y'],['lvScale','scale'],['lvEffect','effect'],['lvTime','duration']])$(id).value=state[key];
+}
+function play(){
+  const el=sheet.querySelector('[aria-pressed=true]'), state=layerState(selected);
+  if(!el||state.effect==='none'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const frames=state.effect==='rise'?[{transform:'translateY(18px)'},{transform:'translateY(0)'}]:state.effect==='pulse'?[{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}]:[{opacity:.2},{opacity:1}];
+  previewAnimation?.cancel();
+  previewAnimation=el.animate(frames,{duration:state.duration,easing:'ease-out'});
+}
+function menu(x,y){
+  context.replaceChildren();
+  for(const [label,action,disabled] of [
+    [selected==='avatar'?'Reemplazar recurso':'Editar texto',()=>selected==='avatar'?$('lvAsset').click():$('lvText').focus()],
+    ['Probar animación',play,layerState(selected).effect==='none'],
+    ['Copiar diseño',()=>{copiedDesign=layerState(selected);$('lvStatus').textContent='Diseño copiado.';}],
+    ['Pegar diseño',()=>{record();update({...copiedDesign});$('lvStatus').textContent='Diseño aplicado al borrador.';},!copiedDesign],
+    ['Restaurar diseño',()=>{record();update(defaults);}]
+  ]){
+    const button=document.createElement('button');button.type='button';button.textContent=label;button.disabled=Boolean(disabled);
+    button.onclick=()=>{context.hidden=true;action();};context.append(button);
+  }
+  context.hidden=false;context.style.left=Math.max(4,Math.min(x,innerWidth-context.offsetWidth-4))+'px';context.style.top=Math.max(4,Math.min(y,innerHeight-context.offsetHeight-4))+'px';
+  context.firstElementChild.focus();
+}
+$('webVisualOpen').onclick=()=>{
+  if(typeof WEB_CONFIG_CARGADA!=='undefined'&&!WEB_CONFIG_CARGADA){document.getElementById('web32Reload')?.click();return;}
+  past=[];future=[];buttons();draw();studio.showModal();
+};
+$('lvClose').onclick=()=>studio.close();
+studio.addEventListener('close',()=>{
+  context.hidden=true;
+  previewAnimation?.cancel();
+  for(const {url} of pendingMedia.values())URL.revokeObjectURL(url);
+  pendingMedia.clear();
+});
+$('lvPage').onchange=()=>{context.hidden=true;draw();};
+studio.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
+  sheet.classList.toggle('lv-mobile',button.dataset.mode==='mobile');
+  studio.querySelectorAll('[data-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  draw();
+});
+sheet.onclick=event=>{const el=event.target.closest('[data-layer]');if(el){selected=el.dataset.layer;draw();}};
+sheet.oncontextmenu=event=>{const el=event.target.closest('[data-layer]');if(!el)return;event.preventDefault();selected=el.dataset.layer;draw();menu(event.clientX,event.clientY);};
+sheet.addEventListener('keydown',event=>{
+  const layer=event.target.closest('[data-layer]');
+  const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+  if(!layer||!direction)return;
+  event.preventDefault();
+  selected=layer.dataset.layer;
+  const state=layerState(selected),step=event.shiftKey?10:1;
+  const x=limit(state.x+direction[0]*step,-60,60,0);
+  const y=limit(state.y+direction[1]*step,-60,60,0);
+  if(x===state.x&&y===state.y)return;
+  record();
+  update({...state,x,y});
+});
+$('lvMore').onclick=event=>{const r=event.currentTarget.getBoundingClientRect();menu(r.left,r.bottom+4);};
+studio.addEventListener('click',event=>{if(!event.target.closest('#lvContext,#lvMore'))context.hidden=true;},true);
+studio.addEventListener('cancel',event=>{if(!context.hidden){event.preventDefault();context.hidden=true;$('lvMore').focus();}});
+$('lvText').onchange=()=>{const input=field(selected);if(!input||input.type==='file'||input.value===$('lvText').value)return;record();input.value=$('lvText').value;input.dispatchEvent(new Event('input',{bubbles:true}));draw();};
+$('lvAsset').onclick=()=>field('avatar')?.click();
+for(const id of ['lvX','lvY','lvScale','lvEffect','lvTime'])$(id).onchange=()=>{
+  record();update({x:limit($('lvX').value,-60,60,0),y:limit($('lvY').value,-60,60,0),scale:limit($('lvScale').value,75,125,100),effect:effects.includes($('lvEffect').value)?$('lvEffect').value:'none',duration:limit($('lvTime').value,200,2000,650)});
+};
+sheet.addEventListener('pointerdown',event=>{
+  const layer=event.target.closest('[data-layer]');if(!layer||event.button!==0||event.pointerType==='touch')return;
+  selected=layer.dataset.layer;draw();layer.setPointerCapture(event.pointerId);
+  drag={layer,x:event.clientX,y:event.clientY,start:layerState(selected),snapshot:snapshot()};
+});
+sheet.addEventListener('pointermove',event=>{
+  if(!drag)return;
+  const x=event.clientX-drag.x,y=event.clientY-drag.y;
+  if(Math.hypot(x,y)<3&&!drag.next)return;
+  drag.next={...drag.start,x:limit(drag.start.x+x,-60,60,0),y:limit(drag.start.y+y,-60,60,0)};
+  geometry(drag.layer,drag.next);
+});
+sheet.addEventListener('pointerup',()=>{if(!drag)return;if(drag.next){past.push(drag.snapshot);if(past.length>30)past.shift();future=[];buttons();update(drag.next);}drag=null;});
+sheet.addEventListener('pointercancel',()=>{drag=null;draw();});
+$('lvPlay').onclick=play;
+$('lvUndo').onclick=()=>{if(!past.length)return;future.push(snapshot());restore(past.pop());};
+$('lvRedo').onclick=()=>{if(!future.length)return;past.push(snapshot());restore(future.pop());};
+for(const id of ['webDicAvatar','webVocAvatar'])$(id)?.addEventListener('change',()=>{
+  if(!studio.open)return;
+  requestAnimationFrame(draw);
+});
+})();
+</script>
 </body>
 </html>

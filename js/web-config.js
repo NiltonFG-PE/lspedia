@@ -121,6 +121,35 @@ function subVoc(t){
 }
 
 function vista(){const b=q('#btnCategorias');return b&&b.classList.contains('active')?'vocabulario':'diccionario';}
+const visualOriginals=new WeakMap(), visualAnimations=new WeakMap();
+function aplicarEditorVisual(tipo){
+  const ajustes=at(CFG,['editorVisual',tipo])||{};
+  const targets={titulo:q('#tituloPrincipal'),subtitulo:q(tipo==='vocabulario'?'#vocabularioIntroLista':'#subtituloPrincipal'),avatar:q('#colAvatarHero'),buscador:q(tipo==='vocabulario'?'#buscarCategorias':'#buscar')};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile=matchMedia('(max-width: 600px)').matches;
+  const number=(input,min,max,fallback)=>typeof input==='number'&&Number.isFinite(input)?Math.min(max,Math.max(min,input)):fallback;
+  for(const [key,el] of Object.entries(targets)){
+    if(!el)continue;
+    const state=ajustes[key];
+    if(!state&&!visualOriginals.has(el))continue;
+    if(!visualOriginals.has(el))visualOriginals.set(el,[el.style.translate,el.style.scale]);
+    const [translate,scale]=visualOriginals.get(el);
+    const x=number(state?.x,-60,60,0),y=number(state?.y,-60,60,0);
+    const size=number(state?.scale,75,125,100);
+    el.style.translate=x||y?(mobile?x/2:x)+'px '+y+'px':translate;
+    el.style.scale=size===100?scale:size/100;
+    const effect=state?.effect;
+    const keyframe=tipo+'|'+effect;
+    if(visualAnimations.get(el)?.key===keyframe)continue;
+    visualAnimations.get(el)?.animation?.cancel();
+    if(reduce||!['fade','rise','pulse'].includes(effect)){visualAnimations.set(el,{key:keyframe});continue;}
+    const frames=effect==='rise'?[{transform:'translateY(18px)'},{transform:'translateY(0)'}]:effect==='pulse'?[{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}]:[{opacity:.2},{opacity:1}];
+    const animation=el.animate?.(frames,{duration:number(state.duration,200,2000,650),easing:'ease-out'});
+    visualAnimations.set(el,{key:keyframe,animation});
+  }
+}
+window.addEventListener('resize',()=>{if(CFG)aplicarEditorVisual(vista());},{passive:true});
+
 function aplicarHero(tipo=vista()){
   const h=at(CFG,['heroes',tipo])||{},t=tx(h.titulo),s=ml(h.subtitulo);
   if(t)titulo(q('#tituloPrincipal'),tipo,t);
@@ -132,6 +161,7 @@ function aplicarHero(tipo=vista()){
   if(title&&/^#[0-9a-f]{3,6}$/i.test(est.acentoColor||''))qa('.titulo-acento',title).forEach(el=>el.style.color=est.acentoColor);
   }aplicarTextoEnriquecido();
   const a=q('#colAvatarHero .avatar-hero-img');if(a&&h.avatar)media(a,h.avatar,{alt:'Personaje visual de LSPedia',aria:'Personaje visual de LSPedia'});
+  aplicarEditorVisual(tipo);
 }
 
 function aplicarRedes(){const s=at(CFG,['social'])||{};['tiktok','instagram','youtube','facebook'].forEach(k=>{const u=enlace(s[k]);if(!u)return;qa('.footer-red-'+k+',.stat2-red-'+k).forEach(a=>{if(a.tagName==='A'){if(a.href!==u)a.href=u;a.target='_blank';a.rel='noopener noreferrer';}});});}
