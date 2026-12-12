@@ -3314,6 +3314,47 @@
        ======================================================= -->
 <section class="oculto" id="web"><button type="button" id="webVisualOpen" class="web32-visual-open">Abrir editor visual</button>
 <input type="hidden" id="webVisualLayout" value="{}">
+<style>
+#webVisualOpen{margin:0 0 12px;border:0;border-radius:10px;background:#145ba6;color:#fff;padding:10px 15px;font-weight:700}
+#webVisualStudio{box-sizing:border-box;width:min(960px,calc(100% - 20px));max-width:none;max-height:calc(100% - 16px);padding:0;border:1px solid #d2dfed;border-radius:16px;background:#fff;color:#17233c;box-shadow:0 18px 65px #10284936;overflow:auto}
+#webVisualStudio::backdrop{background:#14223899}
+#webVisualStudio button:focus-visible,#webVisualStudio input:focus-visible,#webVisualStudio select:focus-visible,#webVisualStudio textarea:focus-visible{outline:2px solid #1469c6;outline-offset:2px}
+#webVisualStudio .lv-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #dce5ef;background:#f8fbff}
+#webVisualStudio h2,#webVisualStudio h3,#webVisualStudio p{margin:0}
+#webVisualStudio h2{font-size:18px;flex:1 0 100%}
+#webVisualStudio label{display:grid;gap:4px;font-size:12px;font-weight:650}
+#webVisualStudio .lv-toolbar>label{display:flex;align-items:center;gap:8px}
+#webVisualStudio .lv-toolbar button,#webVisualStudio .lv-inspector button,#lvContext button{border:1px solid #cbdbee;border-radius:8px;padding:7px 9px;background:#fff;color:#16365b;font-size:12px;cursor:pointer}
+#webVisualStudio .lv-toolbar button[aria-pressed="true"]{background:#145ba6;border-color:#145ba6;color:#fff}
+#webVisualStudio button:disabled{cursor:default;opacity:.55}
+#webVisualStudio .lv-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,28%)}
+#lvStage{background:#eaf1f8;min-width:0;overflow:auto;padding:clamp(12px,3vw,28px);min-height:320px}
+#lvSheet{box-sizing:border-box;width:100%;max-width:650px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(68px,24%);align-items:center;gap:14px;background:#fff;border:1px solid #d4e2f1;border-radius:14px;padding:clamp(14px,3vw,30px);box-shadow:0 10px 25px #15355c12}
+#lvSheet.lv-mobile{max-width:320px;grid-template-columns:minmax(0,1fr);text-align:center}
+#lvSheet .lv-layer{position:relative;min-width:0;min-height:36px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:#172d49;text-align:inherit;white-space:pre-wrap;overflow-wrap:anywhere;cursor:grab}
+#lvSheet .lv-layer[aria-pressed="true"]{border-color:#1669c5;outline:1px dashed #1669c5;outline-offset:2px;z-index:1}
+#lvSheet .lv-layer:active{cursor:grabbing}
+#lvSheet .lv-title{font-size:clamp(20px,4vw,34px);font-weight:800;line-height:1.12}
+#lvSheet .lv-sub{grid-column:1;color:#40566f;font-size:14px}
+#lvSheet .lv-avatar{grid-column:2;grid-row:1 / span 2;min-height:70px;text-align:center;background:#f1f6fc}
+#lvSheet .lv-avatar :is(img,video){display:block;width:100%;max-height:145px;object-fit:contain;pointer-events:none}
+#lvSheet .lv-search{grid-column:1 / -1;background:#eff5fb;border-color:#d7e4f2;text-align:left;font-size:14px}
+#lvSheet.lv-mobile .lv-avatar{grid-column:1;grid-row:auto;justify-self:center;width:105px}
+#webVisualStudio .lv-inspector{display:grid;align-content:start;gap:10px;min-width:0;padding:12px;border-left:1px solid #dce5ef}
+#webVisualStudio .lv-inspector-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#webVisualStudio .lv-inspector h3{font-size:15px}
+#webVisualStudio .lv-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#webVisualStudio :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;border:1px solid #ccdaeb;border-radius:7px;padding:6px;background:#fff;color:#17233c}
+#webVisualStudio :is(button,label)[hidden],#lvContext[hidden]{display:none}
+#webVisualStudio #lvStatus{font-size:11px;color:#455f7e}
+#lvContext{position:fixed;z-index:5;display:grid;gap:4px;padding:6px;background:#fff;border:1px solid #ccdaeb;border-radius:10px;box-shadow:0 8px 25px #10284935}
+#lvContext button{text-align:left}
+@media(max-width:590px){
+  #webVisualStudio .lv-workspace{grid-template-columns:minmax(0,1fr)}
+  #webVisualStudio .lv-inspector{border-left:0;border-top:1px solid #dce5ef}
+  #lvStage{min-height:0}
+}
+</style>
 <dialog id="webVisualStudio" aria-labelledby="webVisualTitle">
   <header class="lv-toolbar">
     <h2 id="webVisualTitle">Editor visual de LSPedia</h2>
