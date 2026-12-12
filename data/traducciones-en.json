@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-11T20:52:02Z",
+  "actualizado": "2026-12-12T11:04:44Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -816,7 +816,7 @@
       "categoria": "Economía",
       "ingles": "Balance sheet",
       "aliases": [],
-      "definicionIngles": "Statement showing assets, liabilities and equity on a given date."
+      "definicionIngles": "Statement showing assets, liabilities and equity on a specific date."
     },
     {
       "fuente": "diccionario",
@@ -1248,7 +1248,7 @@
       "categoria": "Trámites",
       "ingles": "Cadastre",
       "aliases": [],
-      "definicionIngles": "Organized register of properties, land and their characteristics."
+      "definicionIngles": "Organized record of properties, land and their characteristics."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -2896,7 +2896,7 @@
       "categoria": "Trabajo",
       "ingles": "Efficiency",
       "aliases": [],
-      "definicionIngles": "Ability to perform a job in the best possible way with fewer resources."
+      "definicionIngles": "Ability to perform a job to the best of one's ability with fewer resources."
     },
     {
       "fuente": "diccionario",
@@ -3000,7 +3000,7 @@
       "categoria": "Trabajo",
       "ingles": "Sales funnel",
       "aliases": [],
-      "definicionIngles": "Representation of the stages a person goes through from learning about an offer until they make a purchase."
+      "definicionIngles": "Representation of the stages a person goes through from the moment they learn about an offer until they make a purchase."
     },
     {
       "fuente": "diccionario",
@@ -3968,7 +3968,7 @@
       "categoria": "Economía",
       "ingles": "Cash flow",
       "aliases": [],
-      "definicionIngles": "Record of money coming in and going out over a period of time."
+      "definicionIngles": "Record of money coming in and going out over a period."
     },
     {
       "fuente": "diccionario",
@@ -6654,7 +6654,7 @@
       "fuente": "diccionario",
       "palabra": "Proceso de amparo",
       "categoria": "Trámites",
-      "ingles": "Amparo proceedings",
+      "ingles": "Amparo process",
       "aliases": [],
       "definicionIngles": "Constitutional process used to protect certain fundamental rights."
     },
@@ -6816,7 +6816,7 @@
       "categoria": "Universidad",
       "ingles": "Pre-professional practice",
       "aliases": [],
-      "definicionIngles": "It's the time a student spends working at a company to learn about their field of study before finishing their degree.\n\nExample: I'm starting my pre-professional internship at a hospital next month."
+      "definicionIngles": "It's the time a student spends working at a company to learn about their field of study before graduating.\n\nExample: I'm starting my pre-professional internship at a hospital next month."
     },
     {
       "fuente": "diccionario",
@@ -8448,7 +8448,7 @@
       "categoria": "Ciudad",
       "ingles": "Natural ventilation",
       "aliases": [],
-      "definicionIngles": "Air movement that enters and exits a space without the use of mechanical equipment."
+      "definicionIngles": "Air movement that enters and exits a space without using mechanical equipment."
     },
     {
       "fuente": "diccionario",
