@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-16T12:24:07Z",
+  "actualizado": "2026-12-16T21:43:53Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -2016,7 +2016,7 @@
       "categoria": "Comunicación",
       "ingles": "Journalistic chronicle",
       "aliases": [],
-      "definicionIngles": "A journalistic account that tells real events following an order and providing details of the context."
+      "definicionIngles": "A journalistic account that tells real events in a specific order and provides details of the context."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -4560,7 +4560,7 @@
       "categoria": "Trabajo",
       "ingles": "Schedule",
       "aliases": [],
-      "definicionIngles": "A schedule is a word that encompasses everything related to time, primarily used to describe a table or time period that organizes when activities occur, although it also refers to the clock hand that marks the hours and serves to describe the direction or division of time.\n\nExample: My work schedule is from eight in the morning to five in the afternoon."
+      "definicionIngles": "A schedule is a word that encompasses everything related to time, primarily used as a table or time period that organizes when activities occur, although it also refers to the clock hand that marks the hours and serves to describe the direction or division of time.\n\nExample: My work schedule is from eight in the morning to five in the afternoon."
     },
     {
       "fuente": "diccionario",
@@ -6104,7 +6104,7 @@
       "categoria": "Deportes",
       "ingles": "Game",
       "aliases": [],
-      "definicionIngles": "It's a game between two teams or people in a sport.\n\nExample: We watched the soccer game on television."
+      "definicionIngles": "It's a game between two teams or two people in a sport.\n\nExample: We watched the soccer game on television."
     },
     {
       "fuente": "diccionario",
@@ -6472,7 +6472,7 @@
       "categoria": "Política",
       "ingles": "Judicial Branch",
       "aliases": [],
-      "definicionIngles": "State institution in charge of administering justice."
+      "definicionIngles": "State institution responsible for administering justice."
     },
     {
       "fuente": "diccionario",
@@ -6768,7 +6768,7 @@
       "categoria": "Economía",
       "ingles": "Tip",
       "aliases": [],
-      "definicionIngles": "Additional money that a person voluntarily gives as thanks for a service."
+      "definicionIngles": "Additional money that a person voluntarily gives as a thank you for a service."
     },
     {
       "fuente": "diccionario",
