@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-15T05:06:32Z",
+  "actualizado": "2026-12-16T01:10:54Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -1248,7 +1248,7 @@
       "categoria": "Trámites",
       "ingles": "Cadastre",
       "aliases": [],
-      "definicionIngles": "Organized record of properties, land and their characteristics."
+      "definicionIngles": "Organized register of properties, land and their characteristics."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -3968,7 +3968,7 @@
       "categoria": "Economía",
       "ingles": "Cash flow",
       "aliases": [],
-      "definicionIngles": "Record of money coming in and going out over a period of time."
+      "definicionIngles": "Record of money coming in and going out over a period."
     },
     {
       "fuente": "diccionario",
@@ -4352,7 +4352,7 @@
       "categoria": "Economía",
       "ingles": "Assessment",
       "aliases": [],
-      "definicionIngles": "A charge or tax that is applied to something."
+      "definicionIngles": "Charge or tax that is applied to something."
     },
     {
       "fuente": "diccionario",
@@ -6032,7 +6032,7 @@
       "categoria": "Psicología",
       "ingles": "Vocational guidance",
       "aliases": [],
-      "definicionIngles": "A process that helps a person to understand their interests and abilities in order to choose studies or an occupation."
+      "definicionIngles": "A process that helps a person understand their interests and abilities in order to choose studies or an occupation."
     },
     {
       "fuente": "diccionario",
@@ -6326,7 +6326,7 @@
       "fuente": "diccionario",
       "palabra": "Pizarra",
       "categoria": "Colegio",
-      "ingles": "Blackboard",
+      "ingles": "Board",
       "aliases": [],
       "definicionIngles": "Classroom surface where the teacher writes or displays information for the class."
     },
@@ -6358,7 +6358,7 @@
       "fuente": "diccionario",
       "palabra": "Plan contable",
       "categoria": "Economía",
-      "ingles": "accounting plan",
+      "ingles": "Accounting plan",
       "aliases": [],
       "definicionIngles": "Organized list of accounts used to record economic transactions."
     },
@@ -6536,7 +6536,7 @@
       "categoria": "Comida",
       "ingles": "Dessert",
       "aliases": [],
-      "definicionIngles": "It's a sweet treat eaten at the end of a meal.\n\nExample: We ate gelatin for dessert."
+      "definicionIngles": "It's a sweet treat eaten at the end of a meal.\n\nExample: We had gelatin for dessert."
     },
     {
       "fuente": "diccionario",
@@ -7968,7 +7968,7 @@
       "categoria": "Ciudad",
       "ingles": "Land",
       "aliases": [],
-      "definicionIngles": "Area of ​​land where construction or other activity can take place."
+      "definicionIngles": "Area of ​​land where construction or other activity can be carried out."
     },
     {
       "fuente": "diccionario",
@@ -8528,7 +8528,7 @@
       "categoria": "Comunicación",
       "ingles": "Vocabulary",
       "aliases": [],
-      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline, or a specific technical field."
+      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline or a specific technical field."
     },
     {
       "fuente": "diccionario",
