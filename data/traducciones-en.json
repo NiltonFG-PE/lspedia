@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-17T16:34:02Z",
+  "actualizado": "2026-12-17T21:12:52Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -1760,7 +1760,7 @@
       "categoria": "Tecnología",
       "ingles": "Password",
       "aliases": [],
-      "definicionIngles": "It's a secret set of letters or numbers used to access an account or device.\n\nExample: I forgot my email password."
+      "definicionIngles": "It's a secret combination of letters or numbers used to access an account or device.\n\nExample: I forgot my email password."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -2896,7 +2896,7 @@
       "categoria": "Trabajo",
       "ingles": "Efficiency",
       "aliases": [],
-      "definicionIngles": "Ability to perform a job in the best possible way with fewer resources."
+      "definicionIngles": "Ability to perform a job to the best of one's ability with fewer resources."
     },
     {
       "fuente": "diccionario",
@@ -4352,7 +4352,7 @@
       "categoria": "Economía",
       "ingles": "Assessment",
       "aliases": [],
-      "definicionIngles": "A charge or tax that is applied to something."
+      "definicionIngles": "Charge or tax that is applied to something."
     },
     {
       "fuente": "diccionario",
@@ -6448,7 +6448,7 @@
       "categoria": "Sociedad",
       "ingles": "Vulnerable population",
       "aliases": [],
-      "definicionIngles": "Group of people who face greater risks or barriers and may need special protection or support."
+      "definicionIngles": "A group of people who face greater risks or barriers and may need special protection or support."
     },
     {
       "fuente": "diccionario",
@@ -8528,7 +8528,7 @@
       "categoria": "Comunicación",
       "ingles": "Vocabulary",
       "aliases": [],
-      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline or a specific technical field."
+      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline, or a specific technical field."
     },
     {
       "fuente": "diccionario",
