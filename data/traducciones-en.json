@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-17T09:49:13Z",
+  "actualizado": "2026-12-17T16:34:02Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -912,7 +912,7 @@
       "categoria": "Transporte",
       "ingles": "Bicycle",
       "aliases": [],
-      "definicionIngles": "It's a two-wheeled vehicle that is propelled by pedaling.\n\nExample: I cycle to work every day."
+      "definicionIngles": "It's a two-wheeled vehicle that moves by pedaling.\n\nExample: I go to work by bicycle every day."
     },
     {
       "fuente": "diccionario",
@@ -1600,7 +1600,7 @@
       "categoria": "Trámites",
       "ingles": "Conciliation",
       "aliases": [],
-      "definicionIngles": "Mechanism to seek an agreement with the help of a mediator and avoid or end a conflict."
+      "definicionIngles": "Mechanism to seek an agreement with the help of a conciliator and avoid or end a conflict."
     },
     {
       "fuente": "diccionario",
@@ -2016,7 +2016,7 @@
       "categoria": "Comunicación",
       "ingles": "Journalistic chronicle",
       "aliases": [],
-      "definicionIngles": "A journalistic account that tells real events in a specific order and provides details of the context."
+      "definicionIngles": "A journalistic account that tells real events following an order and providing details of the context."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -2896,7 +2896,7 @@
       "categoria": "Trabajo",
       "ingles": "Efficiency",
       "aliases": [],
-      "definicionIngles": "Ability to perform a job to the best of one's ability with fewer resources."
+      "definicionIngles": "Ability to perform a job in the best possible way with fewer resources."
     },
     {
       "fuente": "diccionario",
@@ -3000,7 +3000,7 @@
       "categoria": "Trabajo",
       "ingles": "Sales funnel",
       "aliases": [],
-      "definicionIngles": "Representation of the stages a person goes through from the moment they learn about an offer until they make a purchase."
+      "definicionIngles": "Representation of the stages a person goes through from learning about an offer until they make a purchase."
     },
     {
       "fuente": "diccionario",
@@ -4352,7 +4352,7 @@
       "categoria": "Economía",
       "ingles": "Assessment",
       "aliases": [],
-      "definicionIngles": "Charge or tax that is applied to something."
+      "definicionIngles": "A charge or tax that is applied to something."
     },
     {
       "fuente": "diccionario",
@@ -6104,7 +6104,7 @@
       "categoria": "Deportes",
       "ingles": "Game",
       "aliases": [],
-      "definicionIngles": "It's a game between two teams or two people in a sport.\n\nExample: We watched the soccer game on television."
+      "definicionIngles": "It's a game between two teams or people in a sport.\n\nExample: We watched the soccer game on television."
     },
     {
       "fuente": "diccionario",
@@ -6448,7 +6448,7 @@
       "categoria": "Sociedad",
       "ingles": "Vulnerable population",
       "aliases": [],
-      "definicionIngles": "A group of people who face greater risks or barriers and may need special protection or support."
+      "definicionIngles": "Group of people who face greater risks or barriers and may need special protection or support."
     },
     {
       "fuente": "diccionario",
