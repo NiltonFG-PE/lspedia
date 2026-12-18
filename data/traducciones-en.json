@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-17T21:12:52Z",
+  "actualizado": "2026-12-18T00:35:02Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -912,7 +912,7 @@
       "categoria": "Transporte",
       "ingles": "Bicycle",
       "aliases": [],
-      "definicionIngles": "It's a two-wheeled vehicle that moves by pedaling.\n\nExample: I go to work by bicycle every day."
+      "definicionIngles": "It's a two-wheeled vehicle that is propelled by pedaling.\n\nExample: I cycle to work every day."
     },
     {
       "fuente": "diccionario",
@@ -1600,7 +1600,7 @@
       "categoria": "Trámites",
       "ingles": "Conciliation",
       "aliases": [],
-      "definicionIngles": "Mechanism to seek an agreement with the help of a conciliator and avoid or end a conflict."
+      "definicionIngles": "Mechanism to seek an agreement with the help of a mediator and avoid or end a conflict."
     },
     {
       "fuente": "diccionario",
@@ -1760,7 +1760,7 @@
       "categoria": "Tecnología",
       "ingles": "Password",
       "aliases": [],
-      "definicionIngles": "It's a secret combination of letters or numbers used to access an account or device.\n\nExample: I forgot my email password."
+      "definicionIngles": "It's a secret set of letters or numbers used to access an account or device.\n\nExample: I forgot my email password."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2016,7 +2016,7 @@
       "categoria": "Comunicación",
       "ingles": "Journalistic chronicle",
       "aliases": [],
-      "definicionIngles": "A journalistic account that tells real events following an order and providing details of the context."
+      "definicionIngles": "A journalistic account that tells real events in a specific order and provides details of the context."
     },
     {
       "fuente": "diccionario",
@@ -3000,7 +3000,7 @@
       "categoria": "Trabajo",
       "ingles": "Sales funnel",
       "aliases": [],
-      "definicionIngles": "Representation of the stages a person goes through from learning about an offer until they make a purchase."
+      "definicionIngles": "Representation of the stages a person goes through from the moment they learn about an offer until they make a purchase."
     },
     {
       "fuente": "diccionario",
@@ -6104,7 +6104,7 @@
       "categoria": "Deportes",
       "ingles": "Game",
       "aliases": [],
-      "definicionIngles": "It's a game between two teams or people in a sport.\n\nExample: We watched the soccer game on television."
+      "definicionIngles": "It's a game between two teams or two people in a sport.\n\nExample: We watched the soccer game on television."
     },
     {
       "fuente": "diccionario",
@@ -8528,7 +8528,7 @@
       "categoria": "Comunicación",
       "ingles": "Vocabulary",
       "aliases": [],
-      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline, or a specific technical field."
+      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline or a specific technical field."
     },
     {
       "fuente": "diccionario",
