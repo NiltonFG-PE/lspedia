@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-19T07:54:03Z",
+  "actualizado": "2026-12-21T08:53:10Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -848,7 +848,7 @@
       "categoria": "Ciudad",
       "ingles": "Neighborhood",
       "aliases": [],
-      "definicionIngles": "It's the part of the city where a person lives, along with their neighbors.\n\nExample: Everyone knows each other in my neighborhood."
+      "definicionIngles": "It's the part of the city where a person lives, along with their neighbors.\n\nExample: In my neighborhood, everyone knows each other."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -5736,7 +5736,7 @@
       "categoria": "Trámites",
       "ingles": "Municipality",
       "aliases": [],
-      "definicionIngles": "It's the city government office where you handle district-related paperwork.\n\nExample: I went to the city hall to pay a tax."
+      "definicionIngles": "It's the city government office where district-related paperwork is processed.\n\nExample: I went to the city hall to pay a tax."
     },
     {
       "fuente": "diccionario",
@@ -6080,7 +6080,7 @@
       "categoria": "Comida",
       "ingles": "Bread",
       "aliases": [],
-      "definicionIngles": "It's a food made from flour that is eaten for breakfast or dinner.\n\nExample: I bought fresh bread for breakfast."
+      "definicionIngles": "It's a food made from flour that's eaten for breakfast or dinner.\n\nExample: I bought fresh bread for breakfast."
     },
     {
       "fuente": "diccionario",
@@ -6408,7 +6408,7 @@
       "categoria": "Ciencia",
       "ingles": "Technical drawing",
       "aliases": [],
-      "definicionIngles": "A drawing with measurements and details used to manufacture, build, or install something."
+      "definicionIngles": "Drawing with measurements and details used to manufacture, build or install something."
     },
     {
       "fuente": "diccionario",
@@ -6568,7 +6568,7 @@
       "categoria": "Comunicación",
       "ingles": "Ask",
       "aliases": [],
-      "definicionIngles": "It's asking someone for information about something you don't know.\n\nExample: I asked the teacher about the homework."
+      "definicionIngles": "It's asking someone else for information about something you don't know.\n\nExample: I asked the teacher about the homework."
     },
     {
       "fuente": "diccionario",
@@ -6654,7 +6654,7 @@
       "fuente": "diccionario",
       "palabra": "Proceso de amparo",
       "categoria": "Trámites",
-      "ingles": "Amparo process",
+      "ingles": "Amparo proceedings",
       "aliases": [],
       "definicionIngles": "Constitutional process used to protect certain fundamental rights."
     },
@@ -6816,7 +6816,7 @@
       "categoria": "Universidad",
       "ingles": "Pre-professional practice",
       "aliases": [],
-      "definicionIngles": "It's the time a student spends working at a company to learn about their field of study before graduating.\n\nExample: I'm starting my pre-professional internship at a hospital next month."
+      "definicionIngles": "It's the time a student spends working at a company to learn about their field of study before finishing their degree.\n\nExample: I'm starting my pre-professional internship at a hospital next month."
     },
     {
       "fuente": "diccionario",
@@ -7616,7 +7616,7 @@
       "categoria": "Transporte",
       "ingles": "Steering system",
       "aliases": [],
-      "definicionIngles": "Set of parts that allows the driver to orient the wheels and change direction."
+      "definicionIngles": "Set of parts that allows the driver to steer the wheels and change direction."
     },
     {
       "fuente": "diccionario",
@@ -8240,7 +8240,7 @@
       "categoria": "Educación",
       "ingles": "Quarter",
       "aliases": [],
-      "definicionIngles": "A three-month period used to organize activities or evaluations."
+      "definicionIngles": "Three-month period used to organize activities or evaluations."
     },
     {
       "fuente": "diccionario",
@@ -8528,7 +8528,7 @@
       "categoria": "Comunicación",
       "ingles": "Vocabulary",
       "aliases": [],
-      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline or a specific technical field."
+      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline, or a specific technical field."
     },
     {
       "fuente": "diccionario",
