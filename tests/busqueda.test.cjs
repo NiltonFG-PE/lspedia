@@ -47,7 +47,7 @@ function prediccion(consulta, estado, vocabulario) {
     const document = {readyState:'complete', head:{appendChild(){}}, addEventListener(){},
         getElementById(id){return id === 'buscar' ? input : id === 'sugerencias' ? panel : null;},
         createElement(){return {dataset:{}, setAttribute(){}, addEventListener(){}};}};
-    const context = {document, URL, localStorage:{getItem(){return null;}}, setTimeout(fn){fn();},
+    const context = {document, URL, localStorage:{getItem(){return null;}}, clearTimeout, setTimeout(fn){fn();},
         window:{App:{datos:dic}, location:{href:'http://localhost/'},
             resolverPrioridadBusqueda(q){return core.resolver(q, dic, vocabulario, estado);}}};
     vm.runInNewContext(read('js/buscador-predictivo.js'), context);

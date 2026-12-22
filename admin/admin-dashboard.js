@@ -58,8 +58,20 @@
     }
   }
 
+  let accessVersion=0;
   function forgetCredentials(){
-    try{localStorage.removeItem(STORE_URL);localStorage.removeItem(STORE_ACCESS);sessionStorage.removeItem(SESSION_KEY);}catch(_e){}
+    accessVersion++;
+    state.loadToken++;
+    clearTimeout(lockTimer);
+    cacheClear();
+    state.locked=false;
+    state.remember=false;
+    $('unlockKey').value='';
+    $('lockScreen').classList.add('d-none');
+    $('btnConnect').disabled=false;
+    $('btnConnect').textContent='Entrar';
+    try{localStorage.removeItem(STORE_URL);localStorage.removeItem(STORE_ACCESS);}catch(_e){}
+    try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){}
     state.api='';state.key='';state.data7=null;state.data30=null;state.dataAll=null;
     $('dashboard').classList.add('d-none');
     $('accessPanel').classList.remove('d-none');
@@ -126,12 +138,14 @@
   function cacheClear(){try{Object.keys(sessionStorage).filter(k=>k.indexOf(CACHE_PREFIX)===0).forEach(k=>sessionStorage.removeItem(k));}catch(_e){}}
 
   async function analytics(period,force){
+    const version=accessVersion;
     if(!force){const c=cacheGet(period);if(c)return c;}
     // Evita dos consultas largas idénticas: en móvil podían encadenarse hasta
     // ~77 s por período y hacer parecer que el panel había dejado de cargar.
     try{
       const d=await requestJsonp(state.api,state.key,period,'admin_analytics',45000);
-      cacheSet(period,d);return d;
+      if(version===accessVersion) cacheSet(period,d);
+      return d;
     }catch(e){
       throw e||new Error('No se pudo consultar Analytics.');
     }
@@ -368,7 +382,7 @@
   function savePublisher(){const u=text($('publisherUrl').value);if(u&&!validApiUrl(u.split('?')[0])){alert('La URL debe ser una implementación /exec oficial de Google Apps Script.');return;}if(u)localStorage.setItem(STORE_PUBLISHER,u);else localStorage.removeItem(STORE_PUBLISHER);state.publisherUrl=u;closePublisherModal();setNotice(u?'URL privada del Publicador guardada solo en este navegador.':'Se quitó la URL del Publicador.','ok');}
 
   function lock(){state.locked=true;state.key='';try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){};$('unlockKey').value='';$('lockScreen').classList.remove('d-none');}
-  async function unlock(){const key=text($('unlockKey').value);if(!key)return;const c=readCredentials();const api=state.api||c.api;if(!api){forgetCredentials();$('lockScreen').classList.add('d-none');return;}const btn=$('btnUnlock');btn.disabled=true;btn.textContent='Comprobando…';try{await probeAccess(api,key);state.api=api;state.key=key;state.locked=false;sessionStorage.setItem(SESSION_KEY,key);$('lockScreen').classList.add('d-none');btn.textContent='Desbloquear';btn.disabled=false;resetAutolock();}catch(e){btn.textContent='Clave incorrecta';btn.disabled=false;setTimeout(()=>btn.textContent='Desbloquear',1300);}}
+  async function unlock(){const version=accessVersion;const key=text($('unlockKey').value);if(!key)return;const c=readCredentials();const api=state.api||c.api;if(!api){forgetCredentials();$('lockScreen').classList.add('d-none');return;}const btn=$('btnUnlock');btn.disabled=true;btn.textContent='Comprobando…';try{await probeAccess(api,key);if(version!==accessVersion)return;state.api=api;state.key=key;state.locked=false;$('unlockKey').value='';sessionStorage.setItem(SESSION_KEY,key);$('lockScreen').classList.add('d-none');btn.textContent='Desbloquear';btn.disabled=false;resetAutolock();}catch(e){btn.textContent='Clave incorrecta';btn.disabled=false;setTimeout(()=>btn.textContent='Desbloquear',1300);}}
   let lockTimer=null;function resetAutolock(){clearTimeout(lockTimer);if(!state.locked&&state.key)lockTimer=setTimeout(lock,AUTOLOCK_MS);}
 
   async function connect(){
@@ -379,8 +393,10 @@
     btn.disabled=true;btn.textContent='Comprobando acceso…';
     $('accessStatus').textContent='Comprobando';
     setNotice('Validando la URL y la clave. Esto debe tomar solo unos segundos.','info');
+    const version=++accessVersion;
     try{
       await probeAccess(api,key);
+      if(version!==accessVersion)return;
       state.api=api;state.key=key;state.remember=remember;
       saveCredentials(api,key,remember);
       $('accessStatus').textContent='Conectado';
@@ -394,6 +410,7 @@
         $('btnRefresh').disabled=false;
       });
     }catch(e){
+      if(version!==accessVersion)return;
       btn.disabled=false;btn.textContent='Entrar';
       $('accessStatus').textContent='Sin conectar';
       const msg=String(e&&e.message||'No se pudo conectar.');
@@ -471,13 +488,16 @@
       $('accessPanel').classList.remove('d-none');$('dashboard').classList.add('d-none');
       $('accessStatus').textContent='Comprobando';
       $('btnConnect').disabled=true;$('btnConnect').textContent='Comprobando acceso…';
+      const version=++accessVersion;
       try{
         await probeAccess(c.api,c.key);
+        if(version!==accessVersion)return;
         $('accessStatus').textContent='Conectado';
         $('accessPanel').classList.add('d-none');$('dashboard').classList.remove('d-none');
         $('btnConnect').disabled=false;$('btnConnect').textContent='Entrar';
         loadAll(false).catch(e=>{setNotice('El acceso es correcto, pero Analytics no pudo terminar de cargar: '+e.message,'bad');$('btnRefresh').disabled=false;});
       }catch(e){
+        if(version!==accessVersion)return;
         $('btnConnect').disabled=false;$('btnConnect').textContent='Entrar';
         $('accessStatus').textContent='Sin conectar';
         $('accessPanel').classList.remove('d-none');$('dashboard').classList.add('d-none');

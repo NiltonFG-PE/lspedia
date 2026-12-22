@@ -12,7 +12,7 @@
    - El panel /admin/ y los laboratorios quedan fuera del fallback público.
    ============================================================ */
 
-const VERSION_APP = "v328";
+const VERSION_APP = "v329";
 const PREFIJO_CACHE = "lspedia-shell-";
 const PREFIJO_RUNTIME = "lspedia-runtime-";
 const CACHE_NOMBRE = PREFIJO_CACHE + VERSION_APP;
@@ -153,9 +153,22 @@ self.addEventListener("activate", (event) => {
     );
 });
 
+async function buscarCache(request) {
+    try { return await caches.match(request); } catch { return undefined; }
+}
+
+// Una cuota agotada no debe bloquear una respuesta de red válida.
+function guardar(event, nombre, clave, respuesta) {
+    if (respuesta.status !== 200 || respuesta.redirected ||
+        /(?:no-store|private)/i.test(respuesta.headers.get("Cache-Control") || "")) return;
+    const copia = respuesta.clone();
+    event.waitUntil(caches.open(nombre).then(cache => cache.put(clave, copia)).catch(() => {}));
+}
+
 self.addEventListener("fetch", (event) => {
     const request = event.request;
-    if (request.method !== "GET") return;
+    if (request.method !== "GET" || request.cache === "no-store" ||
+        request.headers.has("Range") || request.headers.has("Authorization")) return;
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
@@ -189,15 +202,13 @@ self.addEventListener("fetch", (event) => {
             // caché dejaba a usuarios/PWA ejecutando referencias antiguas de
             // script.js incluso después de un despliegue correcto.
             const network = await fetchConReintento(request).then(async (response) => {
-                const runtime = await caches.open(CACHE_RUNTIME);
-                runtime.put(request, response.clone());
-                const shell = await caches.open(CACHE_NOMBRE);
-                shell.put("./index.html", response.clone());
+                guardar(event, CACHE_RUNTIME, request, response);
+                if (url.pathname === "/") guardar(event, CACHE_NOMBRE, "./index.html", response);
                 return response;
             }).catch(() => null);
             if (network) return network;
-            const runtime = await caches.match(request);
-            return runtime || await caches.match("./index.html") || Response.error();
+            const runtime = await buscarCache(request);
+            return runtime || await buscarCache("./index.html") || Response.error();
         })());
         return;
     }
@@ -207,12 +218,11 @@ self.addEventListener("fetch", (event) => {
         // ruta, así que un archivo nunca cambia bajo la misma URL. Se sirven de caché sin esperar
         // a la red; si no están, se piden y se guardan.
         if (url.pathname.startsWith("/vendor/")) {
-            const guardado = await caches.match(request);
+            const guardado = await buscarCache(request);
             if (guardado) return guardado;
             const respuesta = await fetchConReintento(request).catch(() => null);
             if (!respuesta) return Response.error();
-            const runtime = await caches.open(CACHE_RUNTIME);
-            runtime.put(request, respuesta.clone());
+            guardar(event, CACHE_RUNTIME, request, respuesta);
             return respuesta;
         }
 
@@ -222,18 +232,16 @@ self.addEventListener("fetch", (event) => {
         const esCodigoODatos = /\.(?:js|mjs|css|json)$/i.test(url.pathname);
         if(esCodigoODatos){
             const network = await fetchConReintento(request).then(async (response) => {
-                const runtime = await caches.open(CACHE_RUNTIME);
-                runtime.put(request, response.clone());
+                guardar(event, CACHE_RUNTIME, request, response);
                 return response;
             }).catch(() => null);
             if(network) return network;
-            return await caches.match(request) || Response.error();
+            return await buscarCache(request) || Response.error();
         }
 
-        const cached = await caches.match(request);
+        const cached = await buscarCache(request);
         const networkPromise = fetchConReintento(request).then(async (response) => {
-            const runtime = await caches.open(CACHE_RUNTIME);
-            runtime.put(request, response.clone());
+            guardar(event, CACHE_RUNTIME, request, response);
             return response;
         }).catch(() => null);
 

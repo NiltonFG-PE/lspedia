@@ -361,10 +361,13 @@
         cont._lspPredCandidatos=candidatos;
     }
 
+    let renderPendiente;
     function programarRender(){
+        clearTimeout(renderPendiente);
+        indiceActivo=-1;
         // El buscador base corre primero. Repintamos justo después con el
         // ranking predictivo para conservar como respaldo todo lo anterior.
-        setTimeout(renderizar,0);
+        renderPendiente=setTimeout(renderizar,0);
     }
 
     function moverSeleccion(delta){
@@ -372,7 +375,8 @@
         if(!cont||cont.style.display==='none') return false;
         const botones=Array.from(cont.querySelectorAll('.lsp-pred-item'));
         if(!botones.length) return false;
-        indiceActivo=(indiceActivo+delta+botones.length)%botones.length;
+        indiceActivo=indiceActivo<0 && delta<0 ? botones.length-1 :
+            (indiceActivo+delta+botones.length)%botones.length;
         botones.forEach((b,i)=>{
             const activo=i===indiceActivo;
             b.classList.toggle('active',activo);
@@ -393,6 +397,7 @@
                 return;
             }
             if(e.key==='Escape'){
+                clearTimeout(renderPendiente);
                 const cont=document.getElementById('sugerencias');
                 if(cont){cont.style.display='none';indiceActivo=-1;e.preventDefault();}
                 return;
@@ -400,6 +405,8 @@
             if(e.key==='Enter'&&indiceActivo>=0){
                 const cont=document.getElementById('sugerencias');
                 const candidatos=cont&&Array.isArray(cont._lspPredCandidatos)?cont._lspPredCandidatos:[];
+                if(!cont || cont.style.display==='none' || normal(input.value)!==ultimoTexto ||
+                    !cont.querySelector('.lsp-pred-item.active')) return;
                 const c=candidatos[indiceActivo];
                 if(c){
                     e.preventDefault();
