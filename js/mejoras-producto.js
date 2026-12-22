@@ -293,7 +293,7 @@
 
         cargar('js/categorias-compartir.js?v=20260915d');
         cargar('js/mi-lspedia-secciones.js?v=20261119-1');
-        cargar('js/social-invitacion.js?v=20261210-apoyo-9');
+        cargar('js/social-invitacion.js?v=20261221-15');
         cargar('js/boton-flotante.js?v=20261210-fab-3');
         cargar('js/youtube-diagnostico.js?v=20260916-1');
 

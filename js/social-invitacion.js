@@ -9,7 +9,7 @@
     const DAY_COUNT_KEY='lsp_social_invite_day_count_v'+VERSION;
     const NEXT_KEY='lsp_social_invite_next_v'+VERSION;
     const VISIT_KEY='lsp_social_invite_social_visit_v'+VERSION;
-    const TIEMPO_VISIBLE=20*1000;
+    const TIEMPO_VISIBLE=15*1000;
     const MAX_DIARIO=4;
     const ESPERA_ENTRE_APARICIONES=2*60*60*1000;
     const INICIO=Date.now();
@@ -26,7 +26,7 @@
     let navegacionContada=false;
     let visible=false;
     let temporizador=0;
-    let temporizadorCierre=0;
+    let temporizadorCierre=0, finEspera=0;
     let tarjeta=null;
     let visitoRed=false;
     let mostradoEnPrueba=false;
@@ -186,8 +186,22 @@
         }
     }
 
+    function actualizarCierre(){
+        if(!tarjeta)return;
+        clearTimeout(temporizadorCierre);
+        const restante=Math.max(0,finEspera-performance.now());
+        const segundos=Math.ceil(restante/1000);
+        const boton=tarjeta.querySelector('.lsp-social-later');
+        const x=tarjeta.querySelector('.lsp-social-invite-close');
+        boton.disabled=x.disabled=restante>0;
+        x.style.opacity=restante>0?'0.55':'';
+        x.style.cursor=boton.style.cursor=restante>0?'wait':'';
+        boton.textContent=restante>0?(idioma()==='en'?'Close in ':'Cerrar en ')+segundos+' s':TEXTOS[idioma()].later;
+        if(restante>0)temporizadorCierre=setTimeout(actualizarCierre,Math.ceil(restante-(segundos-1)*1000));
+    }
+
     function cerrar(motivo){
-        if(!visible||!tarjeta)return;
+        if(!visible||!tarjeta||performance.now()<finEspera)return;
         clearTimeout(temporizadorCierre);
         visible=false;
         if(!MODO_PRUEBA)programarProxima(aparicionesHoy());
@@ -283,10 +297,11 @@
         visible=true;
         const el=crear();
         el.style.setProperty('--invite-duration',TIEMPO_VISIBLE+'ms');
+        finEspera=performance.now()+TIEMPO_VISIBLE;
+        actualizarCierre();
         el.showModal();
         el.classList.add('is-visible');
-        clearTimeout(temporizadorCierre);
-        temporizadorCierre=setTimeout(function(){cerrar('auto');},TIEMPO_VISIBLE);
+
         registrarGA('social_invite_view',{points:puntos,seconds:Math.round((ahora()-INICIO)/1000),appearance:numero});
         return true;
     }
@@ -338,7 +353,7 @@
             }
         },true);
         document.addEventListener('visibilitychange',function(){if(!document.hidden)evaluar();});
-        document.addEventListener('lspedia:idiomaCambiado',actualizarTextos);
+        document.addEventListener('lspedia:idiomaCambiado',function(){actualizarTextos();actualizarCierre();});
         if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){if(!tecladoVirtualVisible())evaluar();},{passive:true});
     }
 
