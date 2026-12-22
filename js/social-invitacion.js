@@ -18,7 +18,8 @@
         catch(_e){return false;}
     })();
 
-    const PAUSA_ACTIVIDAD=4000;
+    const PAUSA_ACTIVIDAD=3000;
+    let fichaAbierta=false;
     let ultimaActividad=INICIO;
     let puntos=0;
     let scrollContado=false;
@@ -141,16 +142,22 @@
     }
 
     function detectarFicha(){
-        if(document.hidden || fichaVista || visible)return;
-        const titulo=document.querySelector('#resultado .card-body h3.fw-bold, #resultadoCategorias .card-body h3.fw-bold, #resultadoCategoriasDiccionario .card-body h3.fw-bold');
-        if(elementoVisible(titulo)){
+        if(document.hidden || visible)return;
+        if(limiteDiarioAlcanzado()||leerLocalNumero(NEXT_KEY)>ahora())return;
+        const titulos=document.querySelectorAll('#resultado .card-body h3.fw-bold, #resultadoCategorias .card-body h3.fw-bold, #resultadoCategoriasDiccionario .card-body h3.fw-bold');
+        const abierta=Array.from(titulos).some(elementoVisible);
+        if(abierta){
             fichaVista=true;
-            evaluar();
+            fichaAbierta=true;
+        }else if(fichaAbierta){
+            fichaAbierta=false;
+            ultimaActividad=ahora();
         }
+        if(fichaVista)evaluar();
     }
 
     function elegible(){
-        if(!MODO_PRUEBA&&!fichaVista)return false;
+        if(!MODO_PRUEBA&&(!fichaVista||fichaAbierta))return false;
         if(visible||tarjeta||bloqueadoTemporalmente())return false;
         if(MODO_PRUEBA){
             if(mostradoEnPrueba)return false;
@@ -158,7 +165,7 @@
             return false;
         }
         const transcurrido=ahora()-INICIO;
-        return transcurrido>=4000;
+        return transcurrido>=PAUSA_ACTIVIDAD;
     }
 
     function actualizarTextos(){
@@ -303,7 +310,8 @@
         if(mostrar())return;
         if((MODO_PRUEBA?mostradoEnPrueba:limiteDiarioAlcanzado())||visible)return;
         if(!MODO_PRUEBA&&leerLocalNumero(NEXT_KEY)>ahora())return;
-        temporizador=setTimeout(evaluar,2000);
+        const restante=PAUSA_ACTIVIDAD-(ahora()-ultimaActividad);
+        temporizador=setTimeout(evaluar,restante>0?restante:1000);
     }
 
     function sumarPunto(tipo){
@@ -372,15 +380,15 @@
     function iniciar(){
         cargarRepeticionInstalacion();
         observarInteres();
-        if(!MODO_PRUEBA&&(limiteDiarioAlcanzado()||leerLocalNumero(NEXT_KEY)>ahora()))return;
         if(!MODO_PRUEBA){
+            // Mantener la detección en pestañas abiertas durante la espera.
             const observer=new MutationObserver(detectarFicha);
             for(const id of ['resultado','resultadoCategorias','resultadoCategoriasDiccionario']){
                 const zona=document.getElementById(id);
                 if(zona)observer.observe(zona,{childList:true,attributes:true,attributeFilter:['class','style','hidden']});
             }
             detectarFicha();
-        }else temporizador=setTimeout(evaluar,4000);
+        }else temporizador=setTimeout(evaluar,PAUSA_ACTIVIDAD);
     }
 
     window.LSPediaSocialInvite={

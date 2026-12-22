@@ -4105,7 +4105,7 @@ function mostrarPalabraSimplificada(p, opciones = {}){
         mostrarSugerenciasRelacionadasVocabulario(p, ultimasPalabrasCategorias, { clickAbreEnCategorias: true });
     }
     if (idVideo) {
-        inicializarReproductorPalabra(idVideo, { repetir: true });
+        inicializarReproductorPalabra(idVideo);
     } else {
         ytPlayerPalabra = null;
     }
@@ -4116,7 +4116,8 @@ function invitacionCanalLSPedia() {
     const ingles = document.documentElement.lang.startsWith("en");
     return `<div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mt-3 text-center">
         <span class="small">${ingles ? "Learn more signs with LSPedia" : "Aprende más señas con LSPedia"}</span>
-        <a class="btn btn-outline-danger rounded-pill px-3 py-2 fw-semibold" href="https://www.youtube.com/@LSPedia-sign" target="_blank" rel="noopener noreferrer">
+        <a class="btn lsp-yt-canal rounded-pill px-3 py-2 fw-semibold" href="https://www.youtube.com/@LSPedia-sign" target="_blank" rel="noopener noreferrer">
+            <svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect y="1" width="24" height="16" rx="5" fill="white"/><path d="M10 5.5v7L16 9z" fill="#be1425"/></svg>
             ${ingles ? "Subscribe on YouTube" : "Suscríbete en YouTube"}
         </a>
     </div>`;
@@ -4891,7 +4892,7 @@ function crearReproductorPalabra(videoId, opciones = {}) {
     }
     // El primer toque corresponde al reproductor nativo, también en Vocabulario.
     const playerVars = { rel: 0, controls: 1, autoplay: 0, playsinline: 1, fs: 0, iv_load_policy: 3 };
-    if (opciones.repetir) Object.assign(playerVars, { loop: 1, playlist: videoId });
+    Object.assign(playerVars, { loop: 1, playlist: videoId });
     ytPlayerPalabra = new YT.Player("reproductorPalabra", {
         videoId: videoId,
         playerVars: playerVars,
@@ -4975,7 +4976,20 @@ function actualizarLabelVelocidadPalabra() {
 }
 
 function habilitarPracticaYouTube(evento, boton, reproductor) {
-    if (evento.data !== YT.PlayerState.PLAYING || evento.target !== reproductor) return;
+    if (!reproductor || evento.target !== reproductor) return;
+    // Si YouTube queda detenido al final, reanudar solo una sesión ya iniciada.
+    if (evento.data === YT.PlayerState.ENDED && boton.dataset.iniciado === "1") {
+        setTimeout(() => {
+            if (!boton.isConnected || document.hidden ||
+                (reproductor !== ytPlayerPalabra && reproductor !== ytPlayerSugerida) ||
+                reproductor.getPlayerState() !== YT.PlayerState.ENDED) return;
+            reproductor.seekTo(0, true);
+            reproductor.playVideo();
+        }, 400);
+        return;
+    }
+    if (evento.data !== YT.PlayerState.PLAYING) return;
+    boton.dataset.iniciado = "1";
     const barra = boton.closest(".controles-video");
     if (barra) barra.querySelectorAll("[data-inicio-youtube]").forEach(control => {
         control.disabled = false;
@@ -5037,7 +5051,7 @@ function crearReproductorSugerida(videoId) {
     }
     ytPlayerSugerida = new YT.Player("reproductorSugerida", {
         videoId: videoId,
-        playerVars: { rel: 0, modestbranding: 1, controls: 1, autoplay: 0, playsinline: 1, fs: 0, iv_load_policy: 3 },
+        playerVars: { rel: 0, modestbranding: 1, controls: 1, autoplay: 0, loop: 1, playlist: videoId, playsinline: 1, fs: 0, iv_load_policy: 3 },
         events: {
             onReady: configurarControlesVideoSugerida,
             onStateChange: actualizarBotonPlayPauseSugerida

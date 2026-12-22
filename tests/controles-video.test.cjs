@@ -102,7 +102,7 @@ test('el botón de pausar/iniciar alterna una sola vez por clic', () => {
     assert.deepEqual(e.llamadas.filter(l => l[0] === 'play' || l[0] === 'pause'), [['play']]);
 });
 
-test('Inicio nativo en fichas, bucle solo en vocabulario y controles tras PLAYING', () => {
+test('Inicio nativo en fichas, bucle en los tres reproductores y controles tras PLAYING', () => {
     const src = fs.readFileSync(path.join(__dirname, '../js/script.js'), 'utf8');
     const configs = [];
     const ctx = {
@@ -117,19 +117,38 @@ test('Inicio nativo en fichas, bucle solo en vocabulario y controles tras PLAYIN
         vm.runInNewContext(src.slice(start,src.indexOf('\n}',start)+2),ctx);
     }
     ctx.crearReproductorPalabra('a');
-    ctx.crearReproductorPalabra('b',{repetir:true});
+    ctx.crearReproductorPalabra('b');
     ctx.crearReproductorSugerida('c');
     for (const vars of configs) {
         assert.equal(vars.autoplay,0);
         assert.equal(vars.controls,1);
     }
-    assert.deepEqual(configs.map(v=>v.loop),[undefined,1,undefined]);
-    assert.equal(configs[1].playlist,'b');
+    assert.deepEqual(configs.map(v=>v.loop),[1,1,1]);
+    assert.deepEqual(configs.map(v=>v.playlist),['a','b','c']);
     assert.ok(!src.includes('overlaySugerida'));
     const control={disabled:true,removeAttribute(){}};
-    const btn={closest:()=>({querySelectorAll:()=>[control]})};
+    const btn={dataset:{},isConnected:true,closest:()=>({querySelectorAll:()=>[control]})};
     for (const data of [-1,5,3,1]) {
         ctx.habilitarPracticaYouTube({data,target:ctx.ytPlayerPalabra},btn,ctx.ytPlayerPalabra);
         assert.equal(control.disabled,data!==1);
+    }
+    ctx.YT.PlayerState.ENDED=0;
+    let estado=0, pendiente;
+    const llamadas=[];
+    ctx.setTimeout=fn=>pendiente=fn;
+    for (const target of [ctx.ytPlayerPalabra,ctx.ytPlayerSugerida]) {
+        Object.assign(target,{getPlayerState:()=>estado,seekTo:t=>llamadas.push(t),playVideo:()=>llamadas.push('play')});
+        btn.dataset={};
+        const emitir=data=>ctx.habilitarPracticaYouTube({data,target},btn,target);
+        pendiente=null;
+        emitir(0);
+        assert.equal(pendiente,null);
+        emitir(1);
+        emitir(0);
+        estado=1; pendiente();
+        assert.deepEqual(llamadas,[]);
+        emitir(0);
+        estado=0; pendiente();
+        assert.deepEqual(llamadas.splice(0),[0,'play']);
     }
 });

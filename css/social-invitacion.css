@@ -312,3 +312,28 @@ html[data-lsp-tema='dark'] .lsp-social-invite {
     .nosotros-apoyo-card-interprete .lsp-contact-pulse,
     .lsp-contact-icon { animation: none; }
 }
+
+/* Invitación al canal debajo de los controles de la ficha. */
+a.btn.lsp-yt-canal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 44px;
+    background: #be1425;
+    color: white;
+    border: 1px solid #aa1020;
+    box-shadow: 0 3px 8px rgb(145 15 30 / 18%);
+}
+a.btn.lsp-yt-canal:hover { background: #a50f20; }
+a.btn.lsp-yt-canal:focus-visible { outline: 3px solid #3384eb; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+    a.btn.lsp-yt-canal { transition: transform .2s ease, background .2s ease; }
+    a.btn.lsp-yt-canal:hover { transform: translateY(-2px); }
+    a.btn.lsp-yt-canal:active { transform: scale(.97); }
+    .lsp-yt-canal svg { animation: lsp-yt-saludo 1.15s ease .6s 2; }
+}
+@keyframes lsp-yt-saludo {
+    0%, 65%, 100% { transform: scale(1); }
+    32% { transform: scale(1.18); }
+}
