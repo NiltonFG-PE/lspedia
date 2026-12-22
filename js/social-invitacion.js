@@ -1,4 +1,4 @@
-/* Invitación a seguir y apoyar a LSPedia (hasta 4 veces al día, a los 4 s de cargar la página). */
+/* Invitación a seguir y apoyar a LSPedia (hasta 4 veces al día, después de consultar una ficha). */
 (function(){
     'use strict';
 
@@ -9,7 +9,7 @@
     const DAY_COUNT_KEY='lsp_social_invite_day_count_v'+VERSION;
     const NEXT_KEY='lsp_social_invite_next_v'+VERSION;
     const VISIT_KEY='lsp_social_invite_social_visit_v'+VERSION;
-    const TIEMPO_VISIBLE=15*1000;
+    let fichaVista=false;
     const MAX_DIARIO=4;
     const ESPERA_ENTRE_APARICIONES=2*60*60*1000;
     const INICIO=Date.now();
@@ -26,7 +26,6 @@
     let navegacionContada=false;
     let visible=false;
     let temporizador=0;
-    let temporizadorCierre=0, finEspera=0;
     let tarjeta=null;
     let visitoRed=false;
     let mostradoEnPrueba=false;
@@ -141,7 +140,17 @@
         return tecladoVirtualVisible();
     }
 
+    function detectarFicha(){
+        if(document.hidden || fichaVista || visible)return;
+        const titulo=document.querySelector('#resultado .card-body h3.fw-bold, #resultadoCategorias .card-body h3.fw-bold, #resultadoCategoriasDiccionario .card-body h3.fw-bold');
+        if(elementoVisible(titulo)){
+            fichaVista=true;
+            evaluar();
+        }
+    }
+
     function elegible(){
+        if(!MODO_PRUEBA&&!fichaVista)return false;
         if(visible||tarjeta||bloqueadoTemporalmente())return false;
         if(MODO_PRUEBA){
             if(mostradoEnPrueba)return false;
@@ -187,23 +196,8 @@
         }
     }
 
-    function actualizarCierre(){
-        if(!tarjeta)return;
-        clearTimeout(temporizadorCierre);
-        const restante=Math.max(0,finEspera-performance.now());
-        const segundos=Math.ceil(restante/1000);
-        const boton=tarjeta.querySelector('.lsp-social-later');
-        const x=tarjeta.querySelector('.lsp-social-invite-close');
-        boton.disabled=x.disabled=restante>0;
-        x.style.opacity=restante>0?'0.55':'';
-        x.style.cursor=boton.style.cursor=restante>0?'wait':'';
-        boton.textContent=restante>0?(idioma()==='en'?'Close in ':'Cerrar en ')+segundos+' s':TEXTOS[idioma()].later;
-        if(restante>0)temporizadorCierre=setTimeout(actualizarCierre,Math.ceil(restante-(segundos-1)*1000));
-    }
-
     function cerrar(motivo){
-        if(!visible||!tarjeta||performance.now()<finEspera)return;
-        clearTimeout(temporizadorCierre);
+        if(!visible||!tarjeta)return;
         visible=false;
         if(!MODO_PRUEBA)programarProxima(aparicionesHoy());
         registrarGA('social_invite_close',{reason:motivo||'dismiss',appearance:aparicionesHoy()});
@@ -254,7 +248,6 @@
                         <button type="button" class="lsp-social-later" data-social-i18n="later"></button>
                     </div>
                 </div>
-                <div class="lsp-social-invite-timer" aria-hidden="true"><span></span></div>
             </div>`;
 
         const grid=cont.querySelector('.lsp-social-invite-grid');
@@ -296,9 +289,7 @@
         }
         visible=true;
         const el=crear();
-        el.style.setProperty('--invite-duration',TIEMPO_VISIBLE+'ms');
-        finEspera=performance.now()+TIEMPO_VISIBLE;
-        actualizarCierre();
+        fichaVista=false;
         el.showModal();
         el.classList.add('is-visible');
 
@@ -308,6 +299,7 @@
 
     function evaluar(){
         clearTimeout(temporizador);
+        if(!MODO_PRUEBA&&!fichaVista)return;
         if(mostrar())return;
         if((MODO_PRUEBA?mostradoEnPrueba:limiteDiarioAlcanzado())||visible)return;
         if(!MODO_PRUEBA&&leerLocalNumero(NEXT_KEY)>ahora())return;
@@ -352,8 +344,8 @@
                 programarProxima(aparicionesHoy());
             }
         },true);
-        document.addEventListener('visibilitychange',function(){if(!document.hidden)evaluar();});
-        document.addEventListener('lspedia:idiomaCambiado',function(){actualizarTextos();actualizarCierre();});
+        document.addEventListener('visibilitychange',function(){if(!document.hidden){detectarFicha();evaluar();}});
+        document.addEventListener('lspedia:idiomaCambiado',actualizarTextos);
         if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){if(!tecladoVirtualVisible())evaluar();},{passive:true});
     }
 
@@ -381,7 +373,14 @@
         cargarRepeticionInstalacion();
         observarInteres();
         if(!MODO_PRUEBA&&(limiteDiarioAlcanzado()||leerLocalNumero(NEXT_KEY)>ahora()))return;
-        temporizador=setTimeout(evaluar,4000);
+        if(!MODO_PRUEBA){
+            const observer=new MutationObserver(detectarFicha);
+            for(const id of ['resultado','resultadoCategorias','resultadoCategoriasDiccionario']){
+                const zona=document.getElementById(id);
+                if(zona)observer.observe(zona,{childList:true,attributes:true,attributeFilter:['class','style','hidden']});
+            }
+            detectarFicha();
+        }else temporizador=setTimeout(evaluar,4000);
     }
 
     window.LSPediaSocialInvite={

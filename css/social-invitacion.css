@@ -8,7 +8,7 @@
     --invite-focus: #2874ca;
     position: fixed;
     inset: 0;
-    width: min(600px, calc(100% - 24px));
+    width: min(480px, calc(100% - 24px));
     max-width: none;
     max-height: calc(100dvh - 28px);
     margin: auto;
@@ -22,9 +22,9 @@
 }
 .lsp-social-invite[open] { animation: lsp-invite-enter .24s ease-out both; }
 .lsp-social-invite::backdrop {
-    background: rgba(14, 28, 51, .5);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
+    background: rgba(14, 28, 51, .25);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
 }
 @keyframes lsp-invite-enter {
     from { opacity: 0; transform: translateY(8px) scale(.98); }
@@ -35,24 +35,6 @@
     overflow: auto;
     overscroll-behavior: contain;
     background: var(--invite-surface);
-}
-.lsp-social-invite-timer {
-    height: 5px;
-    overflow: hidden;
-    background: var(--invite-line);
-}
-.lsp-social-invite-timer span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, #2577db, #ffc247);
-    transform-origin: left center;
-}
-.lsp-social-invite.is-visible .lsp-social-invite-timer span {
-    animation: lsp-invite-countdown var(--invite-duration, 15000ms) linear both;
-}
-@keyframes lsp-invite-countdown {
-    from { transform: scaleX(1); }
-    to { transform: scaleX(0); }
 }
 .lsp-social-invite-head {
     position: relative;
@@ -96,11 +78,6 @@
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
-}
-.lsp-social-invite-close:disabled {
-    background: #91404a;
-    opacity: 1 !important; /* Mantener legible la X durante la cuenta atrás. */
-    box-shadow: inset 0 0 0 1px #fff;
 }
 .lsp-social-invite-close:enabled:hover { background: #a41124; }
 .lsp-social-invite :focus-visible { outline: 2px solid var(--invite-focus); outline-offset: 2px; }
