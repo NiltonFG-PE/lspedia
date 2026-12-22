@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-21T08:53:10Z",
+  "actualizado": "2026-12-22T00:38:16Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -1384,7 +1384,7 @@
       "categoria": "Tiempo",
       "ingles": "Appointment",
       "aliases": [],
-      "definicionIngles": "It's an agreed-upon time to meet someone, for example, a doctor or someone in an office, at a specific time.\n\nExample: I have a dentist appointment tomorrow at three."
+      "definicionIngles": "It's an agreed-upon time to meet someone, for example, a doctor or someone in an office, at a specific hour.\n\nExample: I have a dentist appointment tomorrow at three."
     },
     {
       "fuente": "diccionario",
@@ -2016,7 +2016,7 @@
       "categoria": "Comunicación",
       "ingles": "Journalistic chronicle",
       "aliases": [],
-      "definicionIngles": "A journalistic account that tells real events following an order and providing details of the context."
+      "definicionIngles": "A journalistic account that tells real events in a specific order and provides details of the context."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -4352,7 +4352,7 @@
       "categoria": "Economía",
       "ingles": "Assessment",
       "aliases": [],
-      "definicionIngles": "Charge or tax that is applied to something."
+      "definicionIngles": "A charge or tax that is applied to something."
     },
     {
       "fuente": "diccionario",
@@ -5736,7 +5736,7 @@
       "categoria": "Trámites",
       "ingles": "Municipality",
       "aliases": [],
-      "definicionIngles": "It's the city government office where district-related paperwork is processed.\n\nExample: I went to the city hall to pay a tax."
+      "definicionIngles": "It's the city government office where you handle district-related paperwork.\n\nExample: I went to the city hall to pay a tax."
     },
     {
       "fuente": "diccionario",
@@ -5872,7 +5872,7 @@
       "categoria": "Trabajo",
       "ingles": "Technical standard",
       "aliases": [],
-      "definicionIngles": "Document that establishes technical requirements or criteria for products, processes, or services."
+      "definicionIngles": "Document that establishes technical requirements or criteria for products, processes or services."
     },
     {
       "fuente": "diccionario",
@@ -6080,7 +6080,7 @@
       "categoria": "Comida",
       "ingles": "Bread",
       "aliases": [],
-      "definicionIngles": "It's a food made from flour that's eaten for breakfast or dinner.\n\nExample: I bought fresh bread for breakfast."
+      "definicionIngles": "It's a food made from flour that is eaten for breakfast or dinner.\n\nExample: I bought fresh bread for breakfast."
     },
     {
       "fuente": "diccionario",
@@ -6358,7 +6358,7 @@
       "fuente": "diccionario",
       "palabra": "Plan contable",
       "categoria": "Economía",
-      "ingles": "Accounting plan",
+      "ingles": "accounting plan",
       "aliases": [],
       "definicionIngles": "Organized list of accounts used to record economic transactions."
     },
@@ -6408,7 +6408,7 @@
       "categoria": "Ciencia",
       "ingles": "Technical drawing",
       "aliases": [],
-      "definicionIngles": "Drawing with measurements and details used to manufacture, build or install something."
+      "definicionIngles": "A drawing with measurements and details used to manufacture, build, or install something."
     },
     {
       "fuente": "diccionario",
@@ -6654,7 +6654,7 @@
       "fuente": "diccionario",
       "palabra": "Proceso de amparo",
       "categoria": "Trámites",
-      "ingles": "Amparo proceedings",
+      "ingles": "Amparo process",
       "aliases": [],
       "definicionIngles": "Constitutional process used to protect certain fundamental rights."
     },
@@ -6768,7 +6768,7 @@
       "categoria": "Economía",
       "ingles": "Tip",
       "aliases": [],
-      "definicionIngles": "Additional money that a person voluntarily gives as thanks for a service."
+      "definicionIngles": "Additional money that a person voluntarily gives as a thank you for a service."
     },
     {
       "fuente": "diccionario",
@@ -6816,7 +6816,7 @@
       "categoria": "Universidad",
       "ingles": "Pre-professional practice",
       "aliases": [],
-      "definicionIngles": "It's the time a student spends working at a company to learn about their field of study before finishing their degree.\n\nExample: I'm starting my pre-professional internship at a hospital next month."
+      "definicionIngles": "It's the time a student spends working at a company to learn about their field of study before graduating.\n\nExample: I'm starting my pre-professional internship at a hospital next month."
     },
     {
       "fuente": "diccionario",
@@ -7312,7 +7312,7 @@
       "categoria": "Ciudad",
       "ingles": "Municipal retreat",
       "aliases": [],
-      "definicionIngles": "Required distance between a building and certain boundaries of the land or public road."
+      "definicionIngles": "Required distance between a building and certain limits of the land or public road."
     },
     {
       "fuente": "diccionario",
@@ -7616,7 +7616,7 @@
       "categoria": "Transporte",
       "ingles": "Steering system",
       "aliases": [],
-      "definicionIngles": "Set of parts that allows the driver to steer the wheels and change direction."
+      "definicionIngles": "Set of parts that allows the driver to orient the wheels and change direction."
     },
     {
       "fuente": "diccionario",
@@ -8240,7 +8240,7 @@
       "categoria": "Educación",
       "ingles": "Quarter",
       "aliases": [],
-      "definicionIngles": "Three-month period used to organize activities or evaluations."
+      "definicionIngles": "A three-month period used to organize activities or evaluations."
     },
     {
       "fuente": "diccionario",
@@ -8528,7 +8528,7 @@
       "categoria": "Comunicación",
       "ingles": "Vocabulary",
       "aliases": [],
-      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline, or a specific technical field."
+      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline or a specific technical field."
     },
     {
       "fuente": "diccionario",
