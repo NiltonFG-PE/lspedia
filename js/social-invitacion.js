@@ -121,7 +121,8 @@
         if(tarjeta&&e.target&&tarjeta.contains(e.target))return;
         if(e.type==='keydown'&&e.key==='Tab')return;
         ultimaActividad=ahora();
-        if(visible)cerrar('activity');
+        // Al volver de otra app, el navegador puede restaurar el foco o el scroll.
+        if(visible)return;
         evaluar();
     }
 
@@ -221,7 +222,6 @@
 
     function abrirApoyo(){
         registrarGA('social_invite_support',{appearance:aparicionesHoy()});
-        setTimeout(function(){cerrar('support');},0);
     }
 
     function crear(){
