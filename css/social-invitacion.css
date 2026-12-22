@@ -89,13 +89,20 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: transparent;
+    background: #c51e32;
+    box-shadow: inset 0 0 0 2px #fff;
+    font-weight: 700;
     color: #fff;
     font-size: 1.5rem;
     line-height: 1;
     cursor: pointer;
 }
-.lsp-social-invite-close:hover { background: rgba(255, 255, 255, .15); }
+.lsp-social-invite-close:disabled {
+    background: #91404a;
+    opacity: 1 !important; /* Mantener legible la X durante la cuenta atrás. */
+    box-shadow: inset 0 0 0 1px #fff;
+}
+.lsp-social-invite-close:enabled:hover { background: #a41124; }
 .lsp-social-invite :focus-visible { outline: 2px solid var(--invite-focus); outline-offset: 2px; }
 .lsp-social-invite-close:focus-visible { outline-color: #ffdb70; outline-offset: -3px; }
 .lsp-social-invite-inner { padding: 22px 26px 20px; }

@@ -280,7 +280,7 @@
         cargarCss('css/boton-flotante.css?v=20261210-fab-3');
         cargarCss('css/compatibilidad-captura-movil.css?v=20261003-1');
         cargarCss('css/lo-nuevo-premium.css?v=20261010-reloj-1');
-        cargarCss('css/social-invitacion.css?v=20261210-apoyo-9');
+        cargarCss('css/social-invitacion.css?v=20261221-rojo');
         cargarCss('css/detalles-3d.css?v=20261007-nav-1');
 
         const movilLigero = window.matchMedia('(max-width: 1199.98px), (pointer: coarse)').matches;
