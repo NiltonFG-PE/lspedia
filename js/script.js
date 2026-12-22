@@ -3856,10 +3856,10 @@ function mostrarPalabra(p, opciones = {}){
            </div>`;
     const bloqueControlesVideo = hayVideo
             ? `<div class="controles-video d-flex align-items-center justify-content-center gap-2 mt-2 flex-nowrap">
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRetroceder10" title="Retroceder 1 segundo" aria-label="Retroceder 1 segundo">⏪ <span class="controles-video-texto">1s</span></button>
-                <button type="button" class="btn btn-sm btn-primary" id="btnPlayPause" title="Reproducir o pausar" aria-label="Reproducir o pausar">▶️ <span class="controles-video-texto">Iniciar</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReiniciarPalabra" title="Reiniciar desde el principio" aria-label="Reiniciar desde el principio">↺ <span class="controles-video-texto">Más</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnAvanzar10" title="Avanzar 3 segundos" aria-label="Avanzar 3 segundos"><span class="controles-video-texto">3s</span> ⏩</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRetroceder10" disabled data-inicio-youtube title="Retroceder 1 segundo" aria-label="Retroceder 1 segundo">⏪ <span class="controles-video-texto">1s</span></button>
+                <button type="button" class="btn btn-sm btn-primary" id="btnPlayPause" disabled data-inicio-youtube title="Reproducir o pausar" aria-label="Reproducir o pausar">▶️ <span class="controles-video-texto">Iniciar</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReiniciarPalabra" disabled data-inicio-youtube title="Reiniciar desde el principio" aria-label="Reiniciar desde el principio">↺ <span class="controles-video-texto">Más</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnAvanzar10" disabled data-inicio-youtube title="Avanzar 3 segundos" aria-label="Avanzar 3 segundos"><span class="controles-video-texto">3s</span> ⏩</button>
                 <div class="controles-video-velocidad">
                     <button type="button" class="btn btn-sm btn-outline-secondary" id="btnPalabraVelocidadLenta" title="Reducir velocidad" aria-label="Reducir velocidad">🐢</button>
                     <span class="small fw-bold text-muted" id="palabraVelocidadLabel">1x</span>
@@ -3880,13 +3880,12 @@ function mostrarPalabra(p, opciones = {}){
                 <span class="apoyo-panel-titulo">💡 Seña</span>
                 <div class="reproductor-palabra-wrap shadow-sm rounded overflow-hidden border mx-0" id="reproductorSugeridaWrap" style="max-width: none;">
                     <div id="reproductorSugerida"></div>
-                    <div class="video-toque-overlay" id="overlaySugerida"></div>
                 </div>
                 <div class="controles-video controles-video-compactos d-flex align-items-center justify-content-center gap-2 mt-2 flex-nowrap">
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRetroceder10Sugerida" title="Retroceder 1 segundo" aria-label="Retroceder 1 segundo">⏪ 1s</button>
-                    <button type="button" class="btn btn-sm btn-primary" id="btnPlayPauseSugerida" title="Reproducir o pausar" aria-label="Reproducir o pausar">▶️ Iniciar</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReiniciarSugerida" title="Reiniciar desde el principio" aria-label="Reiniciar desde el principio">↺ Más</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnAvanzar10Sugerida" title="Avanzar 3 segundos" aria-label="Avanzar 3 segundos">3s ⏩</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRetroceder10Sugerida" disabled data-inicio-youtube title="Retroceder 1 segundo" aria-label="Retroceder 1 segundo">⏪ 1s</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="btnPlayPauseSugerida" disabled data-inicio-youtube title="Reproducir o pausar" aria-label="Reproducir o pausar">▶️ Iniciar</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReiniciarSugerida" disabled data-inicio-youtube title="Reiniciar desde el principio" aria-label="Reiniciar desde el principio">↺ Más</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnAvanzar10Sugerida" disabled data-inicio-youtube title="Avanzar 3 segundos" aria-label="Avanzar 3 segundos">3s ⏩</button>
                     <div class="controles-video-velocidad">
                         <button type="button" class="btn btn-sm btn-outline-secondary" id="btnVelocidadLentaSugerida" title="Reducir velocidad" aria-label="Reducir velocidad">🐢</button>
                         <span class="small fw-bold text-muted" id="velocidadLabelSugerida">1x</span>
@@ -3926,6 +3925,7 @@ function mostrarPalabra(p, opciones = {}){
                         ${bloqueVideo}
                     </div>
                     ${bloqueControlesVideo}
+                    ${hayVideo || idVideoSugerida ? invitacionCanalLSPedia() : ""}
                 </div>
                 <div class="col-lg-5 d-flex flex-column justify-content-center gap-3">
                     <div class="apoyo-panel">
@@ -3953,7 +3953,7 @@ function mostrarPalabra(p, opciones = {}){
         mostrarSugerenciasRelacionadas(p, ultimasPalabrasCategorias, { clickAbreEnCategorias: true });
     }
     if (hayVideo) {
-        inicializarReproductorPalabra(p.video, { autoreproducir: true });
+        inicializarReproductorPalabra(p.video);
     } else {
         ytPlayerPalabra = null;
     }
@@ -4041,10 +4041,10 @@ function mostrarPalabraSimplificada(p, opciones = {}){
            </div>`;
     const bloqueControlesVideo = idVideo
         ? `<div class="controles-video d-flex align-items-center justify-content-center gap-2 mt-2 flex-nowrap">
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRetroceder10" title="Retroceder 1 segundo" aria-label="Retroceder 1 segundo">⏪ <span class="controles-video-texto">1s</span></button>
-                <button type="button" class="btn btn-sm btn-primary" id="btnPlayPause" title="Reproducir o pausar" aria-label="Reproducir o pausar">▶️ <span class="controles-video-texto">Iniciar</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReiniciarPalabra" title="Reiniciar desde el principio" aria-label="Reiniciar desde el principio">↺ <span class="controles-video-texto">Más</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnAvanzar10" title="Avanzar 3 segundos" aria-label="Avanzar 3 segundos"><span class="controles-video-texto">3s</span> ⏩</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRetroceder10" disabled data-inicio-youtube title="Retroceder 1 segundo" aria-label="Retroceder 1 segundo">⏪ <span class="controles-video-texto">1s</span></button>
+                <button type="button" class="btn btn-sm btn-primary" id="btnPlayPause" disabled data-inicio-youtube title="Reproducir o pausar" aria-label="Reproducir o pausar">▶️ <span class="controles-video-texto">Iniciar</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReiniciarPalabra" disabled data-inicio-youtube title="Reiniciar desde el principio" aria-label="Reiniciar desde el principio">↺ <span class="controles-video-texto">Más</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnAvanzar10" disabled data-inicio-youtube title="Avanzar 3 segundos" aria-label="Avanzar 3 segundos"><span class="controles-video-texto">3s</span> ⏩</button>
                 <div class="controles-video-velocidad">
                     <button type="button" class="btn btn-sm btn-outline-secondary" id="btnPalabraVelocidadLenta" title="Reducir velocidad" aria-label="Reducir velocidad">🐢</button>
                     <span class="small fw-bold text-muted" id="palabraVelocidadLabel">1x</span>
@@ -4083,6 +4083,7 @@ function mostrarPalabraSimplificada(p, opciones = {}){
                         ${bloqueVideo}
                     </div>
                     ${bloqueControlesVideo}
+                    ${idVideo ? invitacionCanalLSPedia() : ""}
                 </div>
                 <div class="col-lg-5 d-flex flex-column justify-content-center gap-3">
                     <div class="apoyo-panel apoyo-panel-vocabulario">
@@ -4104,11 +4105,21 @@ function mostrarPalabraSimplificada(p, opciones = {}){
         mostrarSugerenciasRelacionadasVocabulario(p, ultimasPalabrasCategorias, { clickAbreEnCategorias: true });
     }
     if (idVideo) {
-        inicializarReproductorPalabra(idVideo, { autoreproducirEnBucle: true });
+        inicializarReproductorPalabra(idVideo, { repetir: true });
     } else {
         ytPlayerPalabra = null;
     }
     scrollAlPrimerResultado(contenedorDestino);
+}
+
+function invitacionCanalLSPedia() {
+    const ingles = document.documentElement.lang.startsWith("en");
+    return `<div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mt-3 text-center">
+        <span class="small">${ingles ? "Learn more signs with LSPedia" : "Aprende más señas con LSPedia"}</span>
+        <a class="btn btn-outline-danger rounded-pill px-3 py-2 fw-semibold" href="https://www.youtube.com/@LSPedia-sign" target="_blank" rel="noopener noreferrer">
+            ${ingles ? "Subscribe on YouTube" : "Suscríbete en YouTube"}
+        </a>
+    </div>`;
 }
 
 // --- REPRODUCTOR DE VIDEO CONTROLABLE (YouTube IFrame API) ---
@@ -4116,7 +4127,7 @@ let ytPlayerPalabra = null;
 let ytApiListo = false;
 let ytVideoIdPendiente = null;
 // Igual que ytVideoIdPendiente: recuerda si, cuando se cree el reproductor
-// de la palabra pendiente, debe hacerlo en modo autoreproducción + bucle
+// de la palabra pendiente, debe hacerlo en modo de repetición manual inicial
 // (ver inicializarReproductorPalabra / crearReproductorPalabra más abajo).
 let ytOpcionesReproductorPalabraPendiente = {};
 // Declarada acá (y no junto al resto del reproductor "Seña sugerida" más
@@ -4878,21 +4889,9 @@ function crearReproductorPalabra(videoId, opciones = {}) {
     if (ytPlayerPalabra && typeof ytPlayerPalabra.destroy === "function") {
         ytPlayerPalabra.destroy();
     }
-    const autoreproducirEnBucle = !!opciones.autoreproducirEnBucle;
-    const autoreproducir = autoreproducirEnBucle || !!opciones.autoreproducir;
-    // "loop" solo funciona en un video suelto (sin playlist real) si además
-    // se le pasa "playlist" con ese mismo id — así lo exige la API de
-    // YouTube. "mute" es obligatorio: los navegadores bloquean la
-    // autoreproducción con sonido si la persona no interactuó antes con la
-    // página; el video igual se puede desmutear a mano desde sus propios
-    // controles.
-    // controls:1 deja los controles nativos de YouTube (más videos, ver en
-    // YouTube, etc.), que conviven con los botones propios de abajo.
-    const playerVars = autoreproducirEnBucle
-        ? { rel: 0, modestbranding: 1, controls: 1, disablekb: 1, fs: 0, iv_load_policy: 3, autoplay: 1, mute: 1, loop: 1, playlist: videoId }
-        : autoreproducir
-            ? { rel: 0, modestbranding: 1, controls: 1, disablekb: 1, fs: 0, iv_load_policy: 3, autoplay: 1, mute: 1 }
-            : { rel: 0, modestbranding: 1, controls: 1, disablekb: 1, fs: 0, iv_load_policy: 3 };
+    // El primer toque corresponde al reproductor nativo, también en Vocabulario.
+    const playerVars = { rel: 0, controls: 1, autoplay: 0, playsinline: 1, fs: 0, iv_load_policy: 3 };
+    if (opciones.repetir) Object.assign(playerVars, { loop: 1, playlist: videoId });
     ytPlayerPalabra = new YT.Player("reproductorPalabra", {
         videoId: videoId,
         playerVars: playerVars,
@@ -4975,9 +4974,19 @@ function actualizarLabelVelocidadPalabra() {
     if (label) label.textContent = VELOCIDADES_PALABRA[palabraVelocidadIndex] + "x";
 }
 
+function habilitarPracticaYouTube(evento, boton, reproductor) {
+    if (evento.data !== YT.PlayerState.PLAYING || evento.target !== reproductor) return;
+    const barra = boton.closest(".controles-video");
+    if (barra) barra.querySelectorAll("[data-inicio-youtube]").forEach(control => {
+        control.disabled = false;
+        control.removeAttribute("data-inicio-youtube");
+    });
+}
+
 function actualizarBotonPlayPause(evento) {
     const btnPlayPause = document.getElementById("btnPlayPause");
     if (!btnPlayPause) return;
+    habilitarPracticaYouTube(evento, btnPlayPause, ytPlayerPalabra);
     btnPlayPause.innerHTML = evento.data === YT.PlayerState.PLAYING
         ? '⏸ <span class="controles-video-texto">Pausar</span>'
         : '▶️ <span class="controles-video-texto">Iniciar</span>';
@@ -5028,7 +5037,7 @@ function crearReproductorSugerida(videoId) {
     }
     ytPlayerSugerida = new YT.Player("reproductorSugerida", {
         videoId: videoId,
-        playerVars: { rel: 0, modestbranding: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
+        playerVars: { rel: 0, modestbranding: 1, controls: 1, autoplay: 0, playsinline: 1, fs: 0, iv_load_policy: 3 },
         events: {
             onReady: configurarControlesVideoSugerida,
             onStateChange: actualizarBotonPlayPauseSugerida
@@ -5048,11 +5057,6 @@ function configurarControlesVideoSugerida() {
 
     if (btnPantallaCompleta) {
         btnPantallaCompleta.addEventListener("click", () => toggleVideoPalabraPantallaCompleta("reproductorSugeridaWrap", "btnSugeridaFullscreen"));
-    }
-
-    const overlaySugerida = document.getElementById("overlaySugerida");
-    if (overlaySugerida) {
-        overlaySugerida.addEventListener("click", () => btnPlayPause.click());
     }
 
     btnRetroceder.addEventListener("click", () => {
@@ -5104,6 +5108,7 @@ function actualizarLabelVelocidadSugerida() {
 function actualizarBotonPlayPauseSugerida(evento) {
     const btnPlayPause = document.getElementById("btnPlayPauseSugerida");
     if (!btnPlayPause) return;
+    habilitarPracticaYouTube(evento, btnPlayPause, ytPlayerSugerida);
     btnPlayPause.textContent = evento.data === YT.PlayerState.PLAYING ? "⏸ Pausar" : "▶️ Iniciar";
     alternarTapaPausaYoutube("reproductorSugeridaWrap", evento);
 }

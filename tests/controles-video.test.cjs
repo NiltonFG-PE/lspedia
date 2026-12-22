@@ -101,3 +101,35 @@ test('el botón de pausar/iniciar alterna una sola vez por clic', () => {
     e.botones.btnPlayPause.clics.forEach(f => f());      // el reproductor está en pausa (estado 2) → debe iniciar
     assert.deepEqual(e.llamadas.filter(l => l[0] === 'play' || l[0] === 'pause'), [['play']]);
 });
+
+test('Inicio nativo en fichas, bucle solo en vocabulario y controles tras PLAYING', () => {
+    const src = fs.readFileSync(path.join(__dirname, '../js/script.js'), 'utf8');
+    const configs = [];
+    const ctx = {
+        document: {getElementById: () => ({})},
+        YT: {PlayerState: {PLAYING: 1}, Player: function(id, config){ configs.push(config.playerVars); }},
+        ytPlayerPalabra: null, ytPlayerSugerida: null,
+        configurarControlesVideo(){}, configurarControlesVideoSugerida(){},
+        actualizarBotonPlayPause(){}, actualizarBotonPlayPauseSugerida(){}
+    };
+    for (const name of ['crearReproductorPalabra','crearReproductorSugerida','habilitarPracticaYouTube']) {
+        const start = src.indexOf('function '+name+'(');
+        vm.runInNewContext(src.slice(start,src.indexOf('\n}',start)+2),ctx);
+    }
+    ctx.crearReproductorPalabra('a');
+    ctx.crearReproductorPalabra('b',{repetir:true});
+    ctx.crearReproductorSugerida('c');
+    for (const vars of configs) {
+        assert.equal(vars.autoplay,0);
+        assert.equal(vars.controls,1);
+    }
+    assert.deepEqual(configs.map(v=>v.loop),[undefined,1,undefined]);
+    assert.equal(configs[1].playlist,'b');
+    assert.ok(!src.includes('overlaySugerida'));
+    const control={disabled:true,removeAttribute(){}};
+    const btn={closest:()=>({querySelectorAll:()=>[control]})};
+    for (const data of [-1,5,3,1]) {
+        ctx.habilitarPracticaYouTube({data,target:ctx.ytPlayerPalabra},btn,ctx.ytPlayerPalabra);
+        assert.equal(control.disabled,data!==1);
+    }
+});
