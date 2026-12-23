@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-22T16:45:39Z",
+  "actualizado": "2026-12-23T09:58:27Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -360,7 +360,7 @@
       "categoria": "Trabajo",
       "ingles": "Digital analytics",
       "aliases": [],
-      "definicionIngles": "Measurement and analysis of data from websites, social networks or campaigns to understand results."
+      "definicionIngles": "Measurement and analysis of data from websites, social media, or campaigns to understand results."
     },
     {
       "fuente": "diccionario",
@@ -1248,7 +1248,7 @@
       "categoria": "Trámites",
       "ingles": "Cadastre",
       "aliases": [],
-      "definicionIngles": "Organized record of properties, land and their characteristics."
+      "definicionIngles": "Organized register of properties, land and their characteristics."
     },
     {
       "fuente": "diccionario",
@@ -1384,7 +1384,7 @@
       "categoria": "Tiempo",
       "ingles": "Appointment",
       "aliases": [],
-      "definicionIngles": "It's an agreed-upon time to meet someone, for example, a doctor or someone in an office, at a specific hour.\n\nExample: I have a dentist appointment tomorrow at three."
+      "definicionIngles": "It's an agreed-upon time to meet someone, for example, a doctor or someone in an office, at a specific time.\n\nExample: I have a dentist appointment tomorrow at three."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2016,7 +2016,7 @@
       "categoria": "Comunicación",
       "ingles": "Journalistic chronicle",
       "aliases": [],
-      "definicionIngles": "A journalistic account that tells real events in a specific order and provides details of the context."
+      "definicionIngles": "A journalistic account that tells real events following an order and providing details of the context."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -4352,7 +4352,7 @@
       "categoria": "Economía",
       "ingles": "Assessment",
       "aliases": [],
-      "definicionIngles": "A charge or tax that is applied to something."
+      "definicionIngles": "Charge or tax that is applied to something."
     },
     {
       "fuente": "diccionario",
@@ -5864,7 +5864,7 @@
       "categoria": "Familia",
       "ingles": "Grandson",
       "aliases": [],
-      "definicionIngles": "It's your grandson or granddaughter. For example: My grandmother plays with her grandson every afternoon."
+      "definicionIngles": "It's your grandson or granddaughter. Example: My grandmother plays with her grandson every afternoon."
     },
     {
       "fuente": "diccionario",
@@ -5872,7 +5872,7 @@
       "categoria": "Trabajo",
       "ingles": "Technical standard",
       "aliases": [],
-      "definicionIngles": "Document that establishes technical requirements or criteria for products, processes or services."
+      "definicionIngles": "Document that establishes technical requirements or criteria for products, processes, or services."
     },
     {
       "fuente": "diccionario",
@@ -6080,7 +6080,7 @@
       "categoria": "Comida",
       "ingles": "Bread",
       "aliases": [],
-      "definicionIngles": "It's a food made from flour that is eaten for breakfast or dinner.\n\nExample: I bought fresh bread for breakfast."
+      "definicionIngles": "It's a food made from flour that's eaten for breakfast or dinner.\n\nExample: I bought fresh bread for breakfast."
     },
     {
       "fuente": "diccionario",
@@ -6358,7 +6358,7 @@
       "fuente": "diccionario",
       "palabra": "Plan contable",
       "categoria": "Economía",
-      "ingles": "accounting plan",
+      "ingles": "Accounting plan",
       "aliases": [],
       "definicionIngles": "Organized list of accounts used to record economic transactions."
     },
@@ -6768,7 +6768,7 @@
       "categoria": "Economía",
       "ingles": "Tip",
       "aliases": [],
-      "definicionIngles": "Additional money that a person voluntarily gives as a thank you for a service."
+      "definicionIngles": "Additional money that a person voluntarily gives as thanks for a service."
     },
     {
       "fuente": "diccionario",
@@ -7312,7 +7312,7 @@
       "categoria": "Ciudad",
       "ingles": "Municipal retreat",
       "aliases": [],
-      "definicionIngles": "Required distance between a building and certain limits of the land or public road."
+      "definicionIngles": "Required distance between a building and certain boundaries of the land or public road."
     },
     {
       "fuente": "diccionario",
