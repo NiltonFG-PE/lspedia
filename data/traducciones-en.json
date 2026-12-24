@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T17:16:16Z",
+  "actualizado": "2026-12-24T02:38:03Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -1248,7 +1248,7 @@
       "categoria": "Trámites",
       "ingles": "Cadastre",
       "aliases": [],
-      "definicionIngles": "Organized record of properties, land and their characteristics."
+      "definicionIngles": "Organized register of properties, land and their characteristics."
     },
     {
       "fuente": "diccionario",
@@ -1600,7 +1600,7 @@
       "categoria": "Trámites",
       "ingles": "Conciliation",
       "aliases": [],
-      "definicionIngles": "Mechanism to seek an agreement with the help of a conciliator and avoid or end a conflict."
+      "definicionIngles": "Mechanism to seek an agreement with the help of a mediator and avoid or end a conflict."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or abbreviated as CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -2144,7 +2144,7 @@
       "categoria": "Política",
       "ingles": "Civil code",
       "aliases": [],
-      "definicionIngles": "Set of rules on people, family, contracts, property and other civil matters."
+      "definicionIngles": "Set of rules on persons, family, contracts, property and other civil matters."
     },
     {
       "fuente": "diccionario",
@@ -4352,7 +4352,7 @@
       "categoria": "Economía",
       "ingles": "Assessment",
       "aliases": [],
-      "definicionIngles": "Charge or tax that is applied to something."
+      "definicionIngles": "A charge or tax that is applied to something."
     },
     {
       "fuente": "diccionario",
@@ -4560,7 +4560,7 @@
       "categoria": "Trabajo",
       "ingles": "Schedule",
       "aliases": [],
-      "definicionIngles": "A schedule is a word that encompasses everything related to time, primarily used as a table or time period that organizes when activities occur, although it also refers to the clock hand that marks the hours and serves to describe the direction or division of time.\n\nExample: My work schedule is from eight in the morning to five in the afternoon."
+      "definicionIngles": "A schedule is a word that encompasses everything related to time, primarily used to describe a table or time period that organizes when activities occur, although it also refers to the clock hand that marks the hours and serves to describe the direction or division of time.\n\nExample: My work schedule is from eight in the morning to five in the afternoon."
     },
     {
       "fuente": "diccionario",
@@ -8528,7 +8528,7 @@
       "categoria": "Comunicación",
       "ingles": "Vocabulary",
       "aliases": [],
-      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline or a specific technical field."
+      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline, or a specific technical field."
     },
     {
       "fuente": "diccionario",
