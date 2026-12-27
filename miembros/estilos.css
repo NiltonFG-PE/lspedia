@@ -21,3 +21,6 @@ body{background:radial-gradient(ellipse at 15% 0%,#eaf0f9 0,transparent 48%),#f6
 @media(max-width:700px){.member-quick{gap:8px;margin-top:18px}.member-quick button{font-size:.85rem;padding:12px 15px}.access-badge{width:100%;margin-left:0}.category-symbol{width:70px;height:70px}.category-symbol svg{top:8px;left:19px;width:32px;height:32px}#library .category{min-height:215px}#library .category b{font-size:.92rem}.video-actions{padding:10px}.videos{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
 
 .member-quick button[aria-pressed=true]{background:#fff4cc;border-color:#e9c769;color:#554921}#personalHint{color:#617893;margin:16px 0 0}
+
+
+.member-quick .courses-link{display:inline-flex;align-items:center;padding:.65rem 1rem;border:1px solid #c7d2df;background:#fff;color:#153653;border-radius:8px;font-weight:650;text-decoration:none}.member-quick .courses-link:hover{background:#fff5ca}
