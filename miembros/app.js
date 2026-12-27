@@ -104,6 +104,7 @@ async function run(el, action) { el.disabled = true; status(); try { await actio
 async function loadLibrary() {
   const current = generation, adminWasOpen = !$('admin').hidden;
   if (!await membership()) return;
+  if (profile.role !== 'admin' && Array.isArray(profile.allowed_sections) && profile.allowed_sections.length === 0) { location.replace('cursos.html'); return; }
   const [newCategories, newContent] = await Promise.all([
     request('/rest/v1/lsp_member_categories?select=*&order=position.asc,title.asc'),
     request('/rest/v1/lsp_content?select=*&order=created_at.desc')
