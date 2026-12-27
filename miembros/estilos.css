@@ -71,3 +71,48 @@ body:has(#loginPanel:not([hidden])) footer{font-size:11px;padding:12px 16px}
   #loginPanel .login-mark{display:grid}
   #loginPanel #loginButton,#loginPanel .recovery-primary{min-height:48px}
 }
+
+/* Acceso aprobado: paisaje andino y formulario compacto. */
+body.approved-access:has(#loginPanel:not([hidden])){font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#122e49;background:#edf3f7;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+body.approved-access:has(#loginPanel:not([hidden])) > header{display:none}
+body.approved-access:has(#loginPanel:not([hidden])) main{flex:none;width:min(964px,100%);max-width:none;padding:20px 22px 0;margin:0 auto}
+body.approved-access:has(#loginPanel:not([hidden])) .member-nav{margin:0 auto 12px;min-height:24px;width:min(920px,100%);font-size:14px}
+body.approved-access:has(#loginPanel:not([hidden])) .member-nav a{color:#365e7e;padding:5px 0;font-weight:500}
+body.approved-access #loginPanel{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);align-items:stretch;gap:0;width:100%;max-width:920px;min-height:0;padding:0;margin:0 auto;overflow:hidden;border-radius:24px;border:0;background:white;box-shadow:0 22px 60px -26px #16365350,0 0 0 1px #1739510d}
+body.approved-access #loginPanel .login-art{position:relative;isolation:isolate;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:0;align-items:flex-start;padding:38px;background:linear-gradient(160deg,#102c4a,#174c69 60%,#79bbc2);overflow:hidden;color:white}
+body.approved-access #loginPanel .login-art::after,body.approved-access #loginPanel .art-caption::before{display:none}
+body.approved-access #loginPanel .login-brand-link{display:block;position:relative;z-index:1}
+body.approved-access #loginPanel .login-art .login-brand{display:block;width:150px;max-width:100%;height:auto;margin:0;filter:none}
+body.approved-access #loginPanel .art-caption{padding:0;margin:42px 0 0}
+body.approved-access #loginPanel .art-caption h1{font-size:37px;line-height:1.1;font-weight:700;letter-spacing:-.045em;margin:0 0 15px;color:white}
+body.approved-access #loginPanel .art-caption strong{color:#ffcf50}
+body.approved-access #loginPanel .art-caption p{font-size:15px;line-height:1.5;color:#e0f0fa;max-width:285px;margin:0 0 186px}
+body.approved-access #loginLandscape{position:absolute;bottom:0;left:0;width:100%;height:220px;z-index:-1;pointer-events:none}
+body.approved-access #loginPanel .login-card{align-self:center;padding:36px clamp(28px,5vw,62px);gap:0;min-width:0;min-height:0;background:white;border:0;box-shadow:none;border-radius:0;display:flex;flex-direction:column;justify-content:center}
+body.approved-access #loginPanel .login-kicker{display:block;font-weight:700;letter-spacing:.13em;color:#226561;font-size:11px;margin-bottom:12px}
+body.approved-access #loginPanel .login-card h2{font-size:30px;letter-spacing:-.045em;line-height:1.1;margin:0 0 2px;color:#122e49}
+body.approved-access #loginPanel .login-card label{display:block;margin:16px 0 6px;font-size:14px;font-weight:600;color:#122e49}
+body.approved-access #loginPanel .credential-field{margin:0;border:1px solid #bacbd9;border-radius:10px;min-height:48px;background:white;box-shadow:none;position:relative}
+body.approved-access #loginPanel .credential-icon{display:none}
+body.approved-access #loginPanel .credential-field input{margin:0;padding:0 14px;height:46px;min-height:46px;font-size:16px;line-height:1.5;background:transparent;outline:0;box-shadow:none;border:none;color:#122e49}
+body.approved-access #loginPanel .credential-field:focus-within{outline:3px solid #377eab;outline-offset:2px}
+body.approved-access #loginPanel .password #showPassword{align-self:stretch;min-height:44px;flex:0 0 76px;width:76px;border:0;background:transparent;border-radius:9px;font-weight:650;color:#245782;padding:0 10px;font-size:14px;box-shadow:none}
+body.approved-access #loginPanel .password #showPassword svg{display:none}
+body.approved-access #loginPanel .password #showPassword::before{content:"Mostrar"}
+body.approved-access #loginPanel .password #showPassword[aria-pressed=true]::before{content:"Ocultar"}
+body.approved-access #loginPanel #loginButton,body.approved-access #loginPanel .recovery-primary{width:100%;min-height:48px;margin:16px 0 0;padding:0 19px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:#ffca39;color:#112f4c;font-size:16px;font-weight:650;box-shadow:none}
+body.approved-access #loginPanel #loginButton:hover,body.approved-access #loginPanel .recovery-primary:hover{background:#ffd55b}
+body.approved-access #loginPanel .text-action{font-size:14px;min-height:42px;margin:8px 0 0;padding:0;border:0;background:transparent;box-shadow:none;color:#245782;font-weight:650}
+body.approved-access #loginPanel .text-action:hover{text-decoration:underline}
+body.approved-access #loginPanel #forgotPassword{order:0}
+body.approved-access #loginPanel .login-card>p.small:not(.login-help){font-size:15px;color:#50647a;margin:12px 0 4px;line-height:1.5}
+body.approved-access #loginPanel .login-card .login-help,body.approved-access #loginPanel .login-card>p.login-help{border-top:1px solid #e0e8ee;padding:14px 0 0;margin:14px 0 0;font-size:13px;color:#50647a}
+body.approved-access #loginPanel label.recovery-show{display:flex;gap:8px;align-items:center}
+body.approved-access #loginPanel label.recovery-show input{width:18px;height:18px;min-height:0}
+body.approved-access #loginPanel #recoveryNotice:empty{display:none}
+body.approved-access:has(#loginPanel:not([hidden])) #status:empty{margin:0;display:none}
+body.approved-access:has(#loginPanel:not([hidden])) #status:not(:empty){max-width:920px;margin:10px auto 0;padding:12px;font-size:14px}
+body.approved-access:has(#loginPanel:not([hidden])) footer{font-size:12px;padding:16px 14px;color:#526879}
+@media(min-width:701px) and (max-height:730px){body.approved-access #loginPanel .login-art{padding:30px}body.approved-access #loginPanel .art-caption{margin-top:26px}body.approved-access #loginPanel .art-caption p{margin-bottom:148px}body.approved-access #loginLandscape{height:180px}body.approved-access #loginPanel .login-card{padding-block:25px}}
+@media(max-width:700px){body.approved-access:has(#loginPanel:not([hidden])) main{width:min(478px,100%);padding:14px 14px 0}body.approved-access #loginPanel{grid-template-columns:minmax(0,1fr);max-width:450px;border-radius:18px}body.approved-access #loginPanel .login-art{display:flex;padding:20px 24px;min-height:86px}body.approved-access #loginPanel .art-caption{display:none}body.approved-access #loginPanel .login-art .login-brand{width:125px;margin:0}body.approved-access #loginLandscape{height:135px;width:55%;left:auto;right:0;mask-image:linear-gradient(90deg,transparent,black 35%)}body.approved-access #loginPanel .login-card{padding:26px 23px}body.approved-access #loginPanel .login-card h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){body.approved-access #loginPanel *{animation:none!important;transition:none!important}}
