@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-25T10:30:36Z",
+  "actualizado": "2026-12-27T14:36:51Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -896,7 +896,7 @@
       "categoria": "Educación",
       "ingles": "Literature",
       "aliases": [],
-      "definicionIngles": "List of books and sources you used to do a project or research."
+      "definicionIngles": "List of books and sources you used to do a paper or research."
     },
     {
       "fuente": "diccionario",
@@ -1784,7 +1784,7 @@
       "categoria": "Trabajo",
       "ingles": "Contract",
       "aliases": [],
-      "definicionIngles": "A contract is a legal agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be in writing in a signed document or made verbally, and it is legally binding to protect all parties involved.\n\nExample: I signed my employment contract for one year."
+      "definicionIngles": "A contract is a legally binding agreement between two or more people or companies in which they commit to fulfilling certain rules, obligations, and rights regarding a specific matter.\n\nThis agreement can be formalized in a signed document or made verbally, and it is legally valid to protect all parties involved.\n\nExample: I signed my employment contract for one year."
     },
     {
       "fuente": "diccionario",
@@ -2096,7 +2096,7 @@
       "categoria": "Trabajo",
       "ingles": "Resume",
       "aliases": [],
-      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills and achievements with the main objective of applying for a job or an academic opportunity."
+      "definicionIngles": "A curriculum vitae (also known as a resume or CV) is a summary document in which a person presents their professional career, academic background, skills, and achievements with the main objective of applying for a job or academic opportunity."
     },
     {
       "fuente": "diccionario",
@@ -6472,7 +6472,7 @@
       "categoria": "Política",
       "ingles": "Judicial Branch",
       "aliases": [],
-      "definicionIngles": "State institution in charge of administering justice."
+      "definicionIngles": "State institution responsible for administering justice."
     },
     {
       "fuente": "diccionario",
@@ -6768,7 +6768,7 @@
       "categoria": "Economía",
       "ingles": "Tip",
       "aliases": [],
-      "definicionIngles": "Additional money that a person voluntarily gives as a thank you for a service."
+      "definicionIngles": "Additional money that a person voluntarily gives as thanks for a service."
     },
     {
       "fuente": "diccionario",
@@ -8208,7 +8208,7 @@
       "categoria": "Psicología",
       "ingles": "Obsessive-compulsive disorder",
       "aliases": [],
-      "definicionIngles": "Disorder with time-consuming or life-threatening obsessions and compulsions."
+      "definicionIngles": "Disorder with obsessions and compulsions that consume time or affect daily life."
     },
     {
       "fuente": "diccionario",
