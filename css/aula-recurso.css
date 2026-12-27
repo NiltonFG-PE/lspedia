@@ -16,3 +16,6 @@ html body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-icono img {
 html body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-texto { color: #173f65; }
 html body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-ola { background: linear-gradient(145deg,#60a6c9,#204d7a); }
 html[data-lsp-tema="dark"] body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-texto { color: #9cd3f5; }
+
+html body #herramientasMenuMovil a.herr-movil-btn-aula,
+html body #herramientasMenuMovil a.herr-movil-btn-aula span { text-decoration: none !important; }
