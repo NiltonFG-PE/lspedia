@@ -256,7 +256,7 @@ function lspMiembrosUsuarioCrear(datos) {
   lspMiembrosAuth_(datos);
   const email=lspMiembrosTexto_(datos.email).toLowerCase(),password=datos.password;
   if(email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Escribe un correo válido.');
-  if(typeof password!=='string' || password.length<12 || password.length>128)throw new Error('Usa una contraseña inicial de 12 a 128 caracteres.');
+  if(typeof password!=='string' || password.length<6 || password.length>128)throw new Error('Usa una contraseña inicial de 6 a 128 caracteres.');
   const username=lspMiembrosTexto_(datos.username);
   if(username.length>80 || /[\u0000-\u001f\u007f]/.test(username))throw new Error('Nombre de usuario inválido (máximo 80 caracteres).');
   const expiry=datos.months?lspMiembrosPlazo_(datos.months):datos.expiry?new Date(Date.parse(lspMiembrosFecha_(datos.expiry))+86400000).toISOString():null;
