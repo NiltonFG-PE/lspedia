@@ -197,3 +197,40 @@ function lspUsuariosEliminar(datos){
     return {ok:true,mensaje:'Usuario eliminado de forma definitiva, junto con sus inscripciones y progreso.'};
   }finally{lock.releaseLock();}
 }
+
+/** Cambios de contraseña y cierre de sesiones: únicamente desde el panel propietario. */
+function lspUsuariosConfirmarCorreo_(datos,u){
+  if(lspMiembrosTexto_(datos.confirmEmail).toLowerCase()!==String(u.email||'').toLowerCase())throw new Error('Escribe el correo de la cuenta para confirmar.');
+}
+function lspUsuariosCerrarSesiones_(u,m){
+  if(!m)return false;
+  const rows=lspMiembrosApi_('lsp_members?user_id=eq.'+u.id+'&role=eq.'+m.role+'&status=eq.'+m.status,'patch',{session_revoked_at:new Date().toISOString()},'return=representation');
+  if(!rows||rows.length!==1||!rows[0].session_revoked_at)throw new Error('No se pudo verificar el cierre de sesiones. Actualiza la lista.');
+  return true;
+}
+function lspUsuariosCerrarSesiones(datos){
+  lspUsuariosOwner_(datos);
+  const lock=LockService.getScriptLock();if(!lock.tryLock(30000))throw new Error('Panel ocupado.');
+  try{
+    const {u,m}=lspUsuariosLeer_(datos);
+    lspUsuariosConfirmarCorreo_(datos,u);
+    if(!m)throw new Error('La cuenta aún no tiene perfil de acceso.');
+    lspUsuariosCerrarSesiones_(u,m);
+    return {ok:true,mensaje:'Sesiones de LSPedia cerradas. El usuario debe volver a ingresar. Su acceso, rol y progreso se conservan.'};
+  }finally{lock.releaseLock();}
+}
+function lspUsuariosCambiarPassword(datos){
+  lspUsuariosOwner_(datos);
+  const password=datos.password;
+  if(typeof password!=='string'||password.length<12||password.length>128||password!==datos.confirmPassword)throw new Error('Usa una contraseña de 12 a 128 caracteres y repítela exactamente.');
+  const lock=LockService.getScriptLock();if(!lock.tryLock(30000))throw new Error('Panel ocupado.');
+  try{
+    const {u,m}=lspUsuariosLeer_(datos);
+    lspUsuariosConfirmarCorreo_(datos,u);
+    // La contraseña se envía directamente a la API de Auth; nunca se lee, registra ni devuelve.
+    const saved=lspMiembrosRequest_('/auth/v1/admin/users/'+u.id,'put',{password:password});
+    if(!saved||saved.id!==u.id)throw new Error('No se pudo verificar el cambio de contraseña.');
+    try{lspUsuariosCerrarSesiones_(u,m);}catch(e){return {ok:true,mensaje:'Contraseña reemplazada. No se pudo verificar el cierre de sesiones; usa Cerrar sesiones nuevamente.'};}
+    return {ok:true,mensaje:'Contraseña reemplazada. La anterior ya no permite entrar. Los accesos, rol y progreso se conservan; entrega la nueva contraseña en privado.'};
+  }finally{lock.releaseLock();}
+}
