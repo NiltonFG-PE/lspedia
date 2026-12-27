@@ -17,8 +17,9 @@ begin
  if new_plan is null or new_plan not in ('grabado','asesorias') or new_active is null then
    raise exception 'Modalidad o estado inválido';
  end if;
- -- El candado del perfil serializa operaciones del publicador para una cuenta.
- select * into member_row from public.lsp_members where user_id=target_user for update;
+ -- Serializa operaciones del publicador sin ampliar permisos de la tabla existente.
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(target_user::text,0));
+ select * into member_row from public.lsp_members where user_id=target_user;
  if not found or member_row.role <> 'member' then raise exception 'Cuenta de miembro no válida'; end if;
  if new_active and (member_row.status <> 'active' or (member_row.expires_at is not null and member_row.expires_at <= now())) then
    raise exception 'Activa primero el acceso general del miembro';
