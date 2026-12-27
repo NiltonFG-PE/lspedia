@@ -16,6 +16,26 @@ function scheduleAccessExpiry() {
   accessTimer = setTimeout(scheduleAccessExpiry, Math.min(remaining, 2147483647));
 }
 let recoverySession = null, recovering = false, recoverySentAt = 0;
+const recoveryHistoryKey = 'lspediaRecoveryEmail';
+function isRecoveryHistory() { return history.state?.[recoveryHistoryKey] === true; }
+function clearRecoveryHistory() {
+  if (isRecoveryHistory()) { const next = {...history.state}; delete next[recoveryHistoryKey]; history.replaceState(next, '', location.href); }
+}
+function returnToLogin() {
+  status();
+  if (isRecoveryHistory()) history.back();
+  else { if (recovering) lock(); else recoveryScreen('login'); $('email').focus(); }
+}
+function returnToPreviousPage(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || session) return;
+  if (!$('recoveryForm').hidden || !$('newPasswordForm').hidden) { event.preventDefault(); returnToLogin(); return; }
+  // A same-origin referrer outside the members area means we came from LSPedia.
+  // Direct entries and external recovery links still have a working normal link.
+  try {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && !from.pathname.startsWith('/miembros') && history.length > 1) { event.preventDefault(); history.back(); }
+  } catch (_) {}
+}
 let favorites = new Set(), recent = [], activeVideo = null;
 const specialViews = new Set(['@favorites','@recent']);
 const incomingId = new URLSearchParams(location.search).get('ficha');
@@ -54,7 +74,7 @@ function status(message = '') { $('status').textContent = message; }
 function clearPlayer() { activeVideo = null; $('embed').replaceChildren(); if ($('player').open) $('player').close(); }
 function lock(message = '') {
   clearTimeout(accessTimer); accessTimer = null;
-  recoverySession = null; recovering = false; $('recoveryForm').hidden = true; $('newPasswordForm').hidden = true; $('loginForm').hidden = false; $('newPasswordForm').reset();
+  clearRecoveryHistory(); recoverySession = null; recovering = false; $('recoveryForm').hidden = true; $('newPasswordForm').hidden = true; $('loginForm').hidden = false; $('newPasswordForm').reset();
   favorites=new Set(); recent=[]; sectionState.clear(); generation++; session = null; profile = null; content = []; categories = []; selected = '';
   try { sessionStorage.removeItem(key); } catch (_) {}
   clearPlayer(); if ($('shareDialog').open) $('shareDialog').close(); $('shareUrl').value=''; if ($('contributionDialog').open) $('contributionDialog').close(); $('library').hidden = true; $('admin').hidden = true; $('logout').hidden = true; $('loginPanel').hidden = false;
@@ -146,7 +166,9 @@ function showLibraryHome() {
   history.replaceState(null,'','#biblioteca'); renderCategories(); renderNavigation();
 }
 $('memberBack').addEventListener('click', () => { if (!$('admin').hidden) { $('adminClose').click(); renderNavigation(); } else showLibraryHome(); });
-window.addEventListener('popstate', () => { if (!session) return; const id = location.hash.startsWith('#seccion=') ? decodeURIComponent(location.hash.slice(9)) : ''; if (specialViews.has(id) || categories.some(c=>c.id===id)) openSection(id,false); else showLibraryHome(); });
+$('exitMembers').addEventListener('click', returnToPreviousPage);
+$('brandBack').addEventListener('click', returnToPreviousPage);
+window.addEventListener('popstate', () => { if (!session) { if (recovering) lock(); status(); if (isRecoveryHistory()) { recoveryScreen('email'); $('recoveryEmail').focus(); } else { recoveryScreen('login'); $('email').focus(); } return; } const id = location.hash.startsWith('#seccion=') ? decodeURIComponent(location.hash.slice(9)) : ''; if (specialViews.has(id) || categories.some(c=>c.id===id)) openSection(id,false); else showLibraryHome(); });
 function sectionIcon(title) {
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true');
   const paths=title.includes('(IS)') || title.includes('(ASL)') ? ['M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38Z','M5 24h38M24 5c-10 10-10 28 0 38M24 5c10 10 10 28 0 38M9 13h30M9 35h30'] : title==='Tutoriales' ? ['M10 7h28a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z','m20 16 12 8-12 8Z'] : ['m3 17 21-10 21 10-21 10Z','M12 23v11c8 6 16 6 24 0V23M45 18v16'];
@@ -247,7 +269,7 @@ async function loadUsers() {
 }
 $('loginForm').addEventListener('submit', e => { e.preventDefault(); run($('loginButton'), async () => {
   const data = await request('/auth/v1/token?grant_type=password', {method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})}, false);
-  $('password').value = ''; generation++; session = {access_token:data.access_token,expires_at:Date.now() + data.expires_in * 1000,user:{id:data.user.id}};
+  clearRecoveryHistory(); $('password').value = ''; generation++; session = {access_token:data.access_token,expires_at:Date.now() + data.expires_in * 1000,user:{id:data.user.id}};
   readPersonal();
   try { sessionStorage.setItem(key, JSON.stringify(session)); } catch (_) {}
   try { await loadLibrary(); } catch (error) { lock(error.message); }
@@ -258,10 +280,12 @@ function recoveryScreen(mode) {
   $('newPasswordForm').hidden = mode !== 'password';
 }
 $('forgotPassword').addEventListener('click', () => {
-  status(); $('recoveryEmail').value = $('email').value.trim(); recoveryScreen('email'); $('recoveryEmail').focus();
+  status(); $('password').value = ''; $('recoveryEmail').value = $('email').value.trim(); $('recoveryNotice').textContent = '';
+  if (!isRecoveryHistory()) history.pushState({[recoveryHistoryKey]:true}, '', location.href);
+  recoveryScreen('email'); $('recoveryEmail').focus();
 });
-$('cancelRecovery').addEventListener('click', () => { status(); recoveryScreen('login'); $('email').focus(); });
-$('cancelNewPassword').addEventListener('click', () => { lock(); $('email').focus(); });
+$('cancelRecovery').addEventListener('click', returnToLogin);
+$('cancelNewPassword').addEventListener('click', returnToLogin);
 $('recoveryForm').addEventListener('submit', e => { e.preventDefault(); run($('sendRecovery'), async () => {
   if (Date.now() - recoverySentAt < 60000) throw new Error('Espera un minuto antes de pedir otro enlace.');
   await request('/auth/v1/recover?redirect_to=' + encodeURIComponent('https://lspedia.site/miembros/?recuperar=1'), {
@@ -276,7 +300,7 @@ $('showNewPassword').addEventListener('change', () => {
 $('newPasswordForm').addEventListener('submit', e => { e.preventDefault(); run($('savePassword'), async () => {
   if (!recoverySession || recoverySession.expires_at <= Date.now()) { lock('El enlace venció. Solicita otro.'); return; }
   const password = $('newPassword').value;
-  if (password.length < 12 || password.length > 128) throw new Error('Usa de 12 a 128 caracteres.');
+  if (password.length < 6 || password.length > 128) throw new Error('Usa de 6 a 128 caracteres.');
   if (password !== $('confirmPassword').value) throw new Error('Las contraseñas no coinciden.');
   const token = recoverySession.access_token;
   await request('/auth/v1/user', {method:'PUT',headers:{Authorization:'Bearer '+token},body:JSON.stringify({password})}, false);
@@ -346,7 +370,8 @@ if (!ready) {
 } else {
   receiveRecovery().then(handled => { if (handled) return;
   try { const saved = JSON.parse(sessionStorage.getItem(key) || 'null'); if (saved?.access_token && saved?.user?.id && saved.expires_at > Date.now()) session = saved; } catch (_) {}
-  if (session) {readPersonal();loadLibrary().catch(error => lock(error.message));}
+  if (session) {clearRecoveryHistory();readPersonal();loadLibrary().catch(error => lock(error.message));}
+  else if (isRecoveryHistory()) recoveryScreen('email');
   });
   setInterval(() => { if (!document.hidden && session && !recovering) { const previous=profile&&JSON.stringify([profile.role,profile.allowed_sections,profile.expires_at]); membership().then(ok=>{if(ok&&previous!==JSON.stringify([profile.role,profile.allowed_sections,profile.expires_at]))return loadLibrary()}).catch(error=>lock(error.message)); } }, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && session && !recovering) loadLibrary().catch(error => lock(error.message)); });
