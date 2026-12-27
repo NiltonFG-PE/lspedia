@@ -141,3 +141,33 @@ body{background:#f3f6fa}
   .adminlayout{gap:12px}.formgrid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.progress div{transition:none}}
+
+/* Lectura y navegación del aula */
+.top{padding-inline:clamp(12px,2.4vw,48px);gap:14px}
+.top .nav.active{background:#ffffff0c;border-bottom-color:#ffd34e}
+.lessonlayout .sidebar,#moduleList{scrollbar-width:thin;scrollbar-color:#95aec2 transparent}
+#moduleList{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#moduleList::-webkit-scrollbar{width:8px}
+#moduleList::-webkit-scrollbar-thumb{background:#95aec2;border:2px solid white;border-radius:12px}
+.lessonlayout .coursehead{flex:none;background:#eff6fa}
+.lessonlayout .modulehead.active{background:#fff6d9}
+.lessonlayout .mod.active{background:#eaf4f6;box-shadow:inset 3px 0 #227374}
+.lessonlayout .mod:hover,.lessonlayout .modulehead:hover{background:#edf4f9}
+.lessonlayout .progress div,.coursebody .progress div{background:#14766f}
+.lessonlayout #lessonDesc:empty,.playerstatus:has(#playerStatus:empty){display:none}
+@media(min-width:921px){
+ .lessonlayout{width:100%;max-width:1700px;grid-template-columns:minmax(0,1fr) clamp(300px,26vw,410px);gap:clamp(16px,1.6vw,30px);padding:14px 2.4vw 32px}
+ .lessonlayout .sidebar{overflow:hidden;top:76px;max-height:calc(100dvh - 92px)}
+ .lessonlayout .titleline{margin-bottom:10px}
+ .lessonlayout .titleline>div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 12px}
+ .lessonlayout .titleline h1{grid-column:1/-1;grid-row:2;font-size:25px}
+ .lessonlayout .titleline .eyebrow{margin:0}
+ .lessonlayout .titleline .sub{margin:0}
+ #catalogView{max-width:1520px;padding-inline:3vw}
+ #catalogView .coursecard:only-child{display:grid;grid-template-columns:45% 1fr;max-width:none;grid-column:1/-1}
+ #catalogView .coursecard:only-child .cover{border-bottom:0;border-right:4px solid #edc853;padding:34px;justify-content:center}
+ #catalogView .coursecard:only-child .cover h2{font-size:clamp(24px,2vw,34px)}
+ #catalogView .coursecard:only-child .coursebody{padding:24px 30px}
+}
+@media(max-width:920px){.lessonlayout{max-width:none}.top{gap:6px;flex-wrap:wrap;height:auto}.top .nav{padding-inline:9px;min-height:44px}.top nav{flex-wrap:wrap}.top .brand img{width:88px}}
+@media(max-width:540px){.top nav{order:3;flex:1 0 100%;justify-content:center}.top .nav{flex:1;padding:7px 4px}.top{padding-bottom:0}.lessonlayout .modulehead{min-height:48px}}
