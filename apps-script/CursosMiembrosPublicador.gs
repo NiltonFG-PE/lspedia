@@ -222,7 +222,7 @@ function lspUsuariosCerrarSesiones(datos){
 function lspUsuariosCambiarPassword(datos){
   lspUsuariosOwner_(datos);
   const password=datos.password;
-  if(typeof password!=='string'||password.length<12||password.length>128||password!==datos.confirmPassword)throw new Error('Usa una contraseña de 12 a 128 caracteres y repítela exactamente.');
+  if(typeof password!=='string'||password.length<6||password.length>128||password!==datos.confirmPassword)throw new Error('Usa una contraseña de 6 a 128 caracteres y repítela exactamente.');
   const lock=LockService.getScriptLock();if(!lock.tryLock(30000))throw new Error('Panel ocupado.');
   try{
     const {u,m}=lspUsuariosLeer_(datos);
