@@ -6,6 +6,7 @@ const config = window.LSPEDIA_MIEMBROS || {};
 const ready = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.supabaseUrl || '') && Boolean(config.publishableKey);
 const base = (config.supabaseUrl || '').replace(/\/$/, '');
 const key = 'lspedia_members_session_v1';
+let sessionSync=null; try { if(typeof BroadcastChannel!=='undefined')sessionSync=new BroadcastChannel(key); } catch (_) {}
 let session = null, profile = null, categories = [], content = [], selected = '', generation = 0;
 let accessTimer = null;
 function scheduleAccessExpiry() {
@@ -74,6 +75,8 @@ async function request(path, options = {}, authenticated = true) {
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     if (authenticated && response.status === 401) lock('Tu sesión terminó. Vuelve a ingresar.');
+    if(response.status===429) throw new Error('Demasiados intentos. Espera unos minutos antes de volver a intentar.');
+    if(response.status>=500) throw new Error('El servicio de acceso no está disponible temporalmente. Inténtalo nuevamente en unos minutos.');
     throw new Error(path.startsWith('/auth/v1/token') ? 'No se pudo ingresar. Revisa tu correo y contraseña.' : 'No se pudo completar la operación. Comprueba tu acceso e inténtalo nuevamente.');
   }
   return data;
@@ -244,7 +247,7 @@ async function loadUsers() {
     })); $('users').append(row);
   }
 }
-$('loginForm').addEventListener('submit', e => { e.preventDefault(); run($('loginButton'), async () => {
+$('loginForm').addEventListener('submit', e => { e.preventDefault(); if($('loginButton').disabled)return; run($('loginButton'), async () => {
   const data = await request('/auth/v1/token?grant_type=password', {method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})}, false);
   $('password').value = ''; generation++; session = {access_token:data.access_token,expires_at:Date.now() + data.expires_in * 1000,user:{id:data.user.id}};
   readPersonal();
@@ -275,7 +278,7 @@ $('showNewPassword').addEventListener('change', () => {
 $('newPasswordForm').addEventListener('submit', e => { e.preventDefault(); run($('savePassword'), async () => {
   if (!recoverySession || recoverySession.expires_at <= Date.now()) { lock('El enlace venció. Solicita otro.'); return; }
   const password = $('newPassword').value;
-  if (password.length < 8) throw new Error('Usa al menos 8 caracteres.');
+  if (password.length < 12) throw new Error('Usa al menos 12 caracteres.');
   if (password !== $('confirmPassword').value) throw new Error('Las contraseñas no coinciden.');
   const token = recoverySession.access_token;
   await request('/auth/v1/user', {method:'PUT',headers:{Authorization:'Bearer '+token},body:JSON.stringify({password})}, false);
@@ -305,7 +308,8 @@ async function receiveRecovery() {
   return true;
 }
 $('showPassword').addEventListener('click', () => { const show = $('password').type === 'password'; $('password').type = show ? 'text' : 'password'; $('showPassword').setAttribute('aria-label',show ? 'Ocultar contraseña' : 'Mostrar contraseña'); $('showPassword').title = show ? 'Ocultar contraseña' : 'Mostrar contraseña'; $('showPassword').setAttribute('aria-pressed',String(show)); });
-$('logout').addEventListener('click', async () => { const token = session?.access_token; lock(); if (token) await fetch(base + '/auth/v1/logout', {method:'POST',headers:{apikey:config.publishableKey,Authorization:'Bearer ' + token},cache:'no-store'}).catch(() => {}); });
+sessionSync?.addEventListener('message', ({data})=>{if(data?.type==='logout'&&session?.user?.id===data.userId)lock('Cerraste tu sesión en otra pestaña.');});
+$('logout').addEventListener('click', async () => { const token = session?.access_token,userId=session?.user?.id; if(userId)sessionSync?.postMessage({type:'logout',userId}); lock(); if (token) await fetch(base + '/auth/v1/logout', {method:'POST',headers:{apikey:config.publishableKey,Authorization:'Bearer ' + token},cache:'no-store'}).catch(() => {}); });
 $('openFavorites').addEventListener('click',()=>openSection('@favorites'));
 $('openRecent').addEventListener('click',()=>openSection('@recent'));
 $('playerFavorite').addEventListener('click',()=>{if(activeVideo)toggleFavorite(activeVideo);});
