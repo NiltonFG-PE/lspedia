@@ -24,3 +24,50 @@ body{background:radial-gradient(ellipse at 15% 0%,#eaf0f9 0,transparent 48%),#f6
 
 
 .member-quick .courses-link{display:inline-flex;align-items:center;padding:.65rem 1rem;border:1px solid #c7d2df;background:#fff;color:#153653;border-radius:8px;font-weight:650;text-decoration:none}.member-quick .courses-link:hover{background:#fff5ca}
+
+/* Acceso compacto: no altera la biblioteca ni las zonas privadas. */
+body:has(#loginPanel:not([hidden])){min-height:100dvh;background:#f1f5fa}
+body:has(#loginPanel:not([hidden])) header{min-height:64px;padding:10px max(18px,calc((100vw - 1020px)/2));gap:14px;border-bottom:2px solid #edc54a}
+body:has(#loginPanel:not([hidden])) header img{width:112px;height:auto;max-height:46px}
+body:has(#loginPanel:not([hidden])) main{max-width:970px;padding:16px 18px 20px}
+body:has(#loginPanel:not([hidden])) .member-nav{min-height:30px;margin:0 0 14px}
+#loginPanel{max-width:870px;margin:0 auto 16px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:0;gap:0;border-radius:21px;border:1px solid #dce5f0;box-shadow:0 14px 40px #19395a14;animation:none}
+#loginPanel .login-art{min-height:0;padding:34px 30px;background:radial-gradient(ellipse at 20% 0,#2b5379 0,#153655 55%,#112c47 100%);display:flex;justify-content:center;align-items:flex-start;gap:22px}
+#loginPanel .login-art::after{background-size:36px 36px;opacity:.6}
+#loginPanel .login-art .login-brand{width:min(155px,80%);height:auto;display:block;margin-bottom:8px}
+#loginPanel .login-art .art-caption{padding:0;margin:0}
+#loginPanel .art-caption h1{font-size:clamp(25px,3vw,32px);line-height:1.2;letter-spacing:-.035em;margin:0 0 12px}
+#loginPanel .art-caption p{color:#d9e6f2;font-size:14px;line-height:1.6;margin:0}
+#loginPanel .art-caption::before{content:'';width:36px;height:3px;background:#f4cb51;border-radius:8px;display:block;margin-bottom:18px}
+#loginPanel .login-card{padding:30px 34px;justify-content:center;min-width:0;gap:0}
+#loginPanel .login-mark{width:38px;height:38px;border-radius:10px;margin:0 0 9px}
+#loginPanel .login-mark svg{width:20px;height:20px}
+#loginPanel .login-card h2{font-size:27px;line-height:1.22;margin:0 0 13px;letter-spacing:-.65px}
+#loginPanel .login-card label{font-size:13px;margin:10px 0 3px;color:#314963;font-weight:600}
+#loginPanel .credential-field{min-height:46px;margin:4px 0 1px;border-radius:10px}
+#loginPanel .credential-icon{flex-basis:35px;margin-left:4px}
+#loginPanel .credential-icon svg{width:20px;height:20px}
+#loginPanel .credential-field input{font-size:14px;padding:12px 6px 12px 0}
+#loginPanel .password button{width:40px;flex-basis:40px;padding:8px}
+#loginPanel .password button svg{width:20px;height:20px}
+#loginPanel #loginButton,#loginPanel .recovery-primary{margin-top:16px;padding:11px 15px;min-height:46px;border-radius:10px;font-size:14px}
+#loginPanel #loginButton:hover{transform:none}
+#loginPanel .text-action{font-size:13px;min-height:38px;margin-top:8px;padding:7px 0}
+#loginPanel .login-help{font-size:12px;line-height:1.45;margin:9px 0 0}
+#loginPanel .login-card>.small{margin-top:7px;margin-bottom:6px}
+#loginPanel .login-card .recovery-show{margin-top:10px}
+#loginPanel .recovery-show input{margin:0}
+body:has(#loginPanel:not([hidden])) #status:not(:empty){max-width:870px;margin:8px auto 14px;padding:12px;font-size:13px}
+body:has(#loginPanel:not([hidden])) footer{font-size:11px;padding:12px 16px}
+@media(max-width:620px){
+  body:has(#loginPanel:not([hidden])) header{min-height:60px;padding:10px 14px}
+  body:has(#loginPanel:not([hidden])) main{padding:12px 12px 16px}
+  #loginPanel{grid-template-columns:minmax(0,1fr);max-width:420px;border-radius:17px;margin:0 auto 12px}
+  #loginPanel .login-art{display:none}
+  #loginPanel .login-card{padding:25px 21px}
+  #loginPanel .login-card h2{font-size:25px}
+  #loginPanel .credential-field{min-height:48px}
+  #loginPanel .credential-field input{font-size:16px}
+  #loginPanel .login-mark{display:grid}
+  #loginPanel #loginButton,#loginPanel .recovery-primary{min-height:48px}
+}
