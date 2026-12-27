@@ -112,3 +112,88 @@ function lspCursoEditorUpload(datos) {
   if(!result||typeof result.url!=='string'||!result.url.startsWith('/object/upload/sign/lsp-course-materials/'+path+'?token='))throw new Error('No se pudo preparar la subida privada.');
   return {path:path,url:base+'/storage/v1'+result.url};
 }
+
+/** Gestión sensible: exclusivamente propietario de la hoja en Google Sheets.
+ * El token existente no basta para elevar privilegios o borrar cuentas.
+ */
+function lspUsuariosEsPropietario_(){
+  try {
+    const ss=SpreadsheetApp.getActiveSpreadsheet();
+    const active=String(Session.getActiveUser().getEmail()||'').trim().toLowerCase();
+    const owner=String(ss && ss.getOwner() && ss.getOwner().getEmail()||'').trim().toLowerCase();
+    return !!active && !!owner && active===owner;
+  } catch(e){return false;}
+}
+function lspUsuariosOwner_(datos){
+  lspMiembrosAuth_(datos);
+  if(!lspUsuariosEsPropietario_())throw new Error('Solo el propietario puede editar administradores, cambiar roles o eliminar cuentas. Abre el panel desde Google Sheets con tu cuenta propietaria.');
+  if(!lspMiembrosConfigurado_())throw new Error('Conexión con Supabase pendiente.');
+}
+function lspUsuariosCapacidades(datos){
+  lspMiembrosAuth_(datos);
+  const owner=lspUsuariosEsPropietario_();
+  const n=owner ? lspMiembrosApi_('lsp_members?select=user_id&role=eq.admin&status=eq.active&limit=2','get').length : 0;
+  return {owner:owner,anotherAdmin:n>=2};
+}
+function lspUsuariosLeer_(datos) {
+  lspMiembrosUsuarioId_(datos.user_id);
+  const u=lspMiembrosRequest_('/auth/v1/admin/users/'+datos.user_id,'get');
+  const m=lspMiembrosApi_('lsp_members?select=*&user_id=eq.'+datos.user_id,'get')[0];
+  if(!u||u.id!==datos.user_id)throw new Error('El usuario ya no existe.');
+  if(String(u.email||'')!==String(datos.expectedEmail||'')||(m?m.role:'member')!==datos.expectedRole||(m?m.status:'pending')!==datos.expectedStatus)throw new Error('La cuenta cambió. Actualiza la lista.');
+  return {u:u,m:m};
+}
+function lspUsuariosPerfilSeguro(datos){
+  lspUsuariosOwner_(datos);lspMiembrosUsuarioId_(datos.user_id);
+  const username=lspMiembrosTexto_(datos.username),email=lspMiembrosTexto_(datos.email).toLowerCase();
+  if(!username||username.length>80||/[\u0000-\u001f\u007f]/.test(username))throw new Error('Escribe un nombre válido.');
+  if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Escribe un correo válido.');
+  const lock=LockService.getScriptLock();if(!lock.tryLock(30000))throw new Error('Panel ocupado.');
+  try{
+    const {u}=lspUsuariosLeer_(datos);
+    if(lspMiembrosTexto_((u.user_metadata||{}).username)!==String(datos.expectedUsername||''))throw new Error('El perfil cambió. Actualiza la lista.');
+    const body={user_metadata:Object.assign({},u.user_metadata||{},{username:username})};
+    if(email!==String(u.email||'').toLowerCase()){
+      if(lspMiembrosTexto_(datos.confirmEmail).toLowerCase()!==email)throw new Error('Repite el correo nuevo para confirmarlo.');
+      body.email=email;
+    }
+    const saved=lspMiembrosRequest_('/auth/v1/admin/users/'+u.id,'put',body);
+    if(!saved||saved.id!==u.id||String(saved.email||'').toLowerCase()!==email)throw new Error('No se pudo verificar el cambio. Actualiza la lista.');
+    return {ok:true,mensaje:'Identificación guardada. Se conservaron rol, contraseña y accesos.'};
+  }finally{lock.releaseLock();}
+}
+function lspUsuariosCambiarRol(datos){
+  lspUsuariosOwner_(datos);
+  if(!['member','admin'].includes(datos.newRole)||datos.newRole===datos.expectedRole)throw new Error('Rol inválido.');
+  const lock=LockService.getScriptLock();if(!lock.tryLock(30000))throw new Error('Panel ocupado.');
+  try{
+    const {u,m}=lspUsuariosLeer_(datos);
+    if(!m)throw new Error('Activa primero la cuenta para asignarle un rol.');
+    if(lspMiembrosTexto_(datos.confirmEmail).toLowerCase()!==String(u.email||'').toLowerCase())throw new Error('Escribe el correo de la cuenta para confirmar.');
+    if(datos.newRole==='admin'&&(!u.email_confirmed_at||m.status!=='active'))throw new Error('Solo puedes promover una cuenta activa con correo confirmado.');
+    if(m.role==='admin'&&m.status==='active'&&lspMiembrosApi_('lsp_members?select=user_id&role=eq.admin&status=eq.active&limit=2','get').length<2)throw new Error('No puedes convertir al último administrador en estudiante.');
+    const body={role:datos.newRole};
+    // Al volver a estudiante se aplican sus inscripciones y vencimiento previo,
+    // sin abrir automáticamente la biblioteca privada.
+    if(datos.newRole==='member')body.allowed_sections=[];
+    const saved=lspMiembrosApi_('lsp_members?user_id=eq.'+u.id+'&role=eq.'+m.role+'&status=eq.'+m.status,'patch',body,'return=representation');
+    if(!saved||saved.length!==1||saved[0].role!==datos.newRole)throw new Error('No se pudo verificar el cambio de rol. Actualiza.');
+    return {ok:true,mensaje:datos.newRole==='admin'?'Administrador habilitado. Tiene acceso de gestión en la web.':'Cuenta convertida en estudiante. Solo verá sus cursos autorizados.'};
+  }finally{lock.releaseLock();}
+}
+function lspUsuariosEliminar(datos){
+  lspUsuariosOwner_(datos);
+  if(datos.confirmDelete!==true)throw new Error('Confirma la eliminación definitiva.');
+  const lock=LockService.getScriptLock();if(!lock.tryLock(30000))throw new Error('Panel ocupado.');
+  try{
+    const {u,m}=lspUsuariosLeer_(datos);
+    if(m && m.role==='admin')throw new Error('Primero convierte esta cuenta en estudiante. El último administrador está protegido.');
+    if(lspMiembrosTexto_(datos.confirmEmail).toLowerCase()!==String(u.email||'').toLowerCase())throw new Error('Escribe el correo exacto de la cuenta.');
+    // API oficial de Auth; las claves viven exclusivamente en Script Properties.
+    // Los registros de inscripción y progreso dependientes se borran en la misma transacción por FK.
+    lspMiembrosRequest_('/auth/v1/admin/users/'+u.id,'delete',{should_soft_delete:false});
+    let alive=false;try{const check=lspMiembrosRequest_('/auth/v1/admin/users/'+u.id,'get');alive=!!check&&check.id===u.id;}catch(e){if(!/\(404\)/.test(String(e.message)))throw new Error('La eliminación se solicitó. Actualiza la lista para verificarla.');}
+    if(alive)throw new Error('La cuenta sigue existiendo. Actualiza la lista.');
+    return {ok:true,mensaje:'Usuario eliminado de forma definitiva, junto con sus inscripciones y progreso.'};
+  }finally{lock.releaseLock();}
+}
