@@ -1,0 +1,17 @@
+--- a/apps-script/miembros_publicador.gs
++++ b/apps-script/miembros_publicador.gs
+@@ -264 +264 @@
+-  if(expiry && Number(lspMiembrosApi_('rpc/lsp_member_features','post',{}).version)<2)throw new Error('Primero instala los límites de acceso en Supabase.');
++  if((expiry || datos.courseOnly===true) && Number(lspMiembrosApi_('rpc/lsp_member_features','post',{}).version)<2)throw new Error('Primero instala los límites de acceso en Supabase.');
+@@ -271 +271 @@
+-    if(expiry){
++    if(expiry || datos.courseOnly===true){
+@@ -275,2 +275,3 @@
+-        const saved=lspMiembrosApi_('rpc/lsp_set_member_access','post',{target_user:user.id,new_sections:null,new_expiry:expiry,expected_access:{sections:m.allowed_sections,expires:m.expires_at}});
+-        if(!saved || !saved.ok)throw new Error('No se guardó el vencimiento.');
++        const saved=lspMiembrosApi_('rpc/lsp_set_member_access','post',{target_user:user.id,new_sections:datos.courseOnly===true?[]:null,new_expiry:expiry,expected_access:{sections:m.allowed_sections,expires:m.expires_at}});
++        if(!saved || !saved.ok)throw new Error('No se guardó el acceso.');
++        if(!expiry)return {ok:true,mensaje:'Cuenta creada con acceso solo a cursos, pendiente de activación.'};
+@@ -288 +289 @@
+-  const expiry=datos.months?lspMiembrosPlazo_(datos.months):datos.expiry?new Date(Date.parse(lspMiembrosFecha_(datos.expiry))+86400000).toISOString():null;
++  const expiry=datos.preserveExpiry===true?(datos.expectedAccess && datos.expectedAccess.expires || null):datos.months?lspMiembrosPlazo_(datos.months):datos.expiry?new Date(Date.parse(lspMiembrosFecha_(datos.expiry))+86400000).toISOString():null;
