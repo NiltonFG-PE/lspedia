@@ -26,15 +26,24 @@ function returnToLogin() {
   if (isRecoveryHistory()) history.back();
   else { if (recovering) lock(); else recoveryScreen('login'); $('email').focus(); }
 }
+const returnMarker='lspedia_aula_return_v1';
+function outsideAula(url) {
+  try {const u=new URL(url);return u.origin===location.origin&&!/^\/(?:miembros|aula)(?:\/|$)/.test(u.pathname)}catch(_){return false}
+}
+function insideAula(url) {
+  try {const u=new URL(url);return u.origin===location.origin&&/^\/(?:miembros|aula)(?:\/|$)/.test(u.pathname)}catch(_){return false}
+}
+try {
+  if (outsideAula(document.referrer)&&history.length>1) sessionStorage.setItem(returnMarker,JSON.stringify({length:history.length,from:document.referrer}));
+  else if (!insideAula(document.referrer)) sessionStorage.removeItem(returnMarker);
+} catch(_){}
 function returnToPreviousPage(event) {
-  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || session) return;
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   if (!$('recoveryForm').hidden || !$('newPasswordForm').hidden) { event.preventDefault(); returnToLogin(); return; }
-  // A same-origin referrer outside the members area means we came from LSPedia.
-  // Direct entries and external recovery links still have a working normal link.
-  try {
-    const from = new URL(document.referrer);
-    if (from.origin === location.origin && !from.pathname.startsWith('/miembros') && history.length > 1) { event.preventDefault(); history.back(); }
-  } catch (_) {}
+  let known=outsideAula(document.referrer);
+  try {const marker=JSON.parse(sessionStorage.getItem(returnMarker)||'null');if(insideAula(document.referrer)&&marker?.length===history.length&&outsideAula(marker.from))known=true}catch(_){}
+  if(known&&history.length>1){event.preventDefault();try{sessionStorage.removeItem(returnMarker)}catch(_){};history.back();}
+  // If directly opened or coming from an external site, the normal Recursos link still works.
 }
 let favorites = new Set(), recent = [], activeVideo = null;
 const specialViews = new Set(['@favorites','@recent']);
@@ -82,7 +91,7 @@ function lock(message = '') {
   $('contentForm').reset(); $('contentId').value = ''; $('adminToggle').hidden = true; renderNavigation(); status(message);
 }
 async function request(path, options = {}, authenticated = true) {
-  if (!ready) throw new Error('La zona de miembros todavía no está habilitada.');
+  if (!ready) throw new Error('La aula virtual todavía no está habilitada.');
   const current = generation;
   if (authenticated && (!session || session.expires_at <= Date.now())) { lock('Tu sesión terminó. Vuelve a ingresar.'); throw new Error('Vuelve a ingresar para continuar.'); }
   const headers = { apikey: config.publishableKey, 'Content-Type': 'application/json', ...options.headers };
@@ -125,7 +134,7 @@ async function run(el, action) { el.disabled = true; status(); try { await actio
 async function loadLibrary() {
   const current = generation, adminWasOpen = !$('admin').hidden;
   if (!await membership()) return;
-  if (profile.role !== 'admin' && Array.isArray(profile.allowed_sections) && profile.allowed_sections.length === 0) { location.replace('cursos.html'); return; }
+  if (profile.role !== 'admin' && Array.isArray(profile.allowed_sections) && profile.allowed_sections.length === 0) { location.replace('/aula/cursos/'); return; }
   const [newCategories, newContent] = await Promise.all([
     request('/rest/v1/lsp_member_categories?select=*&order=position.asc,title.asc'),
     request('/rest/v1/lsp_content?select=*&order=created_at.desc')
@@ -152,7 +161,7 @@ function renderNavigation() {
   const internal = Boolean(session && (!$('admin').hidden || selected));
   $('memberBack').hidden = !internal; $('exitMembers').hidden = internal;
   $('exitMembers').textContent = session ? 'Salir a Recursos ↗' : '← Volver a LSPedia';
-  $('memberBack').textContent = !$('admin').hidden ? '← Volver a la biblioteca' : '← Zona de miembros';
+  $('memberBack').textContent = !$('admin').hidden ? '← Volver a la biblioteca' : '← Aula virtual';
   $('openFavorites').setAttribute('aria-pressed',String(selected==='@favorites')); $('openRecent').setAttribute('aria-pressed',String(selected==='@recent'));
   $('sectionPanel').hidden = !selected; $('categories').hidden = Boolean(selected); $('libraryWelcome').hidden = Boolean(selected);
 }
@@ -381,7 +390,7 @@ $('categoryForm').addEventListener('submit', e => { e.preventDefault(); run(e.su
 }); });
 if (!ready) {
   $('forgotPassword').disabled = true; $('sendRecovery').disabled = true; $('loginButton').disabled = true; $('email').disabled = true; $('password').disabled = true;
-  status('La zona de miembros está en preparación. El acceso se habilitará cuando esté lista.');
+  status('La aula virtual está en preparación. El acceso se habilitará cuando esté lista.');
 } else {
   receiveRecovery().then(handled => { if (handled) return;
   try { const saved = JSON.parse(sessionStorage.getItem(key) || 'null'); if (saved?.access_token && saved?.user?.id && saved.expires_at > Date.now()) session = saved; } catch (_) {}
@@ -392,4 +401,5 @@ if (!ready) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && session && !recovering) loadLibrary().catch(error => lock(error.message)); });
 }
 })();
+
 
