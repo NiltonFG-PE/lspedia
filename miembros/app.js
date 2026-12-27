@@ -80,7 +80,7 @@ async function request(path, options = {}, authenticated = true) {
 }
 async function membership() {
   const rows = await request('/rest/v1/lsp_members?select=*&user_id=eq.' + encodeURIComponent(session.user.id));
-  if (!rows?.[0] || (rows[0].status !== 'active' || (rows[0].role !== 'admin' && rows[0].expires_at && Date.parse(rows[0].expires_at) <= Date.now()))) { lock('Tu cuenta aún no tiene acceso o ha sido suspendida. Contacta al administrador de LSPedia.'); return false; }
+  if (!rows?.[0] || (rows[0].status !== 'active' || (rows[0].role !== 'admin' && rows[0].expires_at && Date.parse(rows[0].expires_at) <= Date.now()))) { lock('Tu sesión no está autorizada, tu acceso venció o fue suspendido. Vuelve a ingresar o contacta al administrador de LSPedia.'); return false; }
   profile = rows[0]; scheduleAccessExpiry(); return !!profile;
 }
 function youtubeId(value) {
@@ -276,7 +276,7 @@ $('showNewPassword').addEventListener('change', () => {
 $('newPasswordForm').addEventListener('submit', e => { e.preventDefault(); run($('savePassword'), async () => {
   if (!recoverySession || recoverySession.expires_at <= Date.now()) { lock('El enlace venció. Solicita otro.'); return; }
   const password = $('newPassword').value;
-  if (password.length < 8) throw new Error('Usa al menos 8 caracteres.');
+  if (password.length < 12 || password.length > 128) throw new Error('Usa de 12 a 128 caracteres.');
   if (password !== $('confirmPassword').value) throw new Error('Las contraseñas no coinciden.');
   const token = recoverySession.access_token;
   await request('/auth/v1/user', {method:'PUT',headers:{Authorization:'Bearer '+token},body:JSON.stringify({password})}, false);
@@ -348,7 +348,7 @@ if (!ready) {
   try { const saved = JSON.parse(sessionStorage.getItem(key) || 'null'); if (saved?.access_token && saved?.user?.id && saved.expires_at > Date.now()) session = saved; } catch (_) {}
   if (session) {readPersonal();loadLibrary().catch(error => lock(error.message));}
   });
-  setInterval(() => { if (session && !recovering) membership().catch(error => lock(error.message)); }, 60000);
+  setInterval(() => { if (!document.hidden && session && !recovering) { const previous=profile&&JSON.stringify([profile.role,profile.allowed_sections,profile.expires_at]); membership().then(ok=>{if(ok&&previous!==JSON.stringify([profile.role,profile.allowed_sections,profile.expires_at]))return loadLibrary()}).catch(error=>lock(error.message)); } }, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && session && !recovering) loadLibrary().catch(error => lock(error.message)); });
 }
 })();
