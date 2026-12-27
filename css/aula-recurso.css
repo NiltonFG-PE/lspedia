@@ -1,0 +1,18 @@
+/* Aula virtual: primera tarjeta de Recursos, en la misma cuadrícula que las demás. */
+#herramientasMenuMovilRow > .herramientas-aula { order: -100 !important; grid-column: auto; }
+html body #herramientasMenuMovil .herr-movil-btn-aula {
+    --herr-flecha-color: #163f6a;
+    --herr-glow: rgba(32,91,141,.15);
+    --herr-glow-fuerte: rgba(32,91,141,.25);
+}
+html body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-icono {
+    background: linear-gradient(145deg,#e0eff8,#bcdae9);
+    color: #143c60;
+    overflow: hidden;
+}
+html body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-icono img {
+    width: 87%; height: 87%; object-fit: contain;
+}
+html body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-texto { color: #173f65; }
+html body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-ola { background: linear-gradient(145deg,#60a6c9,#204d7a); }
+html[data-lsp-tema="dark"] body #herramientasMenuMovil .herr-movil-btn-aula .herr-movil-texto { color: #9cd3f5; }
