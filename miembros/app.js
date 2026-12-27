@@ -93,6 +93,7 @@ async function request(path, options = {}, authenticated = true) {
   if (authenticated && current !== generation) throw new Error('La sesión cambió.');
   const data = await response.json().catch(() => null);
   if (!response.ok) {
+    if(path.startsWith('/auth/v1/token') && [400,401,429].includes(response.status)) recordFailure(response.status===429);
     if (authenticated && response.status === 401) lock('Tu sesión terminó. Vuelve a ingresar.');
     throw new Error(path.startsWith('/auth/v1/token') ? 'No se pudo ingresar. Revisa tu correo y contraseña.' : 'No se pudo completar la operación. Comprueba tu acceso e inténtalo nuevamente.');
   }
@@ -267,13 +268,27 @@ async function loadUsers() {
     })); $('users').append(row);
   }
 }
-$('loginForm').addEventListener('submit', e => { e.preventDefault(); run($('loginButton'), async () => {
+const retryKey='lsp-login-retry-v1';
+let retryMemory=[],busyLogin=false;
+function recentFailures(){
+ try{retryMemory=JSON.parse(localStorage.getItem(retryKey)||'[]')}catch{}
+ if(Array.isArray(retryMemory)&&retryMemory.length>=5&&retryMemory.at(-1)>Date.now()-300000)return retryMemory;
+ return Array.isArray(retryMemory)?retryMemory.filter(t=>Number.isFinite(t)&&t>Date.now()-300000):[]
+}
+function saveFailures(times){retryMemory=times;try{localStorage.setItem(retryKey,JSON.stringify(times))}catch{}}
+function retryMessage(times){return 'Demasiados intentos. Vuelve a intentarlo en '+Math.max(1,Math.ceil((times.at(-1)+300000-Date.now())/1000))+' segundos.'}
+function recordFailure(limited){
+ const times=limited?Array(5).fill(Date.now()):[...recentFailures(),Date.now()];
+ saveFailures(times);
+ if(times.length>=5)throw Error(retryMessage(times))
+}
+$('loginForm').addEventListener('submit', e => { e.preventDefault(); if(busyLogin)return; const times=recentFailures(); if(times.length>=5){status(retryMessage(times));return} busyLogin=true; run($('loginButton'), async () => {
   const data = await request('/auth/v1/token?grant_type=password', {method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})}, false);
-  clearRecoveryHistory(); $('password').value = ''; generation++; session = {access_token:data.access_token,expires_at:Date.now() + data.expires_in * 1000,user:{id:data.user.id}};
+  saveFailures([]); clearRecoveryHistory(); $('password').value = ''; generation++; session = {access_token:data.access_token,expires_at:Date.now() + data.expires_in * 1000,user:{id:data.user.id}};
   readPersonal();
   try { sessionStorage.setItem(key, JSON.stringify(session)); } catch (_) {}
   try { await loadLibrary(); } catch (error) { lock(error.message); }
-}); });
+}).finally(()=>{busyLogin=false}); });
 function recoveryScreen(mode) {
   $('loginForm').hidden = mode !== 'login';
   $('recoveryForm').hidden = mode !== 'email';
