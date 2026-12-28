@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-27T14:36:51Z",
+  "actualizado": "2026-12-28T17:48:24Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -1760,7 +1760,7 @@
       "categoria": "Tecnología",
       "ingles": "Password",
       "aliases": [],
-      "definicionIngles": "It's a secret set of letters or numbers used to access an account or device.\n\nExample: I forgot my email password."
+      "definicionIngles": "It's a secret combination of letters or numbers used to access an account or device.\n\nExample: I forgot my email password."
     },
     {
       "fuente": "diccionario",
@@ -6654,7 +6654,7 @@
       "fuente": "diccionario",
       "palabra": "Proceso de amparo",
       "categoria": "Trámites",
-      "ingles": "Amparo process",
+      "ingles": "Amparo proceedings",
       "aliases": [],
       "definicionIngles": "Constitutional process used to protect certain fundamental rights."
     },
@@ -8208,7 +8208,7 @@
       "categoria": "Psicología",
       "ingles": "Obsessive-compulsive disorder",
       "aliases": [],
-      "definicionIngles": "Disorder with obsessions and compulsions that consume time or affect daily life."
+      "definicionIngles": "Disorder with time-consuming or life-threatening obsessions and compulsions."
     },
     {
       "fuente": "diccionario",
@@ -8528,7 +8528,7 @@
       "categoria": "Comunicación",
       "ingles": "Vocabulary",
       "aliases": [],
-      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline, or a specific technical field."
+      "definicionIngles": "A set of words that are part of a particular language, that belong to the use of a linguistic community, or that are used by an individual, a discipline or a specific technical field."
     },
     {
       "fuente": "diccionario",
