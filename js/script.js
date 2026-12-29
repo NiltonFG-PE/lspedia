@@ -4054,9 +4054,11 @@ function mostrarPalabraSimplificada(p, opciones = {}){
            </div>`
         : "";
 
-    const imagenesPalabra = obtenerImagenesDeApoyo(p);
+    // En esta ficha, una imagen genérica de categoría no debe confundirse con el significado de la palabra.
+    const imagenesPalabra = String(p.imagen || "").split(",").map(normalizarUrlImagenSegura).filter(Boolean);
     const bloqueImagen = generarBloqueImagenApoyo(imagenesPalabra, p.palabra);
-    let bloqueVariantes = p.variantes && p.variantes.trim() !== "" ? `<div class="mb-3 p-2 bg-light rounded border"><span class="d-block fw-bold text-secondary mb-1" style="font-size: 10px; letter-spacing: 0.5px;">🔄 CONJUGACIONES O VARIANTES:</span><span class="text-muted small fst-italic">${escaparHtml(p.variantes)}</span></div>` : "";
+    const variantes = String(p.variantes || "").trim();
+    const bloqueVariantes = variantes ? `<p class="vocab-ficha-variantes">(${escaparHtml(variantes)})</p>` : "";
 
     const bloqueDefinicionVocabulario =
         p.definicion && String(p.definicion).trim() !== ""
@@ -4066,34 +4068,36 @@ function mostrarPalabraSimplificada(p, opciones = {}){
     const contenedorDestino = enCategorias ? resultadoCategorias : resultado;
     contenedorDestino.innerHTML = `
     ${enCategorias ? botonAtrasCategorias() : ""}
-    <div class="card shadow-sm mb-4 animate-fade-in" style="border-radius: 15px; border-color: #dceefc;">
-        <div class="card-body p-4">
-            <span class="badge bg-warning text-dark mb-2" style="font-size: 11px;">📚 Vocabulario</span>
-            ${p.categoria ? `<span class="badge bg-primary mb-2 ms-1" style="font-size: 11px;">${escaparHtml(p.categoria.trim())}</span>` : ""}
-            ${p.nivel ? `<span class="badge bg-secondary mb-2 ms-1" style="font-size: 11px;">${escaparHtml(p.nivel)}</span>` : ""}
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-                <h3 class="fw-bold mb-0" style="color: #0d6efd;">${escaparHtml(p.palabra)}</h3>
+    <div class="card shadow-sm mb-4 animate-fade-in vocab-ficha" style="border-radius: 15px; border-color: #dceefc;">
+        <div class="card-body vocab-ficha-cuerpo">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <span class="badge bg-warning text-dark" style="font-size: 11px;">📚 Vocabulario</span>
+                    ${p.categoria ? `<span class="badge bg-primary ms-1" style="font-size: 11px;">${escaparHtml(p.categoria.trim())}</span>` : ""}
+                    ${p.nivel ? `<span class="badge bg-secondary ms-1" style="font-size: 11px;">${escaparHtml(p.nivel)}</span>` : ""}
+                </div>
                 ${generarBotonCompartir()}
             </div>
-            ${bloqueVariantes}
-            <div class="row g-4 justify-content-center align-items-stretch">
-                <div class="col-lg-7 d-flex flex-column">
+            <div class="vocab-ficha-encabezado">
+                <h3 class="vocab-ficha-palabra">${escaparHtml(p.palabra)}</h3>
+                ${bloqueVariantes}
+            </div>
+            <div class="vocab-ficha-medios">
+                <div class="vocab-ficha-video">
                     <span class="text-muted d-block small fw-bold mb-2 uppercase tracking-wider">🤟 Video de la seña:</span>
                     <div class="reproductor-palabra-wrap shadow-sm rounded overflow-hidden border" id="reproductorPalabraWrap">
                         ${bloqueVideo}
                     </div>
                     ${bloqueControlesVideo}
-                    ${idVideo ? invitacionCanalLSPedia() : ""}
                 </div>
-                <div class="col-lg-5 d-flex flex-column justify-content-center gap-3">
-                    <div class="apoyo-panel apoyo-panel-vocabulario">
-                        <span class="apoyo-panel-titulo">📸 Ejemplo</span>
-                        <div class="apoyo-panel-caja">
-                            ${bloqueImagen}
-                        </div>
+                <figure class="apoyo-panel apoyo-panel-vocabulario vocab-ficha-imagen">
+                    <figcaption class="vocab-ficha-etiqueta">${escaparHtml(p.palabra)}</figcaption>
+                    <div class="apoyo-panel-caja">
+                        ${bloqueImagen}
                     </div>
-                </div>
+                </figure>
             </div>
+            ${idVideo ? invitacionCanalLSPedia() : ""}
         </div>
     </div>`;
 
