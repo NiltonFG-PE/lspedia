@@ -3844,7 +3844,8 @@ function mostrarPalabra(p, opciones = {}){
     // mostrar más de un ejemplo por palabra. Con una sola imagen se
     // mantiene el comportamiento de siempre (clic para ampliar, sin
     // flechas); con dos o más se arma un carrusel deslizable.
-    const imagenesPalabra = obtenerImagenesDeApoyo(p);
+    // Solo imágenes propias: una imagen genérica de categoría no representa necesariamente la palabra.
+    const imagenesPalabra = String(p.imagen || "").split(",").map(normalizarUrlImagenSegura).filter(Boolean);
     const bloqueImagen = generarBloqueImagenApoyo(imagenesPalabra, p.palabra);
     const hayVideo = p.video && p.video.trim() !== "";
     const bloqueVideo = hayVideo
@@ -3868,7 +3869,8 @@ function mostrarPalabra(p, opciones = {}){
                 <button type="button" class="btn btn-sm btn-outline-secondary" id="btnPalabraFullscreen" title="Ver en pantalla completa" aria-label="Ver en pantalla completa">⛶</button>
            </div>`
         : "";
-    let bloqueVariantes = p.variantes && p.variantes.trim() !== "" ? `<div class="mb-3 p-2 bg-light rounded border"><span class="d-block fw-bold text-secondary mb-1" style="font-size: 10px; letter-spacing: 0.5px;">🔄 CONJUGACIONES O VARIANTES:</span><span class="text-muted small fst-italic">${escaparHtml(p.variantes)}</span></div>` : "";
+    const variantes = String(p.variantes || "").trim();
+    const bloqueVariantes = variantes ? `<p class="vocab-ficha-variantes">(${escaparHtml(variantes)})</p>` : "";
 
     // Columna "senaSugerida" de la Diccionario: es un ID/URL de YouTube, así que
     // en vez de mostrarla como texto se arma una tercera caja con su propio
@@ -3899,15 +3901,18 @@ function mostrarPalabra(p, opciones = {}){
     const contenedorDestino = enCategorias ? resultadoCategorias : resultado;
     contenedorDestino.innerHTML = `
     ${enCategorias ? botonAtrasCategorias() : ""}
-    <div class="card shadow-sm mb-4 animate-fade-in" style="border-radius: 15px; border-color: #dceefc;">
-        <div class="card-body p-4">
-            <span class="badge bg-primary mb-2" style="font-size: 11px;">${escaparHtml(p.categoria.trim())}</span>
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-                <h3 class="fw-bold mb-0" style="color: #0d6efd;">${escaparHtml(p.palabra)}</h3>
+    <div class="card shadow-sm mb-4 animate-fade-in vocab-ficha dicc-ficha" style="border-radius: 15px; border-color: #dceefc;">
+        <div class="card-body vocab-ficha-cuerpo">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="badge bg-primary" style="font-size: 11px;">${escaparHtml(p.categoria.trim())}</span>
                 <div class="d-flex gap-2 flex-shrink-0 flex-wrap justify-content-end">
                     ${botonCompartir}
                     <button id="btnFavorito" class="btn btn-sm btn-outline-primary py-1 px-3" style="border-radius: 15px; font-size: 12px; font-weight: bold;">${textoBoton}</button>
                 </div>
+            </div>
+            <div class="vocab-ficha-encabezado">
+                <h3 class="vocab-ficha-palabra">${escaparHtml(p.palabra)}</h3>
+                ${bloqueVariantes}
             </div>
             <div class="definicion-colapsable definicion-colapsable-cerrada mb-3" data-definicion-colapsable>
                 <div class="definicion-colapsable-contenido">
@@ -3917,26 +3922,25 @@ function mostrarPalabra(p, opciones = {}){
                     Ver más <span aria-hidden="true">↓</span>
                 </button>
             </div>
-            ${bloqueVariantes}
-            <div class="row g-4 justify-content-center align-items-stretch">
-                <div class="col-lg-7 d-flex flex-column">
+            <div class="vocab-ficha-medios">
+                <div class="vocab-ficha-video">
                     <span class="text-muted d-block small fw-bold mb-2 uppercase tracking-wider text-md-start">🤟 Significado:</span>
                     <div class="reproductor-palabra-wrap shadow-sm rounded overflow-hidden border" id="reproductorPalabraWrap">
                         ${bloqueVideo}
                     </div>
                     ${bloqueControlesVideo}
-                    ${hayVideo || idVideoSugerida ? invitacionCanalLSPedia() : ""}
                 </div>
-                <div class="col-lg-5 d-flex flex-column justify-content-center gap-3">
-                    <div class="apoyo-panel">
-                        <span class="apoyo-panel-titulo">📸 Ejemplo</span>
+                <div class="vocab-ficha-apoyos d-flex flex-column gap-3">
+                    <figure class="apoyo-panel apoyo-panel-vocabulario vocab-ficha-imagen">
+                        <figcaption class="vocab-ficha-etiqueta">${escaparHtml(p.palabra)}</figcaption>
                         <div class="apoyo-panel-caja">
                             ${bloqueImagen}
                         </div>
-                    </div>
+                    </figure>
                     ${bloqueSenaSugerida}
                 </div>
             </div>
+            ${hayVideo || idVideoSugerida ? invitacionCanalLSPedia() : ""}
         </div>
     </div>`;
     inicializarDefinicionColapsable(contenedorDestino);
@@ -4076,7 +4080,7 @@ function mostrarPalabraSimplificada(p, opciones = {}){
                     ${p.categoria ? `<span class="badge bg-primary ms-1" style="font-size: 11px;">${escaparHtml(p.categoria.trim())}</span>` : ""}
                     ${p.nivel ? `<span class="badge bg-secondary ms-1" style="font-size: 11px;">${escaparHtml(p.nivel)}</span>` : ""}
                 </div>
-                ${generarBotonCompartir()}
+                <div class="d-flex gap-2 flex-wrap justify-content-end">${generarBotonCompartir()}</div>
             </div>
             <div class="vocab-ficha-encabezado">
                 <h3 class="vocab-ficha-palabra">${escaparHtml(p.palabra)}</h3>

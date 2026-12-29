@@ -720,3 +720,5 @@ html[data-lsp-tema="dark"] .vocab-ficha .vocab-ficha-etiqueta {
 html[data-lsp-tema="dark"] .vocab-ficha .vocab-ficha-imagen .apoyo-panel-caja {
     background: #18263a;
 }
+
+.vocab-ficha .vocab-ficha-apoyos { min-width: 0; }

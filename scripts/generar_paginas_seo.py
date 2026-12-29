@@ -292,16 +292,19 @@ def pagina_html(
     concepto_titulo = "Concepto" if es_dic else "Vocabulario visual"
 
     if es_dic:
-        ficha_contenido = f'''    <div class="categoria">Categoría: {escape(categoria)}</div>
+        ficha_contenido = f'''    {f'<p class="voc-variantes">({escape(variantes)})</p>' if variantes else ""}
+    <div class="categoria">Categoría: {escape(categoria)}</div>
     <div class="grid">
       <section class="concepto">
         <h2>{concepto_titulo}</h2>
         <p>{escape(definicion_visible)}</p>
-        {variantes_html}
         <a class="cta" href="{escape(app_url, quote=True)}" rel="nofollow">Abrir ficha completa en LSPedia →</a>
         <div class="nota">La ficha completa incluye las funciones interactivas disponibles en LSPedia.</div>
       </section>
-      <img class="imagen" src="{escape(imagen, quote=True)}" alt="Ilustración de {escape(palabra, quote=True)}" loading="eager">
+      <figure class="voc-imagen">
+        <figcaption>{escape(palabra)}</figcaption>
+        <img class="imagen" src="{escape(imagen, quote=True)}" alt="Ilustración de {escape(palabra, quote=True)}" loading="eager">
+      </figure>
     </div>
     {video_html}'''
     else:
@@ -393,7 +396,7 @@ def pagina_html(
   <nav class="miga" aria-label="Ruta">
     <a href="{BASE_URL}/">LSPedia</a> › {escape(etiqueta)} › {escape(palabra)}
   </nav>
-  <article class="{'' if es_dic else 'voc-ficha'}">
+  <article class="voc-ficha">
     <span class="etiqueta">{escape(etiqueta)}</span>
     <h1>{escape(palabra)}</h1>
     {ficha_contenido}
