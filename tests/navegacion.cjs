@@ -83,8 +83,10 @@ const server = http.createServer((req, res) => {
 
         for(const q of ['barato', 'Barato', 'BARATO']) {
             await page.locator('#buscar').fill(q);
-            await page.waitForFunction(() => !!document.getElementById('btnIrVocabularioBusqueda'));
-            assert.match(await page.locator('#sugerencias').innerText(), /Barato/);
+            const tarjeta = page.locator('#sugerencias').getByRole('button', {name:'Abrir Barato en Vocabulario', exact:true});
+            await tarjeta.waitFor({state:'visible'});
+            assert.match(await tarjeta.innerText(), /Vocabulario/);
+            assert.match(await tarjeta.innerText(), /Barato/);
         }
         await page.locator('#buscar').fill('felicidades');
         assert.match(await page.locator('#sugerencias').innerText(), /Felicitaciones/);
@@ -112,8 +114,11 @@ const server = http.createServer((req, res) => {
         assert.match(await page.locator('#sugerencias').innerText(), /Reintentar/);
         fallo = false;
         await page.locator('#reintentarBusqueda').click();
-        await page.waitForFunction(() => !!document.getElementById('btnIrVocabularioBusqueda'));
-        console.log('PASS: fallo de red y recuperación');
+        const tarjetaRecuperada = page.locator('#sugerencias').getByRole('button', {name:'Abrir Barato en Vocabulario', exact:true});
+        await tarjetaRecuperada.waitFor({state:'visible'});
+        await tarjetaRecuperada.click();
+        await page.waitForFunction(() => /Barato/.test(document.getElementById('resultadoCategorias')?.innerText || '') && /Vocabulario/.test(document.getElementById('resultadoCategorias')?.innerText || ''));
+        console.log('PASS: fallo de red, recuperación y apertura de ficha');
         await context.close();
 
         ({context, page} = await pagina({viewport:{width:390,height:844},isMobile:true,hasTouch:true}));

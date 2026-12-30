@@ -11,10 +11,13 @@ def main() -> int:
     errores: list[str] = []
     index = (ROOT / "index.html").read_text(encoding="utf-8")
     seo = (ROOT / "js" / "seo-institucional.js").read_text(encoding="utf-8")
+    navegacion = (ROOT / "js" / "script.js").read_text(encoding="utf-8")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
 
-    h1 = '<span class="titulo-acento">Diccionario visual</span> de español con apoyo en Lengua de Señas Peruana (LSP)'
+    # El título visible se acordó por separado del título descriptivo para Google.
+    titulo_visible = "Diccionario de Lengua de Señas Peruana (LSP) y Español"
+    h1 = '<span class="titulo-acento">Diccionario</span> de Lengua de Señas Peruana (LSP) y Español'
     requeridos_index = [
         '<title>LSPedia - Diccionario visual de español con apoyo en Lengua de Señas Peruana</title>',
         'rel="canonical" href="https://lspedia.site/"',
@@ -29,10 +32,10 @@ def main() -> int:
         if patron not in index:
             errores.append(f"index.html: falta {patron!r}")
 
-    if 'Diccionario</span> de Lengua de Señas Peruana (LSP) y Español' in index:
-        errores.append("index.html: reapareció el H1 institucional histórico")
+    if h1 not in navegacion:
+        errores.append("script.js: el título visible del Diccionario no coincide con index.html")
 
-    if "Diccionario visual de español con apoyo en Lengua de Señas Peruana (LSP)" not in seo:
+    if titulo_visible not in seo:
         errores.append("seo-institucional.js: H1 dinámico no coincide con el institucional")
 
     if "Sitemap: https://lspedia.site/sitemap.xml" not in robots:
