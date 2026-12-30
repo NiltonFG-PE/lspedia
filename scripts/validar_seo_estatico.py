@@ -16,7 +16,6 @@ def main() -> int:
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
 
     # El título visible se acordó por separado del título descriptivo para Google.
-    titulo_visible = "Diccionario de Lengua de Señas Peruana (LSP) y Español"
     h1 = '<span class="titulo-acento">Diccionario</span> de Lengua de Señas Peruana (LSP) y Español'
     requeridos_index = [
         '<title>LSPedia - Diccionario visual de español con apoyo en Lengua de Señas Peruana</title>',
@@ -35,8 +34,16 @@ def main() -> int:
     if h1 not in navegacion:
         errores.append("script.js: el título visible del Diccionario no coincide con index.html")
 
-    if titulo_visible not in seo:
-        errores.append("seo-institucional.js: H1 dinámico no coincide con el institucional")
+    h1_vocabulario = '<span class="titulo-acento">Vocabulario</span> de Lengua de Señas Peruana (LSP)'
+    if h1_vocabulario not in index or h1_vocabulario not in navegacion:
+        errores.append("El H1 de Vocabulario no coincide entre prerender y navegación")
+
+    if "tituloPrincipal" in seo or "definirH1" in seo:
+        errores.append("seo-institucional.js no debe sobrescribir el H1 de la vista activa")
+
+    for patron in ("'@type':'WebApplication'", "isAccessibleForFree:true", "meta[name=\"creator\"]"):
+        if patron not in seo:
+            errores.append(f"seo-institucional.js: falta {patron!r}")
 
     if "Sitemap: https://lspedia.site/sitemap.xml" not in robots:
         errores.append("robots.txt: no declara el sitemap oficial")

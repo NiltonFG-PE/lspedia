@@ -2,21 +2,10 @@
 (function(){
   'use strict';
 
-  const TITULO='Diccionario de Lengua de Señas Peruana (LSP) y Español';
   const DESCRIPCION='LSPedia es un diccionario visual gratuito de español que ayuda a comprender palabras y conceptos con apoyo de imágenes y videos en Lengua de Señas Peruana (LSP).';
 
-  function definirH1(){
-    const h1=document.getElementById('tituloPrincipal');
-    if(!h1)return;
-    const actual=String(h1.textContent||'').replace(/\s+/g,' ').trim();
-    if(actual===TITULO)return;
-
-    h1.textContent='';
-    const destacado=document.createElement('span');
-    destacado.className='titulo-acento';
-    destacado.textContent='Diccionario';
-    h1.append(destacado,document.createTextNode(' de Lengua de Señas Peruana (LSP) y Español'));
-  }
+  // El H1 visible pertenece al router de Vocabulario/Diccionario y a la traducción.
+  // La capa SEO institucional no modifica el contenido de la vista activa.
 
   function agregarWebApplication(){
     if(document.getElementById('lspediaJsonLdWebApp'))return;
@@ -53,7 +42,6 @@
   }
 
   function iniciar(){
-    definirH1();
     agregarWebApplication();
     reforzarMeta();
   }

@@ -186,6 +186,7 @@ const server = http.createServer((req, res) => {
         assert.match(await page.locator('#btnCategorias').getAttribute('class'), /active/);
         assert.doesNotMatch(await page.locator('#btnInicio').getAttribute('class'), /active/);
         await verificarIndicePublico(page, 'vocabulario');
+        assert.match(await page.locator('#tituloPrincipal').innerText(), /^Vocabulario de Lengua de Señas Peruana/);
         const ordenMenu = await page.locator('nav.navbar .nav-link').allInnerTexts();
         assert.match(ordenMenu[0], /Vocabulario/i);
         assert.match(ordenMenu[1], /Diccionario/i);
@@ -210,6 +211,7 @@ const server = http.createServer((req, res) => {
         await page.waitForFunction(() => /diccionario/.test(location.search));
         await page.waitForTimeout(600);
         await verificarIndicePublico(page, 'diccionario');
+        assert.match(await page.locator('#tituloPrincipal').innerText(), /^Diccionario de Lengua de Señas Peruana/);
         assert.equal(await page.locator('#senalDelDia').isVisible(), false, 'Descubre no va en Diccionario');
         assert.equal(await page.locator('.stats-header').isVisible(), false, 'Estadísticas no van en Diccionario');
         assert.equal(await page.locator('.stats-panel-destacado').isVisible(), false, 'Estadísticas no van en Diccionario');
@@ -265,7 +267,10 @@ const server = http.createServer((req, res) => {
         assert.ok(Math.abs(esc.titulo.izq - esc.categorias.izq) < 12, 'Diccionario escritorio: el título alinea con las categorías');
         assert.ok(esc.avatar.der > esc.categorias.der - 80, 'Diccionario escritorio: el avatar llega al margen derecho de las categorías');
         assert.ok(esc.buscador.ancho > 560, 'Diccionario escritorio: el buscador es largo');
-        assert.ok(esc.intro.ancho > 800 && Math.abs(esc.creador.ancho - esc.intro.ancho) < 1, 'Diccionario escritorio: introducción y creador usan el mismo ancho');
+        // El grid acordado mide 1040 px: 210 px de avatar + 32 px de separación.
+        // Su columna de texto mide 798 px, no más de 800.
+        const anchoTexto = esc.categorias.der - esc.categorias.izq - esc.avatar.ancho - 32;
+        assert.ok(esc.intro.ancho >= anchoTexto - 12 && Math.abs(esc.creador.ancho - esc.intro.ancho) < 1 && Math.abs(esc.creador.izq - esc.intro.izq) < 1, 'Diccionario escritorio: introducción y creador usan el mismo ancho y se alinean');
         console.log('PASS: Diccionario: avatar a la derecha en celular y encabezado a todo el ancho en escritorio');
 
         // Orden de la página de inicio: encabezado → colaborador → buscador → Lo nuevo → categorías → estadísticas → Mi LSPedia.
