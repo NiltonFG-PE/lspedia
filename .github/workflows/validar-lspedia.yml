@@ -38,6 +38,7 @@ on:
       - "scripts/verificar_archivos_huerfanos.py"
       - "scripts/validar_publicacion_publica.py"
       - "scripts/validar_admin_analytics.py"
+      - "scripts/validar_ingles.py"
       - "scripts/publicar_generados.py"
       - "scripts/auditar_duplicados.py"
       - "scripts/validar_presupuesto_frontend.py"
@@ -79,6 +80,7 @@ on:
       - "scripts/verificar_archivos_huerfanos.py"
       - "scripts/validar_publicacion_publica.py"
       - "scripts/validar_admin_analytics.py"
+      - "scripts/validar_ingles.py"
       - "scripts/publicar_generados.py"
       - "scripts/auditar_duplicados.py"
       - "scripts/validar_presupuesto_frontend.py"
@@ -180,7 +182,7 @@ jobs:
           test "$(git hash-object 'video/lspedia_transparente anterior.webm')" = 'ca9a110b75384b534f8ebdcae45406fb178df083'
 
   navegador:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
