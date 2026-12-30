@@ -2,7 +2,7 @@
   "name": "lspedia-validaciones",
   "private": true,
   "scripts": {
-    "test": "node --test tests/idioma-inicial.test.cjs tests/web-config-visibility.test.cjs tests/web-config-security.test.cjs tests/busqueda.test.cjs tests/adivina.test.cjs tests/subtitulos.test.cjs tests/senas-ia.test.cjs tests/media-aspecto.test.cjs tests/controles-video.test.cjs tests/estabilidad.test.cjs tests/publicador-traducciones.test.cjs tests/publicador-lotes.test.cjs tests/aula-progress.test.cjs tests/sw-precache.test.cjs",
+    "test": "node --test tests/idioma-inicial.test.cjs tests/web-config-visibility.test.cjs tests/web-config-security.test.cjs tests/busqueda.test.cjs tests/adivina.test.cjs tests/subtitulos.test.cjs tests/senas-ia.test.cjs tests/media-aspecto.test.cjs tests/controles-video.test.cjs tests/estabilidad.test.cjs tests/publicador-traducciones.test.cjs tests/publicador-lotes.test.cjs tests/aula-progress.test.cjs tests/sw-precache.test.cjs tests/libro-indice.test.cjs",
     "test:browser": "node tests/aula-progress-browser.cjs && node tests/navegacion.cjs",
     "test:adivina-browser": "node tests/adivina-browser.cjs",
     "test:subtitulos-browser": "node tests/subtitulos-browser.cjs"

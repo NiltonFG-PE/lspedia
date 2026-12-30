@@ -289,16 +289,32 @@
         promesaTexto = fetch(LB.base() + datos.texto, { cache: 'no-cache' })
             .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then((json) => {
-                if (!json || !Array.isArray(json.paginas)) throw new Error('texto.json no válido');
-                indiceTexto = json.paginas.slice(0, total).map((lineas) => {
+                // El publicador actual guarda texto plano por página. Conservamos
+                // también el formato previo, que incluye coordenadas de cada línea.
+                const paginas = Array.isArray(json) ? json : json && json.paginas;
+                if (!Array.isArray(paginas)) throw new Error('texto.json no válido');
+                indiceTexto = paginas.slice(0, total).map((pagina) => {
                     const limpias = [];
-                    (Array.isArray(lineas) ? lineas : []).slice(0, 800).forEach((l) => {
-                        if (!Array.isArray(l) || l.length < 5 || typeof l[4] !== 'string') return;
-                        const t = l[4].slice(0, 400);
+                    const agregar = (texto, ubicacion) => {
+                        if (typeof texto !== 'string') return;
+                        const t = texto.slice(0, ubicacion ? 400 : 4000);
                         const mapa = normalizarConMapa(t);
                         if (!mapa.n.trim()) return;
-                        limpias.push({ x: +l[0] || 0, y: +l[1] || 0, w: +l[2] || 0, h: +l[3] || 0, t: t, n: mapa.n, m: mapa.m });
-                    });
+                        limpias.push({ t, n: mapa.n, m: mapa.m, ubicacion });
+                    };
+                    if (typeof pagina === 'string') {
+                        pagina.slice(0, 60000).split(/\r?\n/).slice(0, 800)
+                            .forEach((linea) => agregar(linea, null));
+                    } else if (Array.isArray(pagina)) {
+                        pagina.slice(0, 800).forEach((l) => {
+                            if (!Array.isArray(l) || l.length < 5 || typeof l[4] !== 'string') return;
+                            const [x,y,w,h] = l.slice(0,4).map(Number);
+                            const ubicacion = [x,y,w,h].every(Number.isFinite) &&
+                                x >= 0 && y >= 0 && w > 0 && h > 0 && x+w <= 1000.01 && y+h <= 1000.01
+                                ? {x,y,w,h} : null;
+                            agregar(l[4], ubicacion);
+                        });
+                    }
                     return { lineas: limpias, texto: limpias.map((l) => l.n).join(' ') };
                 });
                 while (indiceTexto.length < total) indiceTexto.push({ lineas: [], texto: '' });
@@ -316,7 +332,9 @@
         Object.keys(lineasPorPagina).forEach((clave) => {
             const hoja = LB.elementoPagina(parseInt(clave, 10));
             if (!hoja) return;
-            lineasPorPagina[clave].forEach((l) => {
+            lineasPorPagina[clave].forEach((linea) => {
+                const l = linea.ubicacion;
+                if (!l) return; // texto plano: resaltar el fragmento en la lista, no inventar coordenadas
                 const d = document.createElement('div');
                 d.className = 'resalte-busqueda';
                 d.style.left = Math.max(0, l.x / 10 - 0.35) + '%';
@@ -418,7 +436,7 @@
                 return;
             }
             $('infoBuscar').textContent = hallazgos.length + (hallazgos.length === 1 ? ' página con «' : ' páginas con «') + consulta.trim() + '»' +
-                (hallazgos.length > MAX_RESULTADOS ? ' (se muestran las primeras ' + MAX_RESULTADOS + ')' : '') + '.';
+                (hallazgos.length > MAX_RESULTADOS ? ' (se muestran las primeras ' + MAX_RESULTADOS + ')' : '') + '. Elige un resultado para ir a su página.';
 
             const lista = $('listaResultados');
             hallazgos.slice(0, MAX_RESULTADOS).forEach((h, k) => {
@@ -442,6 +460,7 @@
             dibujarResaltes();
             pintarBarraResultados();
         }).catch(() => {
+            if (normalizar($('inpBuscar').value) !== q) return;
             $('infoBuscar').textContent = 'No pudimos preparar la búsqueda. Revisa tu conexión e inténtalo otra vez.';
         });
     }

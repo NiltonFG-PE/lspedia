@@ -12,7 +12,7 @@
    - El panel /admin/ y los laboratorios quedan fuera del fallback público.
    ============================================================ */
 
-const VERSION_APP = "v335";
+const VERSION_APP = "v336";
 const PREFIJO_CACHE = "lspedia-shell-";
 const PREFIJO_RUNTIME = "lspedia-runtime-";
 const CACHE_NOMBRE = PREFIJO_CACHE + VERSION_APP;
@@ -22,82 +22,47 @@ const RED_REINTENTOS = 1;
 
 const EXTENSION_ARCHIVO_ESTATICO = /\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp|css|html?|js|mjs|json|map|webmanifest|woff2?|ttf|otf|mp3|wav|ogg|mp4|webm|pdf|txt|xml)$/i;
 
-// Los módulos opcionales entran a la caché runtime al usarse. No compiten
-// con el contenido durante la instalación inicial de la PWA.
+// Solo el núcleo de la portada y sus URLs reales (incluidas versiones).
+// Estilos de juegos, módulos auxiliares y recursos de contenido quedan en
+// caché runtime al usarse; no se precargan duplicados o datos no esenciales.
 const ARCHIVOS_CASCARON = [
-    // La raíz usa este respaldo offline; no descargar el HTML dos veces.
     "./index.html",
-    "./licencia.html",
-    "img/favicon.png",
-    "img/icons/lspedia-academy.webp",
-    "css/estilos.css",
-    "css/estilos-base.css",
-    "css/quiz.css",
-    "css/mejoras-producto.css",
-    "css/lo-nuevo-premium.css",
-    "css/aprendizaje-unificado.css",
-    "css/aprendizaje-colapsable.css",
-    "css/accesibilidad-segura.css",
-    "css/correcciones-premium.css",
-    "css/fonts-poppins.css",
+    "css/fonts-poppins.css?v=20261113-1",
+    "vendor/bootstrap/5.3.7/css/bootstrap.min.css",
+    "css/estilos.css?v=20261119-tablet-ios-2",
+    "css/mejoras-producto.css?v=20261210-nav-1",
+    "css/buscador-enfoque.css?v=20261119-dic-1",
+    "css/miembros-acceso.css?v=20261009-4",
+    "css/estilos-inline-extraidos.css?v=20261230-compacto",
+    "css/correcciones-premium.css?v=20261210-nav-1",
+    "css/creador-card.css?v=20261119-7",
+    "css/nosotros-video-flotante.css?v=20261119-1",
+    "css/escritorio-categorias.css?v=20261119-2",
+    "css/libro-acceso.css?v=20261119-1",
+    "css/recursos-grid.css?v=20261119-3",
+    "css/aula-recurso.css?v=20261230-academy",
+    "css/fab-redes.css?v=20261119-1",
+    "css/vocabulario-descubre.css?v=20261229-ficha2",
+    "css/tablet-responsive.css?v=20261210-nav-1",
+    "css/chat-herramienta.css?v=20261104-2",
+    "js/security.js?v=20261113-2",
+    "vendor/bootstrap/5.3.7/js/bootstrap.bundle.min.js",
+    "js/lazy-modules.js?v=20261119-2",
+    "js/lspedia-media.js?v=20261113-2",
+    "js/lspedia-core.js?v=20261210-comunidad-2",
+    "js/busqueda-core.js?v=20261007-preguntas-1",
+    "js/script.js?v=20261230-indices",
+    "js/ficha-navegacion-ui.js?v=20261119-1",
+    "js/vocabulario-publico.js?v=20261007-1",
+    "js/buscador-predictivo.js?v=20261221-1",
+    "js/mejoras-producto.js?v=20261230-academy",
+    "js/buscador-enfoque.js?v=20261119-1",
     "fonts/poppins/poppins-latin-500-normal.woff2",
     "fonts/poppins/poppins-latin-600-normal.woff2",
     "fonts/poppins/poppins-latin-700-normal.woff2",
-    "vendor/bootstrap/5.3.7/css/bootstrap.min.css",
-    "vendor/bootstrap/5.3.7/js/bootstrap.bundle.min.js",
-    "css/vocabulario-layout.css",
-    "css/fab-dock-delgado.css",
-    "css/modo-oscuro.css",
-    "css/modo-oscuro-ajustes.css",
-    "css/buscador-dropdown-premium.css",
-    "css/derivacion-vocabulario.css",
-    "css/compatibilidad-captura-movil.css",
-    "css/header-responsive-fix.css",
-    "css/estilos-inline-extraidos.css",
-    "js/security.js",
-    "js/lspedia-core.js",
-    "js/web-premium-extras.js",
-    "js/ultimos30-fix.js",
-    "js/header-premium-fix.js",
-    "js/mi-lspedia.js",
-    "js/mi-lspedia-visual.js",
-    "js/mi-lspedia-secciones.js",
-    "js/acciones-ficha-premium.js",
-    "js/web-config.js",
-    "js/web-config-v27.js",
-    "js/lspedia-media.js",
-    "js/accesibilidad-segura.js",
-    "js/seo-institucional.js",
-    "js/vocabulario-publico.js",
-    "js/lazy-modules.js",
-    "js/fullscreen-mobile-fix.js",
-    "js/pwa-install.js",
-    "js/pwa-repeat.js",
-    "js/script.js",
-    "js/ficha-navegacion-ui.js",
-    "js/busqueda-core.js",
-    "js/quiz.js",
-    "js/mejoras-producto.js",
-    "js/experiencia-vocabulario.js",
-    "js/aprendizaje-colapsable.js",
-    "js/categorias-compartir.js",
-    "js/mejoras-producto-base.js",
-    "js/modo-oscuro.js",
-    "js/youtube-diagnostico.js",
-    "js/buscador-vocabulario-rescate.js",
-    "js/buscador-capas-fix.js",
-    "js/buscador-movil-focus.js",
-    "js/optimizacion-errores.js",
-    "js/rendimiento-movil.js",
-    "js/lo-nuevo.js",
-    "js/i18n.js",
-    "js/i18n-restaurar.js",
-    "js/i18n-auto.js",
-    "js/buscador-visual.js",
-    "js/buscador-predictivo.js",
-    "js/a-z-movil.js",
-    "data/vocabulario.json",
-    "data/vocabulario-definiciones.json"
+    "css/estilos-base.css",
+    "css/vocabulario-layout.css?v=20261119-1",
+    "img/favicon.png"
 ];
 
 function esperar(ms) {

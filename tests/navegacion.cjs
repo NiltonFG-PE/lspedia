@@ -640,14 +640,22 @@ const server = http.createServer((req, res) => {
         console.log('PASS: contenido del libro lleva a la página indicada');
 
         // Búsqueda: una palabra real del libro da resultados.
-        const lineaBusqueda = textoLibro.paginas[30].find(l => /^[A-Za-zÁÉÍÓÚáéíóúñÑ]{7,}/.test(l[4]));
-        const palabraBusqueda = lineaBusqueda[4].match(/[A-Za-zÁÉÍÓÚáéíóúñÑ]{7,}/)[0];
+        const paginasTexto = Array.isArray(textoLibro) ? textoLibro : textoLibro.paginas;
+        assert.equal(paginasTexto.length, total, 'El índice de búsqueda coincide con las páginas del libro');
+        const paginaBusqueda = paginasTexto[30];
+        const textoPagina = typeof paginaBusqueda === 'string' ? paginaBusqueda : paginaBusqueda.map(l => l[4]).join(' ');
+        const palabraBusqueda = textoPagina.match(/[A-Za-zÁÉÍÓÚáéíóúñÑ]{7,}/)?.[0];
+        assert.ok(palabraBusqueda, 'La página de prueba contiene una palabra buscable');
         await page.locator('#tabBuscar').click();
         await page.locator('#inpBuscar').fill(palabraBusqueda);
         await page.waitForSelector('.lector-resultado', {timeout: 15000});
         assert.ok(await page.locator('.lector-resultado').count() >= 1, 'La búsqueda encuentra «' + palabraBusqueda + '»');
-        await page.locator('.lector-resultado').first().click();
-        await page.waitForTimeout(500);
+        const resultadoPagina = page.locator('.lector-resultado').filter({has:page.getByText('Página 31',{exact:true})});
+        assert.equal(await resultadoPagina.count(), 1, 'La búsqueda encuentra la página real');
+        assert.ok(await resultadoPagina.locator('mark').count(), 'Se resalta el término en el fragmento');
+        await resultadoPagina.click();
+        await page.waitForFunction(p => Math.abs(Number(document.getElementById('inpPagina').value) - p) <= 1, 31);
+        if (typeof paginaBusqueda === 'string') assert.equal(await page.locator('.resalte-busqueda').count(), 0, 'No inventa posiciones de texto en la imagen');
         console.log('PASS: búsqueda en el texto del libro');
 
         // Marcadores: marcar la página y verla en la lista.
