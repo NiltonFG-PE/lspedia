@@ -2,1632 +2,986 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://lspedia.site/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
     </url>
     <url>
         <loc>https://lspedia.site/licencia.html</loc>
-        <changefreq>yearly</changefreq>
-        <priority>0.2</priority>
+    </url>
+    <url>
+        <loc>https://lspedia.site/diccionario/</loc>
+    </url>
+    <url>
+        <loc>https://lspedia.site/vocabulario/</loc>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/ecosistema/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/diccionario/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/vocabulario/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/gracias/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/por-favor/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/disculpa/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/de-nada/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/con-gusto/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/felicitaciones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/hipotesis/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/discrepancia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/uniformidad/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/flexible/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/resiliencia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/psicosis/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/abismo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/trascender/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/hola/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/adios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/buenos-dias/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/buenas-tardes/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/buenas-noches/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/bienvenido/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/digno/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/inteligencia-artificial/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/contrato/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/renunciar/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/horario/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/curriculum/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/eficiencia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/tesis/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/retar/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/camara-gesell/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/facilitador/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/neurodivergente/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/adulto-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/alto-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ancho-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/angosto-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/antiguo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bajo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/barato-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bonito-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bueno-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/caro-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/claro-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/confundido-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/curioso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/debil-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/delgado-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/desordenado-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/dificil-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/distraido-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enfermo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/facil-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/feo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/fuerte-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/generoso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/gordo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/igual-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/inteligente-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/joven-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/juntos-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lento-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/limpio-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/malo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/mentiroso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nuevo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/obeso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/peligroso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pequeno-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/rapido-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sabio-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/seguro-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sucio-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tacano-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/valiente-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/presumido-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/alegre-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nervioso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ocupado-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/libre-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/vacio-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/duro-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/suave-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pesado-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/oscuro-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/famoso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/seco-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/caliente-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/dulce-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/casi-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cerca-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lejos-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bien-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/arriba-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abajo-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/siempre-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/a-veces-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ya-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pronto-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/luego-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/amarillo-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/azul-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/beige-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/blanco-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/celeste-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/dorado-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/guinda-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/marron-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/morado-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/anaranjado-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/negro-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/rojo-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/rosado-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/turquesa-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/verde-colores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pregunta-comunicacion/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/felicitaciones-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/gracias-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/por-favor-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/perdon-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bienvenido-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hasta-luego-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/buenos-dias-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/buenas-tardes-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/buenas-noches-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cansado-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aburrido-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tranquilo-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/amor-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/asustado-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/carino-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/celos-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/contento-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enojado-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/envidia-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/esperanza-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/feliz-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/extranar-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/orgullo-negativo-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/soledad-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sorprendido-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/triste-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/verguenza-emociones/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ahijado-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ahijada-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/compromiso-amoroso-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/conviviente-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cunado-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cunada-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/familia-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hermana-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hermano-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/madrina-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/mama-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/matrimonio-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/novios-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nuera-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/padrino-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/papa-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enamorados-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/prima-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/primo-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/suegro-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/suegra-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/viudo-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/viuda-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/yerno-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abuelo-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abuela-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tio-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tia-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hijo-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hija-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/esposo-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/esposa-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sobrino-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sobrina-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nieta-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nieto-familia-y-relaciones-personales/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/capital-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/costa-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pais-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/provincia-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/region-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sierra-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/peru-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lima-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/selva-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ciudad-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pueblo-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/distrito-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/como-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cual-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuando-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/donde-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/por-que-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/que-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/quien-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/quienes-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuales-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuantos-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/para-que-preguntas/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abril-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/agosto-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ahora-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/anteayer-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ayer-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/todos-los-dias-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/diciembre-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/domingo-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enero-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/estaciones-del-ano-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/febrero-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hoy-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/invierno-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/jueves-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/julio-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/junio-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lunes-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/manana-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/martes-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/marzo-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/mayo-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/miercoles-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/noviembre-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/octubre-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/otono-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pasado-manana-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/primavera-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sabado-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/septiembre-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tarde-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/verano-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/viernes-tiempo/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bueno-valores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/honestidad-valores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/paciencia-valores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/apoyar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ayudar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/examinar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/advertir-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/practicar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aceptar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/anadir-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abrir-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bromear-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abrazar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/atender-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aplaudir-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/escuchar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/agradecer-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/jugar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/conocer-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/entendimiento-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/faltar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/numero-numeros/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/saludos-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/muchas-gracias-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/gratis-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nos-vemos-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hola-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/chau-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuidate-cortesia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/educado-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/no-entiendo-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/desatento-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/fino-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/torpe-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/igualdad-valores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aguante-valores/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/peso-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/no-conocer-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/fuego-naturaleza/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/izquierda-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/derecha-adverbios/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ingresar-verbos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/listo-adjetivos/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pero-comunicacion/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cajamarca-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/chiclayo-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lambayeque-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/iquitos-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/trujillo-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/piura-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tumbes-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/huanuco-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/puno-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/jaen-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/chimbote-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cusco-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tacna-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/arequipa-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ayacucho-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ica-geografia/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/ciencia/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/comunicacion/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/cortesia/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/educacion/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/habilidades/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/legal/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/psicologia/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/reflexion/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/saludos/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/sociedad/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/tecnologia/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/trabajo/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/universidad/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/verbos/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/adjetivos/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/adverbios/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/colores/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/comunicacion/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/cortesia/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/emociones/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/familia-y-relaciones-personales/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/geografia/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/naturaleza/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/numeros/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/preguntas/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/tiempo/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/valores/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/vocabulario/verbos/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.7</priority>
     </url>
 </urlset>
