@@ -365,7 +365,10 @@ const server = http.createServer((req, res) => {
         await page.locator('.lspedia-idioma-btn[data-idioma="en"]').click();
         await page.waitForFunction(() => /translator/.test(document.getElementById('lspCreador')?.innerText || ''));
         assert.match(await page.locator('#lspCreador').innerText(), /LSP interpreter and translator/);
-        assert.match(await page.locator('#lspCreador').innerText(), /Audiovisual and no-code web creator/);
+        await page.waitForFunction(() => /Audiovisual creator and vibe coder/.test(document.getElementById('lspCreador')?.innerText || ''));
+        assert.match(await page.locator('#lspCreador').innerText(), /Audiovisual creator and vibe coder/);
+        await page.locator('.lspedia-idioma-btn[data-idioma="es"]').click();
+        await page.waitForFunction(() => /Creador audiovisual y vibecoder/.test(document.getElementById('lspCreador')?.innerText || ''));
         console.log('PASS: tarjeta del creador traducida al inglés');
         await context.close();
 
@@ -391,7 +394,8 @@ const server = http.createServer((req, res) => {
         console.log('PASS: botón flotante con donaciones y redes sociales');
         await context.close();
 
-        // Celular real: el menú de abajo siempre se ve, también al bajar y en Recursos.
+        // Celular real: el menú puede ocultarse durante el gesto para ampliar el contenido,
+        // pero debe reaparecer al terminar de desplazarse en todas las vistas principales.
         ({context, page} = await pagina({viewport:{width:390,height:844}, isMobile:true, hasTouch:true,
             userAgent:'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'}));
         for (const ruta of ['/', '/?vista=diccionario', '/?vista=herramientas']) {
@@ -403,13 +407,18 @@ const server = http.createServer((req, res) => {
                 return e.visibility === 'visible' && Number(e.opacity) === 1 && r.height > 0 && r.bottom <= window.innerHeight + 1;
             });
             assert.equal(await navVisible(), true, 'El menú inferior debe verse al cargar ' + ruta);
-            await page.evaluate(() => window.scrollTo(0, 400));
+            await page.evaluate(() => window.scrollTo({top:400,behavior:'instant'}));
             await page.waitForTimeout(150);
-            await page.evaluate(() => window.scrollTo(0, 1200));
-            await page.waitForTimeout(500);
-            assert.equal(await navVisible(), true, 'El menú inferior debe seguir visible al bajar en ' + ruta);
+            await page.evaluate(() => window.scrollTo({top:1200,behavior:'instant'}));
+            await page.waitForFunction(() => {
+                const nav = document.getElementById('mobileBottomNav');
+                const e = getComputedStyle(nav), r = nav.getBoundingClientRect();
+                return !nav.classList.contains('lsp-nav-oculta-scroll') && e.visibility === 'visible' &&
+                    Number(e.opacity) === 1 && r.height > 0 && r.bottom <= window.innerHeight + 1;
+            }, null, {timeout:3000});
+            assert.equal(await navVisible(), true, 'El menú inferior debe reaparecer al terminar de bajar en ' + ruta);
         }
-        console.log('PASS: menú inferior del celular siempre visible');
+        console.log('PASS: menú inferior del celular reaparece al terminar el desplazamiento');
         await context.close();
 
         // Recursos: cuadrícula de tarjetas (también en pantallas anchas) con Libros digitales.
