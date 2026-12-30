@@ -1153,6 +1153,30 @@
         </image:image>
     </url>
     <url>
+        <loc>https://lspedia.site/vocabulario/norte-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/norte.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://lspedia.site/vocabulario/sur-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sur.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://lspedia.site/vocabulario/este-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/este.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://lspedia.site/vocabulario/oeste-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/oeste.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
         <loc>https://lspedia.site/vocabulario/ciudad-geografia/</loc>
         <image:image>
             <image:loc>https://lspedia.site/img/vocabulario/ciudad.webp</image:loc>
