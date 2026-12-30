@@ -45,6 +45,15 @@
     .video{margin-top:30px;padding-top:24px;border-top:1px solid var(--borde)}
     .video-wrap{position:relative;padding-top:56.25%;overflow:hidden;border-radius:18px;background:#0b1120}
     .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .voc-ficha h1,.voc-ficha .categoria{text-align:center}
+    .voc-variantes{text-align:center;color:var(--gris);font-size:.95rem;margin:0 0 12px;overflow-wrap:anywhere}
+    .voc-medios{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+    .voc-medios .video{border:0;margin:0;padding:0;min-width:0}
+    .voc-imagen{margin:0;min-width:0;overflow:hidden;background:#f4f7fb;border:1px solid var(--borde);border-radius:14px}
+    .voc-imagen figcaption{background:#e7eff9;color:var(--azul2);border-bottom:1px solid var(--borde);font-size:1.35rem;font-weight:800;text-align:center;padding:10px 12px;overflow-wrap:anywhere}
+    .voc-imagen .imagen{width:100%;aspect-ratio:4/3;object-fit:contain;border:0;border-radius:0}
+    .voc-ficha .concepto{margin-top:20px}
+    @media(max-width:720px){.voc-medios{grid-template-columns:minmax(0,1fr)}}
     footer{text-align:center;color:var(--gris);font-size:.9rem;padding:0 18px 34px}
     @media(max-width:720px){.cabecera{align-items:center}.logo{width:135px}.grid{grid-template-columns:1fr}article{border-radius:18px}}
   </style>
@@ -60,21 +69,14 @@
   <nav class="miga" aria-label="Ruta">
     <a href="https://lspedia.site/">LSPedia</a> › Vocabulario › Suegra
   </nav>
-  <article>
+  <article class="voc-ficha">
     <span class="etiqueta">Vocabulario</span>
     <h1>Suegra</h1>
-    <div class="categoria">Categoría: Familia y relaciones personales</div>
-    <div class="grid">
-      <section class="concepto">
-        <h2>Vocabulario visual</h2>
-        <p>Suegra forma parte del vocabulario visual de LSPedia en la categoría Familia y relaciones personales. Puedes consultar su imagen y, cuando está disponible, su video con apoyo en Lengua de Señas Peruana (LSP).</p>
 
-        <a class="cta" href="https://lspedia.site/?vista=vocabulario&amp;p=suegra-familia-y-relaciones-personales&amp;fuente=vocabulario" rel="nofollow">Abrir ficha completa en LSPedia →</a>
-        <div class="nota">La ficha completa incluye las funciones interactivas disponibles en LSPedia.</div>
-      </section>
-      <img class="imagen" src="https://lspedia.site/img/vocabulario/suegra.webp" alt="Ilustración de Suegra" loading="eager">
-    </div>
-    
+
+        <div class="categoria">Categoría: Familia y relaciones personales</div>
+        <div class="voc-medios">
+
         <section class="video">
           <h2>Video con apoyo en LSP</h2>
           <div class="video-wrap">
@@ -86,6 +88,16 @@
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen></iframe>
           </div>
+        </section>
+          <figure class="voc-imagen">
+            <figcaption>Suegra</figcaption>
+            <img class="imagen" src="https://lspedia.site/img/vocabulario/suegra.webp" alt="Ilustración de Suegra" loading="eager">
+          </figure>
+        </div>
+        <section class="concepto">
+          <p>Suegra forma parte del vocabulario visual de LSPedia en la categoría Familia y relaciones personales. Puedes consultar su imagen y, cuando está disponible, su video con apoyo en Lengua de Señas Peruana (LSP).</p>
+          <a class="cta" href="https://lspedia.site/?vista=vocabulario&amp;p=suegra-familia-y-relaciones-personales&amp;fuente=vocabulario" rel="nofollow">Abrir ficha completa en LSPedia →</a>
+          <div class="nota">La ficha completa incluye las funciones interactivas disponibles en LSPedia.</div>
         </section>
   </article>
 </main>
