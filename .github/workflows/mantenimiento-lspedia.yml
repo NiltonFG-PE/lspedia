@@ -1,0 +1,42 @@
+name: Mantenimiento y respaldo público LSPedia
+on:
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'scripts/mantenimiento_lspedia.py'
+      - 'tests/test_mantenimiento_lspedia.py'
+      - '.github/workflows/mantenimiento-lspedia.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lspedia-mantenimiento-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  mantenimiento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'develop' }}
+          persist-credentials: false
+      - name: Pruebas del respaldo y auditoría
+        run: python3 -m unittest discover -s tests -p test_mantenimiento_lspedia.py -v
+      - name: Diagnóstico y respaldo
+        run: python3 scripts/mantenimiento_lspedia.py --out "$RUNNER_TEMP/lspedia-mantenimiento" --revision "$(git rev-parse HEAD)"
+      - name: Resumen de resultados
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/lspedia-mantenimiento/resumen.md"; then
+            cat "$RUNNER_TEMP/lspedia-mantenimiento/resumen.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lspedia-mantenimiento-${{ github.run_id }}
+          path: ${{ runner.temp }}/lspedia-mantenimiento/
+          retention-days: 14
+          if-no-files-found: warn
