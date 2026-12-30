@@ -33,7 +33,7 @@
     api:'',key:'',remember:false,locked:false,
     data7:null,data30:null,dataAll:null,
     content:null,repo:null,workflows:[],audit:null,
-    alerts:[],publisherUrl:'',loadToken:0,lastLoaded:0
+    alerts:[],publisherUrl:'',loadToken:0,lastLoaded:0,contentError:'',analyticsErrors:{},contentPending:false,repoPending:false
   };
 
   function readCredentials(){
@@ -157,16 +157,17 @@
   async function loadContent(){
     const m=Date.now();
     const [dic,voc,alf,cat,tr]=await Promise.all([
-      fetchJson('../data/palabras.json?_='+m).catch(()=>[]),
-      fetchJson('../data/vocabulario.json?_='+m).catch(()=>[]),
+      fetchJson('../data/palabras.json?_='+m),
+      fetchJson('../data/vocabulario.json?_='+m),
       fetchJson('../data/alfabetizacion.json?_='+m).catch(()=>({})),
       fetchJson('../data/categorias.json?_='+m).catch(()=>({})),
       fetchJson('../data/traducciones-en.json?_='+m).catch(()=>({}))
     ]);
-    return {dic:Array.isArray(dic)?dic:[],voc:Array.isArray(voc)?voc:[],alf:alf||{},cat:cat||{},tr:tr||{}};
+    if(!Array.isArray(dic)||!Array.isArray(voc))throw new Error('Formato de inventario inválido.');
+    return {dic,voc,alf:alf||{},cat:cat||{},tr:tr||{}};
   }
 
-  function imageReal(v){const s=text(v).split(',')[0].trim();return !!s&&/\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#].*)?$/i.test(s);}
+  function imageReal(v){const s=text(v).split(',')[0].trim();return /^(?:https?:\/\/|\/|\.\.?\/|img\/)/i.test(s)&&/\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#].*)?$/i.test(s);}
   function videoReal(v){const s=text(v);return !!s&&(/youtu/i.test(s)||/^[A-Za-z0-9_-]{8,}$/.test(s));}
   function wordOf(x){return text(x&&x.palabra);}
   function categoryOf(x){return text(x&&x.categoria)||'Sin categoría';}
@@ -258,18 +259,22 @@
 
   function renderKpis(){
     const d=state.data7||{},sum=d.resumen||{},missing=d.busquedasSinResultadoPorSeccion||{};
-    $('kpiUsers').textContent=fmt(sum.usuarios||0);
-    $('kpiUsersSub').textContent=fmt(sum.sesiones||0)+' sesiones';
-    $('kpiMissing').textContent=fmt(missing.totalBusquedas||0);
-    $('kpiMissingSub').textContent=fmt(missing.totalTerminos||0)+' términos';
+    const metric=v=>v==null?'—':fmt(v);
+    const unavailable=state.analyticsErrors['7']?'No disponible':'Consultando…';
+    $('kpiUsers').textContent=metric(sum.usuarios);
+    $('kpiUsersSub').textContent=sum.sesiones==null?unavailable:fmt(sum.sesiones)+' sesiones';
+    $('kpiMissing').textContent=metric(missing.totalBusquedas);
+    $('kpiMissingSub').textContent=missing.totalTerminos==null?unavailable:fmt(missing.totalTerminos)+' términos';
     $('kpiContent').textContent=state.content?fmt(state.content.dic.length+state.content.voc.length):'—';
-    $('kpiContentSub').textContent=state.content?fmt(state.content.dic.length)+' Diccionario · '+fmt(state.content.voc.length)+' Vocabulario':'Cargando…';
-    $('kpiAlerts').textContent=fmt(state.alerts.filter(a=>a.level!=='green').length);
-    $('kpiAlertsSub').textContent=state.alerts.some(a=>a.level==='red')?'Hay elementos urgentes':'Sin fallos críticos';
+    $('kpiContentSub').textContent=state.content?fmt(state.content.dic.length)+' Diccionario · '+fmt(state.content.voc.length)+' Vocabulario':state.contentError?'No disponible':'Consultando…';
+    $('kpiAlerts').textContent=state.contentPending||state.repoPending?'—':fmt(state.alerts.filter(a=>a.level!=='green').length);
+    $('kpiAlertsSub').textContent=state.contentPending||state.repoPending?'Comprobando…':state.alerts.some(a=>a.level==='red')?'Hay elementos urgentes':state.alerts.some(a=>a.level==='yellow')?'Hay elementos por revisar':'Sin fallos detectados';
   }
 
   function computeAlerts(){
     const alerts=[];
+    if(state.contentError)alerts.push({level:'yellow',title:'Inventario no disponible',detail:'No se pudo leer una de las fuentes. No se han contado las fichas como cero.',href:'estado.html'});
+    if(Object.keys(state.analyticsErrors).length)alerts.push({level:'yellow',title:'Analytics incompleto',detail:'Uno o más períodos no respondieron. Las cifras ausentes no equivalen a cero.',href:'#estadisticas'});
     state.workflows.forEach(w=>{
       if(w.state==='bad')alerts.push({level:'red',title:'Falló '+w.title,detail:'La última automatización terminó con error.',href:'estado.html'});
       else if(w.state==='warn')alerts.push({level:'yellow',title:w.title+' necesita revisión',detail:w.label==='Antigua'?'La última sincronización es más antigua de lo esperado.':'No se pudo confirmar su estado.',href:'estado.html'});
@@ -286,8 +291,8 @@
       if(state.audit.missingImage.length)alerts.push({level:'yellow',title:fmt(state.audit.missingImage.length)+' fichas sin imagen',detail:'Las fichas sin imagen no cuentan como contenido visual completo.',href:'#salud'});
       if(state.audit.missingCategory.length)alerts.push({level:'yellow',title:fmt(state.audit.missingCategory.length)+' fichas sin categoría',detail:'Conviene corregir la clasificación del contenido.',href:'#salud'});
     }
-    if(state.repo&&state.repo.dev&&state.repo.main&&state.repo.dev.commit&&state.repo.main.commit&&state.repo.dev.commit.sha!==state.repo.main.commit.sha){alerts.push({level:'yellow',title:'develop y main no están en el mismo commit',detail:'Hay cambios que podrían no estar todavía en la rama principal.',href:'#deploy'});}
-    if(!alerts.some(a=>a.level==='red'||a.level==='yellow'))alerts.push({level:'green',title:'Sin alertas importantes',detail:'Las comprobaciones disponibles aparecen correctas.',href:'#salud'});
+    if(state.repo&&(!state.repo.dev||!state.repo.main))alerts.push({level:'yellow',title:'Estado de ramas no comprobado',detail:'GitHub no devolvió ambas referencias.',href:'estado.html'});
+    if(!state.contentPending&&!state.repoPending&&!alerts.some(a=>a.level==='red'||a.level==='yellow'))alerts.push({level:'green',title:'Sin alertas importantes',detail:'Las comprobaciones disponibles aparecen correctas.',href:'#salud'});
     state.alerts=alerts;
   }
 
@@ -316,13 +321,15 @@
   }
 
   function renderContent(){
-    if(!state.content)return;
+    if(state.content){
     const cats=categories(state.content).slice(0,10),max=cats[0]?cats[0].count:1;
     $('categoryList').innerHTML=cats.map(x=>'<div class="metric-row"><div><div class="metric-name">'+esc(x.name)+'</div><div class="track"><span style="width:'+Math.max(4,(x.count/max)*100)+'%"></span></div></div><div class="metric-value">'+fmt(x.count)+'</div></div>').join('')||'<div class="metric-meta">Sin categorías.</div>';
+    }
     const pages=(state.data30&&state.data30.paginas)||[];const maxP=pages[0]?Number(pages[0].vistas)||1:1;
-    $('pageListHome').innerHTML=pages.slice(0,10).map(x=>'<div class="metric-row"><div><div class="metric-name" title="'+esc(x.pagina)+'">'+esc(x.pagina||'—')+'</div><div class="track"><span style="width:'+Math.max(4,((Number(x.vistas)||0)/maxP)*100)+'%"></span></div></div><div class="metric-value">'+fmt(x.vistas)+'</div></div>').join('')||'<div class="metric-meta">Analytics todavía no devolvió páginas.</div>';
-    const a=state.audit||auditContent(state.content);const total=a.total||1;const imgOk=total-a.missingImage.length,vidOk=total-a.missingVideo.length;
-    $('contentQuality').innerHTML='<div class="quality-box"><strong>'+fmt(state.content.dic.length)+'</strong><span>Diccionario</span><small>Entradas públicas cargadas</small></div><div class="quality-box"><strong>'+fmt(state.content.voc.length)+'</strong><span>Vocabulario</span><small>Entradas públicas cargadas</small></div><div class="quality-box"><strong>'+Math.round(imgOk/total*100)+'%</strong><span>Con imagen</span><small>'+fmt(imgOk)+' de '+fmt(total)+'</small></div><div class="quality-box"><strong>'+Math.round(vidOk/total*100)+'%</strong><span>Con video</span><small>'+fmt(vidOk)+' de '+fmt(total)+'</small></div>';
+    $('pageListHome').innerHTML=pages.slice(0,10).map(x=>'<div class="metric-row"><div><div class="metric-name" title="'+esc(x.pagina)+'">'+esc(x.pagina||'—')+'</div><div class="track"><span style="width:'+Math.max(4,((Number(x.vistas)||0)/maxP)*100)+'%"></span></div></div><div class="metric-value">'+fmt(x.vistas)+'</div></div>').join('')||'<div class="metric-meta">'+(state.analyticsErrors['30']?'Analytics no disponible.':state.data30?'Sin páginas registradas.':'Consultando…')+'</div>';
+    if(!state.content)return;
+    const a=state.audit||auditContent(state.content);const total=a.total;const imgOk=total-a.missingImage.length,vidOk=total-a.missingVideo.length;
+    $('contentQuality').innerHTML='<div class="quality-box"><strong>'+fmt(state.content.dic.length)+'</strong><span>Diccionario</span><small>Registros del inventario</small></div><div class="quality-box"><strong>'+fmt(state.content.voc.length)+'</strong><span>Vocabulario</span><small>Registros del inventario</small></div><div class="quality-box"><strong>'+(total?Math.round(imgOk/total*100)+'%':'—')+'</strong><span>Con imagen</span><small>'+fmt(imgOk)+' de '+fmt(total)+'</small></div><div class="quality-box"><strong>'+(total?Math.round(vidOk/total*100)+'%':'—')+'</strong><span>Con video</span><small>'+fmt(vidOk)+' de '+fmt(total)+'</small></div>';
   }
 
   function renderFunnel(){
@@ -334,7 +341,7 @@
   }
 
   function renderAudit(){
-    if(!state.audit){$('auditGrid').innerHTML='<div class="skeleton h130"></div><div class="skeleton h130"></div>';return;}
+    if(!state.audit){$('auditGrid').innerHTML=state.contentError?'<div class="notice notice-warn" style="grid-column:1/-1">Inventario no disponible. Actualiza para volver a comprobar.</div>':'<div class="skeleton h130"></div><div class="skeleton h130"></div>';return;}
     const a=state.audit;
     const card=(title,n,cls,desc,items)=>'<article class="card audit-card"><h3>'+esc(title)+'</h3><strong class="'+cls+'">'+fmt(n)+'</strong><p>'+esc(desc)+'</p>'+(items&&items.length?'<ul class="audit-list">'+items.slice(0,5).map(x=>'<li>'+esc(x.palabra||wordOf(x.x)||String(x))+'</li>').join('')+'</ul>':'')+'</article>';
     $('auditGrid').innerHTML=card('Posibles duplicados',a.duplicates.length,a.duplicates.length?'bad':'good','Misma palabra, sección y categoría.',a.duplicates)+card('Sin imagen',a.missingImage.length,a.missingImage.length?'warn':'good','Fichas sin una ruta de imagen reconocible.',a.missingImage)+card('Sin video',a.missingVideo.length,a.missingVideo.length?'warn':'good','Puede ser válido en Diccionario; revisar según el tipo.',a.missingVideo)+card('Sin categoría',a.missingCategory.length,a.missingCategory.length?'bad':'good','Contenido que necesita clasificación.',a.missingCategory)+card('Diccionario sin definición',a.missingDefinition.length,a.missingDefinition.length?'bad':'good','Entradas sin concepto/definición detectable.',a.missingDefinition)+card('Filas sin palabra',a.brokenNames.length,a.brokenNames.length?'bad':'good','Registros sin nombre de contenido.',a.brokenNames);
@@ -343,7 +350,7 @@
   function renderDeploy(){
     const r=state.repo;if(!r){$('deployGrid').innerHTML='<div class="notice notice-warn" style="grid-column:1/-1">No se pudo consultar GitHub.</div>';return;}
     const devSha=r.dev&&r.dev.commit&&r.dev.commit.sha||'';const mainSha=r.main&&r.main.commit&&r.main.commit.sha||'';const same=devSha&&mainSha&&devSha===mainSha;const source=r.pages&&r.pages.source?((r.pages.source.branch||'—')+' / '+(r.pages.source.path||'/')):'No confirmado';
-    $('deployGrid').innerHTML='<article class="card deploy-card"><h3>develop</h3><strong class="deploy-sha">'+esc(devSha?devSha.slice(0,8):'—')+'</strong><p>Commit actual de trabajo.</p></article><article class="card deploy-card"><h3>main</h3><strong class="deploy-sha">'+esc(mainSha?mainSha.slice(0,8):'—')+'</strong><p class="'+(same?'good':'warn')+'">'+(same?'Está alineada con develop.':'Es diferente de develop.')+'</p></article><article class="card deploy-card"><h3>GitHub Pages</h3><strong style="font-size:14px">'+esc(source)+'</strong><p>Fuente de publicación detectada por GitHub.</p></article><article class="card deploy-card"><h3>PWA visible</h3><strong>'+esc(r.liveVersion)+'</strong><p>Versión detectada en el Service Worker servido por el sitio.</p></article><article class="card deploy-card"><h3>PWA develop</h3><strong>'+esc(r.devVersion)+'</strong><p class="'+(r.liveVersion===r.devVersion?'good':'warn')+'">'+(r.liveVersion===r.devVersion?'Coincide con la versión visible.':'La versión visible y develop no coinciden.')+'</p></article><article class="card deploy-card"><h3>Rama por defecto</h3><strong style="font-size:17px">'+esc(r.repo&&r.repo.default_branch||'—')+'</strong><p>Configuración del repositorio.</p></article>';
+    $('deployGrid').innerHTML='<article class="card deploy-card"><h3>develop</h3><strong class="deploy-sha">'+esc(devSha?devSha.slice(0,8):'—')+'</strong><p>Commit actual de trabajo.</p></article><article class="card deploy-card"><h3>main</h3><strong class="deploy-sha">'+esc(mainSha?mainSha.slice(0,8):'—')+'</strong><p class="'+(same?'good':'warn')+'">'+(!devSha||!mainSha?'No comprobado.':same?'Mismo commit.':'Ramas distintas; comprueba la publicación real.')+'</p></article><article class="card deploy-card"><h3>GitHub Pages</h3><strong style="font-size:14px">'+esc(source)+'</strong><p>Fuente de publicación detectada por GitHub.</p></article><article class="card deploy-card"><h3>PWA visible</h3><strong>'+esc(r.liveVersion)+'</strong><p>Versión detectada en el Service Worker servido por el sitio.</p></article><article class="card deploy-card"><h3>PWA develop</h3><strong>'+esc(r.devVersion)+'</strong><p class="'+(r.liveVersion===r.devVersion?'good':'warn')+'">'+(r.liveVersion===r.devVersion?'Coincide con la versión visible.':'La versión visible y develop no coinciden.')+'</p></article><article class="card deploy-card"><h3>Rama por defecto</h3><strong style="font-size:17px">'+esc(r.repo&&r.repo.default_branch||'—')+'</strong><p>Configuración del repositorio.</p></article>';
   }
 
   async function testResources(){
@@ -429,11 +436,14 @@
   async function loadAll(force){
     const token=++state.loadToken;state.lastLoaded=Date.now();resetAutolock();
     $('btnRefresh').disabled=true;$('freshness').textContent='Actualizando…';setNotice('Cargando el panel…','info');
-    state.alerts=[];renderKpis();
+    state.repo=null;state.workflows=[];state.alerts=[];state.contentError='';state.analyticsErrors={};state.contentPending=true;state.repoPending=true;
+    state.data7=null;state.data30=null;state.dataAll=null;state.content=null;state.audit=null;
+    $('categoryList').textContent='Consultando…';$('pageListHome').textContent='Consultando…';$('contentQuality').textContent='';
+    renderKpis();renderTrends();renderPending();renderAudit();$('funnel').textContent='Consultando…';
 
     // Contenido y estado del repositorio nunca deben depender de Analytics.
-    const contentP=loadContent().then(c=>{if(token!==state.loadToken)return;state.content=c;state.audit=auditContent(c);renderContent();renderAudit();computeAlerts();renderAlerts();renderKpis();}).catch(()=>{});
-    const repoP=Promise.all([loadRepo(),loadWorkflows()]).then(([r,w])=>{if(token!==state.loadToken)return;state.repo=r;state.workflows=w;renderDeploy();computeAlerts();renderAlerts();renderKpis();}).catch(()=>{});
+    const contentP=loadContent().then(c=>{if(token!==state.loadToken)return;state.contentPending=false;state.content=c;state.audit=auditContent(c);renderContent();renderAudit();computeAlerts();renderAlerts();renderKpis();}).catch(()=>{if(token!==state.loadToken)return;state.contentPending=false;state.contentError='No disponible';$('categoryList').textContent='Inventario no disponible';$('contentQuality').textContent='';renderAudit();computeAlerts();renderAlerts();renderKpis();});
+    const repoP=Promise.all([loadRepo(),loadWorkflows()]).then(([r,w])=>{if(token!==state.loadToken)return;state.repoPending=false;state.repo=r;state.workflows=w;renderDeploy();computeAlerts();renderAlerts();renderKpis();}).catch(()=>{if(token!==state.loadToken)return;state.repoPending=false;state.repo={};renderDeploy();computeAlerts();renderAlerts();renderKpis();});
 
     // Los tres períodos son independientes. Antes se ejecutaban uno detrás de
     // otro: si 7 días tardaba/fallaba, 30 días y el historial nunca aparecían.
@@ -442,18 +452,20 @@
       if(token!==state.loadToken)return;state.data7=d;renderKpis();computeAlerts();renderAlerts();
     }).catch(e=>{
       if(token!==state.loadToken)return;
-      setNotice('No se pudieron cargar los indicadores de 7 días: '+e.message,'warn');
+      state.analyticsErrors['7']=true;renderKpis();setNotice('No se pudieron cargar los indicadores de 7 días: '+e.message,'warn');
     });
     const p30=analytics('30',force).then(d=>{
       if(token!==state.loadToken)return;state.data30=d;renderTrends();renderContent();renderFunnel();
     }).catch(e=>{
       if(token!==state.loadToken)return;
+      state.analyticsErrors['30']=true;$('funnel').textContent='Analytics de 30 días no disponible.';
       $('trendGrid').innerHTML='<div class="notice notice-warn" style="grid-column:1/-1">No se pudo cargar el análisis de 30 días: '+esc(e.message)+'</div>';
     });
     const pAll=analytics('todo',force).then(d=>{
       if(token!==state.loadToken)return;state.dataAll=d;renderPending();
     }).catch(e=>{
       if(token!==state.loadToken)return;
+      state.analyticsErrors['todo']=true;
       $('pendingTable').innerHTML='<div class="notice notice-warn">No se pudo cargar el historial completo: '+esc(e.message)+'</div>';
     });
 
@@ -461,7 +473,8 @@
     if(token!==state.loadToken)return;
     computeAlerts();renderAlerts();renderKpis();renderContent();
     const analyticsOk=[state.data7,state.data30,state.dataAll].filter(Boolean).length;
-    if(analyticsOk===3)setNotice('✅ Panel actualizado. Todos los períodos de Analytics están disponibles.','ok');
+    if(analyticsOk===3&&!state.contentError)setNotice('Panel actualizado. Todos los períodos de Analytics están disponibles.','ok');
+    else if(analyticsOk===3)setNotice('Analytics actualizado, pero el inventario no respondió.','warn');
     else if(analyticsOk)setNotice('El panel cargó parcialmente: '+analyticsOk+' de 3 períodos de Analytics respondieron. Puedes pulsar Actualizar para reintentar lo que falta.','warn');
     else setNotice('El contenido del Admin cargó, pero Analytics no respondió. Pulsa Actualizar para reintentar.','bad');
     $('freshness').textContent='Actualizado '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit'}).format(new Date());
