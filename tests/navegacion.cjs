@@ -34,6 +34,17 @@ const server = http.createServer((req, res) => {
             page.on('pageerror', e => errores.push(e.message));
             return {context, page};
         }
+        async function verificarIndicePublico(page, seccion) {
+            const nav = page.locator('#indicesPublicosSEO');
+            const dic = page.locator('#indicePublicoDiccionario');
+            const voc = page.locator('#indicePublicoVocabulario');
+            assert.equal(await dic.getAttribute('href'), '/diccionario/');
+            assert.equal(await voc.getAttribute('href'), '/vocabulario/');
+            assert.equal(await nav.isVisible(), seccion === 'diccionario' || seccion === 'vocabulario');
+            assert.equal(await dic.isVisible(), seccion === 'diccionario');
+            assert.equal(await voc.isVisible(), seccion === 'vocabulario');
+            assert.equal(await page.locator('.footer-bottom .footer-link-licencia').getAttribute('href'), 'licencia.html');
+        }
         const errores = [];
         let {context, page} = await pagina();
         let liberar;
@@ -174,6 +185,7 @@ const server = http.createServer((req, res) => {
         await page.waitForFunction(() => document.body.classList.contains('vista-temas-movil'));
         assert.match(await page.locator('#btnCategorias').getAttribute('class'), /active/);
         assert.doesNotMatch(await page.locator('#btnInicio').getAttribute('class'), /active/);
+        await verificarIndicePublico(page, 'vocabulario');
         const ordenMenu = await page.locator('nav.navbar .nav-link').allInnerTexts();
         assert.match(ordenMenu[0], /Vocabulario/i);
         assert.match(ordenMenu[1], /Diccionario/i);
@@ -197,6 +209,7 @@ const server = http.createServer((req, res) => {
         await page.locator('#btnInicio').click();
         await page.waitForFunction(() => /diccionario/.test(location.search));
         await page.waitForTimeout(600);
+        await verificarIndicePublico(page, 'diccionario');
         assert.equal(await page.locator('#senalDelDia').isVisible(), false, 'Descubre no va en Diccionario');
         assert.equal(await page.locator('.stats-header').isVisible(), false, 'Estadísticas no van en Diccionario');
         assert.equal(await page.locator('.stats-panel-destacado').isVisible(), false, 'Estadísticas no van en Diccionario');
@@ -204,6 +217,7 @@ const server = http.createServer((req, res) => {
         assert.ok((await page.locator('#bloqueTituloPrincipal').boundingBox()).y >= 0, 'El título de Diccionario queda a la vista');
         await page.locator('#btnCategorias').click();
         await page.waitForFunction(() => document.body.classList.contains('vista-temas-movil'));
+        await verificarIndicePublico(page, 'vocabulario');
         assert.equal(await page.locator('#senalDelDia').isVisible(), true, 'Descubre vuelve en Vocabulario');
         assert.equal(await page.locator('.stats-panel-destacado').isVisible(), true, 'Estadísticas vuelven en Vocabulario');
         console.log('PASS: Diccionario sin Descubre/Estadísticas y desde arriba');
@@ -400,6 +414,7 @@ const server = http.createServer((req, res) => {
         assert.equal(await page.locator('#btnHerrMovilLibro').isVisible(), true);
         assert.equal(await page.locator('#btnHerrMovilLibro').getAttribute('href'), 'herramientas/libros-digitales.html');
         assert.match(await page.locator('#btnHerrMovilLibro').innerText(), /Libros digitales/);
+        await verificarIndicePublico(page, 'herramientas');
         const columnas = await page.evaluate(() => getComputedStyle(document.getElementById('herramientasMenuMovilRow')).gridTemplateColumns.split(' ').length);
         assert.equal(columnas, 3, 'Recursos debe tener 3 columnas en pantallas anchas');
         await page.waitForTimeout(1200); // termina la animación de entrada
@@ -407,6 +422,14 @@ const server = http.createServer((req, res) => {
         assert.equal(new Set(posiciones).size, 1, 'Las tres primeras tarjetas van en la misma fila');
         await page.locator('#btnCategorias').click();
         await page.waitForFunction(() => document.getElementById('herramientasMenuMovil')?.classList.contains('d-none'));
+        await verificarIndicePublico(page, 'vocabulario');
+        await page.locator('#btnSobreNosotros').click();
+        await page.waitForFunction(() => /vista=nosotros/.test(location.search));
+        await verificarIndicePublico(page, 'nosotros');
+        await page.goBack();
+        await page.waitForFunction(() => document.body.classList.contains('vista-temas-movil'));
+        await verificarIndicePublico(page, 'vocabulario');
+        console.log('PASS: índices de sección y navegación Atrás');
         console.log('PASS: Recursos en cuadrícula de 3 columnas con Libros digitales');
         await context.close();
 
@@ -415,6 +438,7 @@ const server = http.createServer((req, res) => {
         await page.waitForFunction(() => window.App?.estadoDatos === 'listo');
         await page.waitForFunction(() => !document.getElementById('herramientasMenuMovil')?.classList.contains('d-none'));
         assert.equal(await page.locator('#btnHerrMovilLibro').isVisible(), true);
+        await verificarIndicePublico(page, 'herramientas');
         const columnasMovil = await page.evaluate(() => getComputedStyle(document.getElementById('herramientasMenuMovilRow')).gridTemplateColumns.split(' ').length);
         assert.equal(columnasMovil, 2, 'Recursos debe tener 2 columnas en celular');
         const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

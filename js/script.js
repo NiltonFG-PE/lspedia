@@ -864,7 +864,19 @@ document.addEventListener("click", (evento) => {
 // quedaba siempre fijo ahí. Se llama desde cada sección (Diccionario,
 // Vocabulario, Herramientas, Sobre Nosotros) para que el subrayado se
 // mueva junto con la navegación real.
+function actualizarIndicePublicoSeccion(idActivo){
+    const nav = document.getElementById("indicesPublicosSEO");
+    if(!nav) return;
+    const diccionario = idActivo === "btnInicio";
+    const vocabulario = idActivo === "btnCategorias";
+    nav.classList.toggle("d-none", !diccionario && !vocabulario);
+    nav.classList.toggle("d-flex", diccionario || vocabulario);
+    document.getElementById("indicePublicoDiccionario")?.classList.toggle("d-none", !diccionario);
+    document.getElementById("indicePublicoVocabulario")?.classList.toggle("d-none", !vocabulario);
+}
+
 function activarBotonMenu(idActivo){
+    actualizarIndicePublicoSeccion(idActivo);
     const cambioSeccionPrincipal = IDS_SECCIONES_PRINCIPALES.has(idActivo) && idActivo !== idSeccionPrincipalActiva;
     if(cambioSeccionPrincipal){
         idSeccionPrincipalActiva = idActivo;

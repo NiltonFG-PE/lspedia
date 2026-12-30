@@ -2087,7 +2087,7 @@
     <!-- script.js: 350 KB — mayor ganancia de rendimiento al diferir.
          Con defer se descarga en paralelo al HTML pero ejecuta tras el parseo
          completo, en el mismo orden relativo que los scripts anteriores. -->
-    <script defer src="js/script.js?v=20261229-ficha2"></script>
+    <script defer src="js/script.js?v=20261230-indices"></script>
     <script defer src="js/ficha-navegacion-ui.js?v=20261119-1"></script>
     <script defer src="js/vocabulario-publico.js?v=20261007-1"></script>
     <script defer src="js/buscador-predictivo.js?v=20261221-1"></script>
@@ -2316,9 +2316,9 @@
         </div>
 
         <nav id="indicesPublicosSEO" aria-label="Índices de palabras" class="d-flex flex-wrap justify-content-center gap-3 my-3 small">
-                <a href="/diccionario/" class="footer-link-licencia">Índice del diccionario</a>
-                <a href="/vocabulario/" class="footer-link-licencia">Índice de vocabulario</a>
-            </nav>
+            <a id="indicePublicoDiccionario" href="/diccionario/" class="link-secondary d-none">Índice del diccionario</a>
+            <a id="indicePublicoVocabulario" href="/vocabulario/" class="link-secondary">Índice de vocabulario</a>
+        </nav>
             <div class="footer-bottom text-center">
             <span class="footer-escudo" aria-hidden="true">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
