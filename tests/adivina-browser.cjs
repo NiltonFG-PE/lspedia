@@ -29,7 +29,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new 
   assert.equal(await page.locator('#card-category').innerText(),'Colores');
   assert.ok(await page.locator('#card-image').evaluate(i=>i.complete&&i.naturalWidth>0));
   const firstColor=await page.locator('#card').evaluate(e=>getComputedStyle(e).backgroundColor);
-  assert.ok(await page.locator('#card-word').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=40));
+  assert.ok(await page.locator('#card-word').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=32 && e.scrollWidth<=e.clientWidth+1),'Color con texto grande y sin recorte en 390px');
   await page.locator('#correct').click();await page.clock.runFor(900);assert.notEqual(await page.locator('#card').evaluate(e=>getComputedStyle(e).backgroundColor),firstColor);assert.equal(await page.locator('#score').innerText(),'✓ 1');
   await page.locator('#pass').click();await page.clock.runFor(900);
   await page.locator('#pause').click();const time=await page.locator('#time').innerText();await page.clock.runFor(15000);assert.equal(await page.locator('#time').innerText(),time);
