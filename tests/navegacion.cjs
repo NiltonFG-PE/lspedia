@@ -226,22 +226,20 @@ const server = http.createServer((req, res) => {
         assert.equal(await page.locator('.stats-panel-destacado').isVisible(), true, 'Estadísticas vuelven en Vocabulario');
         console.log('PASS: Diccionario sin Descubre/Estadísticas y desde arriba');
 
-        // Diccionario: «Buscar por seña» a la derecha de la lupa (como en Vocabulario) y sin «Puedes empezar con…».
+        // Ocultar las funciones en desarrollo y conservar el buscador de palabras.
         await page.locator('#btnInicio').click();
         await page.waitForFunction(() => /diccionario/.test(location.search));
         await page.waitForTimeout(600);
-        const cajaLupa = await page.locator('#btnBuscar').boundingBox();
-        const cajaSena = await page.locator('#btnBuscarSenaDiccionario').boundingBox();
-        assert.ok(cajaSena, 'Buscar por seña se ve en Diccionario');
-        assert.ok(cajaSena.x >= cajaLupa.x + cajaLupa.width, 'Buscar por seña queda a la derecha de la lupa');
-        assert.ok(Math.abs((cajaSena.y + cajaSena.height / 2) - (cajaLupa.y + cajaLupa.height / 2)) < 8, 'Buscar por seña va en el mismo renglón que la lupa');
+        assert.equal(await page.locator('#btnBuscar').isVisible(), true);
+        assert.equal(await page.locator('#btnBuscarSenaDiccionario').isVisible(), false, 'La búsqueda por seña no está disponible todavía');
         await page.evaluate(() => document.getElementById('buscar').focus());
         await page.waitForTimeout(700);
         assert.equal(await page.locator('#sugerencias .lsp-sugerencias-inicio').count(), 0, 'Diccionario no ofrece «Puedes empezar con…»');
         await page.evaluate(() => document.activeElement.blur());
         await page.locator('#btnCategorias').click();
         await page.waitForFunction(() => document.body.classList.contains('vista-temas-movil'));
-        console.log('PASS: Diccionario con «Buscar por seña» junto a la lupa y sin «Puedes empezar con…»');
+        assert.equal(await page.locator('#btnBuscarSenaVocabulario').isVisible(), false);
+        console.log('PASS: búsqueda por seña oculta en Diccionario y Vocabulario');
 
         // Diccionario en celular: el avatar va a la derecha del título (integrado al texto) y la introducción
         // ocupa todo el ancho debajo. En escritorio el encabezado usa el mismo ancho que las categorías.
@@ -365,7 +363,8 @@ const server = http.createServer((req, res) => {
         await page.locator('.lspedia-idioma-btn[data-idioma="en"]').click();
         await page.waitForFunction(() => /translator/.test(document.getElementById('lspCreador')?.innerText || ''));
         assert.match(await page.locator('#lspCreador').innerText(), /LSP interpreter and translator/);
-        assert.match(await page.locator('#lspCreador').innerText(), /Audiovisual and no-code web creator/);
+        await page.waitForFunction(() => /Audiovisual creator and vibe coder/.test(document.getElementById('lspCreador')?.innerText || ''));
+        assert.match(await page.locator('#lspCreador').innerText(), /Audiovisual creator and vibe coder/);
         console.log('PASS: tarjeta del creador traducida al inglés');
         await context.close();
 
@@ -403,13 +402,17 @@ const server = http.createServer((req, res) => {
                 return e.visibility === 'visible' && Number(e.opacity) === 1 && r.height > 0 && r.bottom <= window.innerHeight + 1;
             });
             assert.equal(await navVisible(), true, 'El menú inferior debe verse al cargar ' + ruta);
-            await page.evaluate(() => window.scrollTo(0, 400));
+            await page.evaluate(() => window.scrollTo({top:400,behavior:'instant'}));
             await page.waitForTimeout(150);
-            await page.evaluate(() => window.scrollTo(0, 1200));
-            await page.waitForTimeout(500);
-            assert.equal(await navVisible(), true, 'El menú inferior debe seguir visible al bajar en ' + ruta);
+            await page.evaluate(() => window.scrollTo({top:1200,behavior:'instant'}));
+            await page.waitForFunction(() => {
+                const nav = document.getElementById('mobileBottomNav');
+                const e = getComputedStyle(nav), r = nav.getBoundingClientRect();
+                return !nav.classList.contains('lsp-nav-oculta-scroll') && e.visibility === 'visible' && Number(e.opacity) === 1 && r.height > 0 && r.bottom <= window.innerHeight + 1;
+            }, null, {timeout:3000});
+            assert.equal(await navVisible(), true, 'El menú inferior debe reaparecer al terminar de bajar en ' + ruta);
         }
-        console.log('PASS: menú inferior del celular siempre visible');
+        console.log('PASS: menú inferior del celular reaparece al terminar el desplazamiento');
         await context.close();
 
         // Recursos: cuadrícula de tarjetas (también en pantallas anchas) con Libros digitales.
@@ -428,7 +431,9 @@ const server = http.createServer((req, res) => {
         const posiciones = await page.evaluate(() => ['btnZonaMiembros','btnHerrMovilChatEspanol','btnHerrMovilAlfabetizacion'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().top)));
         assert.equal(new Set(posiciones).size, 1, 'Las tres primeras tarjetas van en la misma fila');
         assert.equal(await page.locator('#btnZonaMiembros').getAttribute('href'), '/aula/');
-        assert.match(await page.locator('#btnZonaMiembros').innerText(), /Aula virtual/i);
+        assert.match(await page.locator('#btnZonaMiembros').innerText(), /LSPedia Academy/i);
+        assert.equal(await page.locator('#senasTextoVozMovil').isVisible(),false);
+        assert.ok(await page.locator('#btnZonaMiembros img').evaluate(img=>img.complete&&img.naturalWidth>0), 'Icono Academy visible');
         await page.locator('#btnCategorias').click();
         await page.waitForFunction(() => document.getElementById('herramientasMenuMovil')?.classList.contains('d-none'));
         await verificarIndicePublico(page, 'vocabulario');

@@ -91,7 +91,7 @@ function lock(message = '') {
   $('contentForm').reset(); $('contentId').value = ''; $('adminToggle').hidden = true; renderNavigation(); status(message);
 }
 async function request(path, options = {}, authenticated = true) {
-  if (!ready) throw new Error('La aula virtual todavía no está habilitada.');
+  if (!ready) throw new Error('LSPedia Academy todavía no está habilitada.');
   const current = generation;
   if (authenticated && (!session || session.expires_at <= Date.now())) { lock('Tu sesión terminó. Vuelve a ingresar.'); throw new Error('Vuelve a ingresar para continuar.'); }
   const headers = { apikey: config.publishableKey, 'Content-Type': 'application/json', ...options.headers };
@@ -161,7 +161,7 @@ function renderNavigation() {
   const internal = Boolean(session && (!$('admin').hidden || selected));
   $('memberBack').hidden = !internal; $('exitMembers').hidden = internal;
   $('exitMembers').textContent = session ? 'Salir a Recursos ↗' : '← Volver a LSPedia';
-  $('memberBack').textContent = !$('admin').hidden ? '← Volver a la biblioteca' : '← Aula virtual';
+  $('memberBack').textContent = !$('admin').hidden ? '← Volver a la biblioteca' : '← LSPedia Academy';
   $('openFavorites').setAttribute('aria-pressed',String(selected==='@favorites')); $('openRecent').setAttribute('aria-pressed',String(selected==='@recent'));
   $('sectionPanel').hidden = !selected; $('categories').hidden = Boolean(selected); $('libraryWelcome').hidden = Boolean(selected);
 }
@@ -390,7 +390,7 @@ $('categoryForm').addEventListener('submit', e => { e.preventDefault(); run(e.su
 }); });
 if (!ready) {
   $('forgotPassword').disabled = true; $('sendRecovery').disabled = true; $('loginButton').disabled = true; $('email').disabled = true; $('password').disabled = true;
-  status('La aula virtual está en preparación. El acceso se habilitará cuando esté lista.');
+  status('LSPedia Academy está en preparación. El acceso se habilitará cuando esté lista.');
 } else {
   receiveRecovery().then(handled => { if (handled) return;
   try { const saved = JSON.parse(sessionStorage.getItem(key) || 'null'); if (saved?.access_token && saved?.user?.id && saved.expires_at > Date.now()) session = saved; } catch (_) {}

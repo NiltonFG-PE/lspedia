@@ -1,4 +1,4 @@
-/* Aula virtual: primera tarjeta de Recursos, en la misma cuadrícula que las demás. */
+/* LSPedia Academy: primera tarjeta de Recursos, en la misma cuadrícula que las demás. */
 #herramientasMenuMovilRow > .herramientas-aula { order: -100 !important; grid-column: auto; }
 html body #herramientasMenuMovil .herr-movil-btn-aula {
     --herr-flecha-color: #163f6a;
@@ -19,3 +19,6 @@ html[data-lsp-tema="dark"] body #herramientasMenuMovil .herr-movil-btn-aula .her
 
 html body #herramientasMenuMovil a.herr-movil-btn-aula,
 html body #herramientasMenuMovil a.herr-movil-btn-aula span { text-decoration: none !important; }
+
+/* Funciones aún no disponibles: no reservar espacio ni prometer su lanzamiento. */
+.sena-ia-search-preview[hidden],.herramientas-proximamente-senas[hidden]{display:none!important}

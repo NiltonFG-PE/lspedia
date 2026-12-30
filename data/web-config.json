@@ -38,15 +38,15 @@
       "descripcion": "Convierte señas en texto y voz",
       "icono": "",
       "orden": 6,
-      "activo": true,
+      "activo": false,
       "etiqueta": "Próximamente"
     },
     "miembros": {
-      "nombre": "Zona de miembros",
-      "icono": "",
+      "nombre": "LSPedia Academy",
+      "icono": "img/icons/lspedia-academy.webp",
       "orden": 7,
       "activo": true,
-      "etiqueta": "Próximamente"
+      "etiqueta": ""
     }
   },
   "header": {

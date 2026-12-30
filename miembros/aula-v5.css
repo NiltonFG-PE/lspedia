@@ -604,3 +604,40 @@ body.aula-approved{--navy:#12314d;--teal:#1f716b;--teal-dark:#1b625e;--ink:#142e
  .aula-approved .lessonlayout .mod.just-completed,.aula-approved .lessonlayout .mod.just-completed .num,.aula-approved .achievement-icon{animation:none}
  .aula-approved .achievement-meter>span,.aula-approved .inline-progress-meter>span{transition:none}
 }
+
+/* Acciones de repaso y temario: mayor legibilidad sin depender solo del color. */
+.aula-approved .review-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 17px}
+.aula-approved .review-actions:has(#undoComplete[hidden]){grid-template-columns:minmax(0,1fr)}
+.aula-approved .review-actions:has(#repeatLesson[hidden]){grid-template-columns:minmax(0,1fr)}
+.aula-approved .review-actions .review-link{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border:1px solid #bcd9d3;border-radius:10px;background:#f0f8f6;color:#235d56;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+.aula-approved .review-actions .review-link:hover{background:#e4f2ee;border-color:#85b8ac;text-decoration:none}
+.aula-approved .review-actions .review-link:active{transform:scale(.985)}
+.aula-approved .review-actions .review-link.undo-link{background:#fff8e9;border-color:#e5d2ab;color:#785519}
+.aula-approved .review-actions .review-link.undo-link:hover{background:#fff0d1;border-color:#cbb07a}
+.aula-approved .review-actions .review-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:8px;background:#dceee8;color:#2a7466;font-size:22px;line-height:1}
+.aula-approved .review-actions .undo-link .review-icon{background:#f5e6c6;color:#886123}
+.aula-approved .review-actions .review-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px;font-weight:500;line-height:1.3}
+.aula-approved .review-actions .review-copy strong{font-size:13px;line-height:1.35;font-weight:750}
+.aula-approved .review-actions .review-copy small{font-size:11px;line-height:1.35;color:#4d726c}
+.aula-approved .review-actions .undo-link .review-copy small{color:#816b40}
+.aula-approved .lessonlayout .module-name{font-size:14px;font-weight:750;line-height:1.4}
+.aula-approved .lessonlayout .module-name small{font-size:12px;font-weight:550}
+.aula-approved .lessonlayout .mod .modtext{font-size:14px;line-height:1.45;font-weight:600;flex:1;min-width:0}
+.aula-approved .lessonlayout .mod .lesson-row-status{font-size:12px;line-height:1.35;font-weight:500}
+.aula-approved .lessonlayout .mod.active .modtext{font-weight:750}
+.aula-approved .lessonlayout .modulechildren.opening:not([hidden]){animation:aula-temario-open .26s cubic-bezier(.2,.7,.2,1) both}
+@keyframes aula-temario-open{from{opacity:.25;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:920px){
+ .aula-approved .lessonlayout .module-name{font-size:15px}
+ .aula-approved .lessonlayout .mod .modtext{font-size:15px}
+ .aula-approved .lessonlayout .modulehead{padding:13px 11px}
+ .aula-approved .lessonlayout .mod{min-height:54px}
+}
+@media(max-width:420px){
+ .aula-approved .review-actions{grid-template-columns:1fr;gap:7px}
+ .aula-approved .review-actions .review-link{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+ .aula-approved .review-actions .review-link{transition:none}
+ .aula-approved .lessonlayout .modulechildren.opening:not([hidden]){animation:none}
+}

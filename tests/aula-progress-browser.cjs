@@ -48,6 +48,9 @@ const playerStub='window.LspPlayer={setIdentity(){},clear(){},load(){},pause(){}
    await page.waitForFunction(()=>document.getElementById('progressNum').textContent==='33%');
    assert.match(await page.locator('#celebration').innerText(),/¡Lección completada!/);
    assert.equal(await page.locator('#undoComplete').isVisible(),true);
+   assert.match(await page.locator('#repeatLesson').innerText(),/Volver al inicio sin perder tu avance/);
+   assert.match(await page.locator('#undoComplete').innerText(),/Marcar como pendiente/);
+   if(mobile)assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true);
    await page.locator('#undoComplete').click();
    await page.waitForFunction(()=>document.getElementById('progressNum').textContent==='0%');
    assert.equal(await page.locator('#celebration').isVisible(),false);
