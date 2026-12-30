@@ -2357,6 +2357,15 @@ function publicarVocabulario_(datos) {
     if (!idQuiz) idQuiz = generarIdQuizUnicoPublicador_(hoja);
   }
 
+  // El inglés de Vocabulario es obligatorio para la validación pública, pero la definición es opcional.
+  // Reutilizar una traducción existente evita consultas y conserva las correcciones manuales.
+  asegurarEncabezadoPublicador_(hoja, 'ingles');
+  asegurarEncabezadoPublicador_(hoja, 'definicionIngles');
+  const inglesPrevio = filaExistente ? obtenerValorFilaPublicador_(hoja, filaExistente, 'ingles') : '';
+  const definicionPrevia = filaExistente ? obtenerValorFilaPublicador_(hoja, filaExistente, 'definicion') : '';
+  const definicionInglesPrevia = filaExistente && String(definicionPrevia || '').trim() === definicion
+    ? obtenerValorFilaPublicador_(hoja, filaExistente, 'definicionIngles') : '';
+  const inglesVocabulario = completarInglesVocabularioPublicador_(palabra, definicion, inglesPrevio, definicionInglesPrevia);
   const valores = {
     palabra: palabra,
     variantes: variantes,
@@ -2369,6 +2378,10 @@ function publicarVocabulario_(datos) {
     definicion: definicion,
     publicarSinImagen: publicarSinImagenFinal
   };
+
+  if (!filaExistente || inglesVocabulario.ingles !== String(inglesPrevio || '').trim()) valores.ingles = inglesVocabulario.ingles;
+  const anteriorDefInglesReal = filaExistente ? obtenerValorFilaPublicador_(hoja, filaExistente, 'definicionIngles') : '';
+  if (!filaExistente || inglesVocabulario.definicionIngles !== String(anteriorDefInglesReal || '').trim()) valores.definicionIngles = inglesVocabulario.definicionIngles;
 
   if (videoFinal && (!filaExistente || !videoAnterior)) {
     valores.fechaPublicacion = lspFechaPublicacionNueva_(datos.fechaPublicacion);
@@ -2409,7 +2422,7 @@ function publicarVocabulario_(datos) {
     idQuiz: idQuiz,
     actualizado: !!filaExistente,
     sincronizacion: sincronizacion,
-    traduccionIngles: null
+    traduccionIngles: inglesVocabulario
   };
 }
 
@@ -2536,6 +2549,32 @@ function publicarEjemploAlfabetizacion_(datos) {
 /* ============================================================
    TRADUCCIÓN AUTOMÁTICA ES -> EN
    ============================================================ */
+
+function terminoInglesUtilPublicador_(valor) {
+  const s = String(valor == null ? '' : valor).trim();
+  return s && !s.startsWith('#') && !/^cargando(?:\.{3}|…)?$/i.test(s) ? s : '';
+}
+
+function completarInglesVocabularioPublicador_(palabra, definicion, ingles, definicionIngles) {
+  const resultado = {ok: false, ingles: terminoInglesUtilPublicador_(ingles), definicionIngles: terminoInglesUtilPublicador_(definicionIngles), mensaje: '', error: ''};
+  const texto = String(palabra || '').trim();
+  const concepto = String(definicion || '').trim();
+  const fallos = [];
+  if (!resultado.ingles && texto) {
+    try { resultado.ingles = terminoInglesUtilPublicador_(LanguageApp.translate(texto, 'es', 'en')); }
+    catch (e) { fallos.push('palabra'); }
+  }
+  if (concepto && !resultado.definicionIngles) {
+    try { resultado.definicionIngles = terminoInglesUtilPublicador_(LanguageApp.translate(concepto, 'es', 'en')); }
+    catch (e) { fallos.push('definición'); }
+  }
+  resultado.ok = Boolean(resultado.ingles);
+  resultado.error = fallos.length ? 'Traducción de Google no disponible para: ' + fallos.join(', ') + '.' : '';
+  resultado.mensaje = resultado.ok
+    ? (concepto && !resultado.definicionIngles ? 'Palabra en inglés guardada; definición en inglés pendiente.' : 'Inglés guardado. Puedes revisarlo y corregirlo desde Editar.')
+    : 'Traducción de la palabra pendiente. Corrígela desde Editar antes de la validación de la versión inglesa.';
+  return resultado;
+}
 
 function crearTraduccionInglesPublicador_(
   palabra,
@@ -3443,14 +3482,13 @@ function traducirFichaLSPedia(datos) {
     );
   }
 
-  if (!definicion) {
-    throw new Error(
-      'Escribe la definición antes de traducir.'
-    );
+  const esVocabulario = datos && datos.origenContenido === 'vocabulario';
+  if (!definicion && !esVocabulario) {
+    throw new Error('Escribe la definición antes de traducir.');
   }
 
   const traduccion =
-    crearTraduccionInglesPublicador_(
+    (esVocabulario ? completarInglesVocabularioPublicador_ : crearTraduccionInglesPublicador_)(
       palabra,
       definicion
     );
@@ -3526,6 +3564,8 @@ function actualizarFichaContenidoLSPedia(datos) {
 
     if (origen === 'vocabulario') {
       asegurarIdsQuizVocabulario_(hoja);
+      asegurarEncabezadoPublicador_(hoja, 'ingles');
+      asegurarEncabezadoPublicador_(hoja, 'definicionIngles');
     }
 
     if (origen === 'diccionario') {
@@ -3903,6 +3943,19 @@ function actualizarFichaContenidoLSPedia(datos) {
     let traduccionFueEditada = false;
     let traduccionRequiereSync = false;
 
+    if (origen === 'vocabulario') {
+      const anteriorIngles = mostrado('ingles');
+      const anteriorDefIngles = mostrado('definicionIngles');
+      const solicitadoIngles = datos && Object.prototype.hasOwnProperty.call(datos, 'ingles') ? String(datos.ingles || '').trim() : anteriorIngles;
+      const solicitadoDefIngles = datos && Object.prototype.hasOwnProperty.call(datos, 'definicionIngles') ? String(datos.definicionIngles || '').trim() : anteriorDefIngles;
+      traduccionFueEditada = solicitadoIngles !== anteriorIngles || solicitadoDefIngles !== anteriorDefIngles;
+      const usarIngles = palabraNueva !== palabraAnterior && solicitadoIngles === anteriorIngles ? '' : solicitadoIngles;
+      const usarDefIngles = definicionNueva !== definicionAnterior && solicitadoDefIngles === anteriorDefIngles ? '' : solicitadoDefIngles;
+      traduccionUsada = completarInglesVocabularioPublicador_(palabraNueva, definicionNueva, usarIngles, usarDefIngles);
+      if (traduccionUsada.ingles !== anteriorIngles) valores.ingles = traduccionUsada.ingles;
+      if (traduccionUsada.definicionIngles !== anteriorDefIngles) valores.definicionIngles = traduccionUsada.definicionIngles;
+    }
+
     if (origen === 'diccionario') {
       const inglesActual =
         mostrado('ingles');
@@ -4044,7 +4097,7 @@ function actualizarFichaContenidoLSPedia(datos) {
             fila
           );
 
-    let sincronizacionIngles = null;
+    let sincronizacionIngles = origen === 'vocabulario' ? traduccionUsada : null;
 
     if (
       origen === 'diccionario' &&

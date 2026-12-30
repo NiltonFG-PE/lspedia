@@ -3103,8 +3103,8 @@
           </button>
 
           <div class="nota">
-            Puedes corregir el inglés manualmente. Si cambias la palabra o la definición
-            en español y no cambias estos campos, Panel LSPedia intentará regenerarlos automáticamente.
+            Puedes corregir el inglés manualmente. Vocabulario solo requiere la palabra traducida;
+            su definición es opcional. Si cambias el texto en español, el panel intentará traducirlo automáticamente.
           </div>
         </div>
 
@@ -5157,7 +5157,7 @@ function rellenarFichaEditor(ficha) {
   if (bloqueTraduccion) {
     bloqueTraduccion.classList.toggle(
       'oculto',
-      esVocabulario || esEjemplos
+      esEjemplos
     );
   }
   if (bloqueSegundaImagen) {
@@ -5308,6 +5308,7 @@ function autotraducirFichaEditor() {
     .traducirFichaLSPedia({
       palabra: palabra.value,
       definicion: definicion.value,
+      origenContenido: (document.getElementById('editOrigen') || {}).value || 'diccionario',
       origenWeb: auth.origenWeb,
       claveMovil: auth.claveMovil
     });
@@ -7464,6 +7465,9 @@ function publicacionCorrecta(
   }
 
 
+  if (resultado.traduccionIngles && resultado.traduccionIngles.mensaje) {
+    mensaje += '<br><br>' + escaparHtml(resultado.traduccionIngles.mensaje);
+  }
   if(resultado.sincronizacion && resultado.sincronizacion.ok === false){
     mostrarEstado('error','⚠️ Guardado en Sheets, pero falta sincronizar. No vuelvas a crear la ficha. Usa Sincronizar todo.<br><br>'+mensaje.replace(encabezado,''));
   } else { mostrarEstado('ok', mensaje); }
