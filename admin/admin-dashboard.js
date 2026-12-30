@@ -182,7 +182,10 @@
     const missingCategory=all.filter(({x})=>!text(x.categoria));
     const missingDefinition=content.dic.filter(x=>!definitionOf(x));
     const brokenNames=all.filter(({x})=>!wordOf(x));
-    return {duplicates,missingImage,missingVideo,missingCategory,missingDefinition,brokenNames,total:all.length};
+    // Coincide con validar_ingles.py: solo entradas del diccionario con contenido y todas las de vocabulario.
+    const englishEntries=all.filter(({x,src})=>src==='Vocabulario'||(wordOf(x)&&text(x.categoria)&&(text(x.video)||text(x.definicion)||text(x.imagen))));
+    const missingEnglish=englishEntries.filter(({x})=>!text(x.ingles)||text(x.ingles).startsWith('#'));
+    return {duplicates,missingImage,missingVideo,missingCategory,missingDefinition,brokenNames,missingEnglish,englishTotal:englishEntries.length,total:all.length};
   }
 
   function categories(content){
@@ -289,6 +292,7 @@
     if(state.audit){
       if(state.audit.duplicates.length)alerts.push({level:'red',title:fmt(state.audit.duplicates.length)+' posible(s) duplicado(s)',detail:'Se detectaron palabras repetidas dentro de la misma sección/categoría.',href:'#salud'});
       if(state.audit.missingImage.length)alerts.push({level:'yellow',title:fmt(state.audit.missingImage.length)+' fichas sin imagen',detail:'Las fichas sin imagen no cuentan como contenido visual completo.',href:'#salud'});
+      if(state.audit.missingEnglish.length)alerts.push({level:'yellow',title:fmt(state.audit.missingEnglish.length)+' términos sin traducción al inglés',detail:'Revisa las columnas de inglés del contenido en Google Sheets.',href:'#salud'});
       if(state.audit.missingCategory.length)alerts.push({level:'yellow',title:fmt(state.audit.missingCategory.length)+' fichas sin categoría',detail:'Conviene corregir la clasificación del contenido.',href:'#salud'});
     }
     if(state.repo&&(!state.repo.dev||!state.repo.main))alerts.push({level:'yellow',title:'Estado de ramas no comprobado',detail:'GitHub no devolvió ambas referencias.',href:'estado.html'});
@@ -333,18 +337,18 @@
   }
 
   function renderFunnel(){
-    const d=state.data30||{};const searches=Number(d.busquedasPorSeccion&&d.busquedasPorSeccion.totalBusquedas)||Number(d.busquedasPopulares&&d.busquedasPopulares.totalBusquedas)||0;const misses=Number(d.busquedasSinResultadoPorSeccion&&d.busquedasSinResultadoPorSeccion.totalBusquedas)||0;const useful=Math.max(0,searches-misses);const ev=d.eventos||[];
+    const d=state.data30||{};const count=v=>v==null||v===''||!Number.isFinite(Number(v))?null:Number(v);const searches=count(d.busquedasPorSeccion?.totalBusquedas)??count(d.busquedasPopulares?.totalBusquedas);const misses=count(d.busquedasSinResultadoPorSeccion?.totalBusquedas);const useful=searches==null||misses==null||misses>searches?null:searches-misses;const ev=d.eventos||[];
     const opens=detectEvent(ev,[/open.*(?:word|ficha|entry)/i,/(?:word|ficha|entry).*open/i,/select_content/i,/view_item/i]);
     const videos=detectEvent(ev,[/video.*(?:play|start)/i,/(?:play|start).*video/i,/youtube.*(?:play|start)/i]);
     const step=(label,val,sub)=>'<div class="funnel-step"><div class="funnel-label">'+esc(label)+'</div><div class="funnel-value">'+(val==null?'—':fmt(val))+'</div><div class="funnel-sub">'+esc(sub)+'</div></div>';
-    $('funnel').innerHTML=step('Búsquedas',searches,'Intentos registrados en 30 días')+step('Con resultado',useful,'Estimación: búsquedas menos búsquedas sin resultado')+step('Ficha abierta',opens,opens==null?'La telemetría actual no expone un evento inequívoco de apertura de ficha':'Evento detectado automáticamente')+step('Video reproducido',videos,videos==null?'La telemetría actual no expone un evento inequívoco de reproducción':'Evento detectado automáticamente');
+    $('funnel').innerHTML=step('Búsquedas',searches,'Intentos registrados en 30 días')+step('Con resultado',useful,useful==null?'Datos insuficientes o inconsistentes para estimar':'Estimación: búsquedas menos búsquedas sin resultado')+step('Ficha abierta',opens,opens==null?'La telemetría actual no expone un evento inequívoco de apertura de ficha':'Evento detectado automáticamente')+step('Video reproducido',videos,videos==null?'La telemetría actual no expone un evento inequívoco de reproducción':'Evento detectado automáticamente');
   }
 
   function renderAudit(){
     if(!state.audit){$('auditGrid').innerHTML=state.contentError?'<div class="notice notice-warn" style="grid-column:1/-1">Inventario no disponible. Actualiza para volver a comprobar.</div>':'<div class="skeleton h130"></div><div class="skeleton h130"></div>';return;}
     const a=state.audit;
     const card=(title,n,cls,desc,items)=>'<article class="card audit-card"><h3>'+esc(title)+'</h3><strong class="'+cls+'">'+fmt(n)+'</strong><p>'+esc(desc)+'</p>'+(items&&items.length?'<ul class="audit-list">'+items.slice(0,5).map(x=>'<li>'+esc(x.palabra||wordOf(x.x)||String(x))+'</li>').join('')+'</ul>':'')+'</article>';
-    $('auditGrid').innerHTML=card('Posibles duplicados',a.duplicates.length,a.duplicates.length?'bad':'good','Misma palabra, sección y categoría.',a.duplicates)+card('Sin imagen',a.missingImage.length,a.missingImage.length?'warn':'good','Fichas sin una ruta de imagen reconocible.',a.missingImage)+card('Sin video',a.missingVideo.length,a.missingVideo.length?'warn':'good','Puede ser válido en Diccionario; revisar según el tipo.',a.missingVideo)+card('Sin categoría',a.missingCategory.length,a.missingCategory.length?'bad':'good','Contenido que necesita clasificación.',a.missingCategory)+card('Diccionario sin definición',a.missingDefinition.length,a.missingDefinition.length?'bad':'good','Entradas sin concepto/definición detectable.',a.missingDefinition)+card('Filas sin palabra',a.brokenNames.length,a.brokenNames.length?'bad':'good','Registros sin nombre de contenido.',a.brokenNames);
+    $('auditGrid').innerHTML=card('Posibles duplicados',a.duplicates.length,a.duplicates.length?'bad':'good','Misma palabra, sección y categoría.',a.duplicates)+card('Sin imagen',a.missingImage.length,a.missingImage.length?'warn':'good','Fichas sin una ruta de imagen reconocible.',a.missingImage)+card('Sin video',a.missingVideo.length,a.missingVideo.length?'warn':'good','Puede ser válido en Diccionario; revisar según el tipo.',a.missingVideo)+card('Sin categoría',a.missingCategory.length,a.missingCategory.length?'bad':'good','Contenido que necesita clasificación.',a.missingCategory)+card('Diccionario sin definición',a.missingDefinition.length,a.missingDefinition.length?'bad':'good','Entradas sin concepto/definición detectable.',a.missingDefinition)+card('Filas sin palabra',a.brokenNames.length,a.brokenNames.length?'bad':'good','Registros sin nombre de contenido.',a.brokenNames)+card('Inglés pendiente',a.missingEnglish.length,a.missingEnglish.length?'warn':'good','Términos ingleses ausentes o con error: '+fmt(a.missingEnglish.length)+' de '+fmt(a.englishTotal)+' revisados.',a.missingEnglish);
   }
 
   function renderDeploy(){
