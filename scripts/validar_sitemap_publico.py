@@ -11,6 +11,7 @@ from generar_sitemap import (
     referencias_vocabulario,
     referencias_categorias,
     construir_sitemap,
+    imagenes_por_ficha,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,7 @@ def main() -> int:
     refs_voc = referencias_vocabulario(vocabulario)
     cats_dic = referencias_categorias(diccionario, "diccionario")
     cats_voc = referencias_categorias(vocabulario, "vocabulario")
-    esperado = construir_sitemap(refs_dic, refs_voc, cats_dic, cats_voc)
+    esperado = construir_sitemap(refs_dic, refs_voc, cats_dic, cats_voc, imagenes_por_ficha(diccionario, vocabulario))
 
     ruta = ROOT / "sitemap.xml"
     if not ruta.is_file():
