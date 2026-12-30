@@ -405,11 +405,17 @@ const server = http.createServer((req, res) => {
             await page.evaluate(() => window.scrollTo({top:400,behavior:'instant'}));
             await page.waitForTimeout(150);
             await page.evaluate(() => window.scrollTo({top:1200,behavior:'instant'}));
+            // La primera medición puede ocurrir antes del evento scroll/ajuste
+            // de layout. Exigir que el menú permanezca visible 400ms seguidos.
+            await page.evaluate(() => { window.__navEstableDesde = 0; });
             await page.waitForFunction(() => {
                 const nav = document.getElementById('mobileBottomNav');
                 const e = getComputedStyle(nav), r = nav.getBoundingClientRect();
-                return !nav.classList.contains('lsp-nav-oculta-scroll') && e.visibility === 'visible' && Number(e.opacity) === 1 && r.height > 0 && r.bottom <= window.innerHeight + 1;
-            }, null, {timeout:3000});
+                const visible = !nav.classList.contains('lsp-nav-oculta-scroll') && e.visibility === 'visible' && Number(e.opacity) === 1 && r.height > 0 && r.bottom <= window.innerHeight + 1;
+                if (!visible) { window.__navEstableDesde = 0; return false; }
+                if (!window.__navEstableDesde) window.__navEstableDesde = performance.now();
+                return performance.now() - window.__navEstableDesde >= 400;
+            }, null, {timeout:4000});
             assert.equal(await navVisible(), true, 'El menú inferior debe reaparecer al terminar de bajar en ' + ruta);
         }
         console.log('PASS: menú inferior del celular reaparece al terminar el desplazamiento');
