@@ -365,7 +365,10 @@ const server = http.createServer((req, res) => {
         await page.locator('.lspedia-idioma-btn[data-idioma="en"]').click();
         await page.waitForFunction(() => /translator/.test(document.getElementById('lspCreador')?.innerText || ''));
         assert.match(await page.locator('#lspCreador').innerText(), /LSP interpreter and translator/);
-        assert.match(await page.locator('#lspCreador').innerText(), /Audiovisual and no-code web creator/);
+        await page.waitForFunction(() => /Audiovisual creator and vibe coder/.test(document.getElementById('lspCreador')?.innerText || ''));
+        assert.match(await page.locator('#lspCreador').innerText(), /Audiovisual creator and vibe coder/);
+        await page.locator('.lspedia-idioma-btn[data-idioma="es"]').click();
+        await page.waitForFunction(() => /Creador audiovisual y vibecoder/.test(document.getElementById('lspCreador')?.innerText || ''));
         console.log('PASS: tarjeta del creador traducida al inglés');
         await context.close();
 

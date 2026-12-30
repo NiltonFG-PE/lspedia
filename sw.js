@@ -12,7 +12,7 @@
    - El panel /admin/ y los laboratorios quedan fuera del fallback público.
    ============================================================ */
 
-const VERSION_APP = "v334";
+const VERSION_APP = "v335";
 const PREFIJO_CACHE = "lspedia-shell-";
 const PREFIJO_RUNTIME = "lspedia-runtime-";
 const CACHE_NOMBRE = PREFIJO_CACHE + VERSION_APP;
@@ -29,6 +29,7 @@ const ARCHIVOS_CASCARON = [
     "./index.html",
     "./licencia.html",
     "img/favicon.png",
+    "img/icons/aula-virtual-recursos-v1.webp",
     "css/estilos.css",
     "css/estilos-base.css",
     "css/quiz.css",
