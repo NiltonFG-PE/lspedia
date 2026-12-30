@@ -1,9 +1,53 @@
 {
-  "generadoEn": "2026-12-08T12:48:39Z",
+  "generadoEn": "2026-12-30T11:02:05Z",
   "metodo": "fechaPublicacion-mixto-con-respaldo-imagen-git-e-historial",
-  "maxItems": 293,
+  "maxItems": 297,
   "diasEtiquetaNuevo": 14,
   "items": [
+    {
+      "id": "",
+      "palabra": "Sur",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/sur.webp",
+      "fecha": "2026-12-08T13:21:52Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T13:21:52Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Oeste",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/oeste.webp",
+      "fecha": "2026-12-08T13:16:15Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T13:16:15Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Norte",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/norte.webp",
+      "fecha": "2026-12-08T13:11:03Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T13:11:03Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
+    {
+      "id": "",
+      "palabra": "Este",
+      "categoria": "Geografía",
+      "imagen": "img/vocabulario/este.webp",
+      "fecha": "2026-12-08T13:07:48Z",
+      "fechaPublicacion": "2026-12-08T05:00:00Z",
+      "publicadoEn": "2026-12-08T13:07:48Z",
+      "origenFecha": "publicadoEn",
+      "fuente": "vocabulario"
+    },
     {
       "id": "",
       "palabra": "Ica",

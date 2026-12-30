@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-30T10:58:53Z",
+  "actualizado": "2026-12-30T11:02:07Z",
   "traducciones": [
     {
       "fuente": "diccionario",
@@ -9492,6 +9492,14 @@
     },
     {
       "fuente": "vocabulario",
+      "palabra": "Este",
+      "categoria": "Geografía",
+      "ingles": "East",
+      "aliases": [],
+      "definicionIngles": ""
+    },
+    {
+      "fuente": "vocabulario",
       "palabra": "Examinar",
       "categoria": "Verbos",
       "ingles": "To examine",
@@ -10052,6 +10060,14 @@
     },
     {
       "fuente": "vocabulario",
+      "palabra": "Norte",
+      "categoria": "Geografía",
+      "ingles": "North",
+      "aliases": [],
+      "definicionIngles": ""
+    },
+    {
+      "fuente": "vocabulario",
       "palabra": "Nos vemos",
       "categoria": "Cortesía",
       "ingles": "See you",
@@ -10119,6 +10135,14 @@
       "palabra": "Ocupado",
       "categoria": "Adjetivos",
       "ingles": "Busy",
+      "aliases": [],
+      "definicionIngles": ""
+    },
+    {
+      "fuente": "vocabulario",
+      "palabra": "Oeste",
+      "categoria": "Geografía",
+      "ingles": "West",
       "aliases": [],
       "definicionIngles": ""
     },
@@ -10495,6 +10519,14 @@
       "palabra": "Suegro",
       "categoria": "Familia y relaciones personales",
       "ingles": "Father-in-law",
+      "aliases": [],
+      "definicionIngles": ""
+    },
+    {
+      "fuente": "vocabulario",
+      "palabra": "Sur",
+      "categoria": "Geografía",
+      "ingles": "South",
       "aliases": [],
       "definicionIngles": ""
     },
