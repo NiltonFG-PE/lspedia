@@ -303,11 +303,10 @@ const server = http.createServer((req, res) => {
         assert.equal(await page.locator('#bloqueBuscador').isVisible(), true);
         assert.equal(await page.locator('#lspCreador').isVisible(), true);
         const textoCreador = await page.locator('#lspCreador').innerText();
-        assert.match(textoCreador, /Nilton Fernández G\./);
-        assert.match(textoCreador, /Intérprete y traductor de LSP/);
-        assert.match(textoCreador, /Creador audiovisual y web no-code/);
-        assert.doesNotMatch(textoCreador, /Creador de LSPedia/);
-        assert.doesNotMatch(textoCreador, /Soy el creador|CREADOR/, 'La tarjeta solo lleva nombre y roles');
+        const perfilCreador = JSON.parse(fs.readFileSync(path.join(root,'data/web-config.json'),'utf8')).perfiles.nilton;
+        for (const campo of ['nombre','cargo','detalle','etiqueta']) {
+            assert.ok(textoCreador.toLocaleLowerCase('es').includes(perfilCreador[campo].toLocaleLowerCase('es')), 'La tarjeta debe respetar el perfil publicado: ' + campo);
+        }
         const cajaCreador = await page.locator('#lspCreador').boundingBox();
         const cajaBuscador = await page.locator('#bloqueBuscador').boundingBox();
         assert.ok(cajaCreador.y + cajaCreador.height <= cajaBuscador.y + 2, 'La tarjeta del creador va encima del buscador');
@@ -426,8 +425,10 @@ const server = http.createServer((req, res) => {
         const columnas = await page.evaluate(() => getComputedStyle(document.getElementById('herramientasMenuMovilRow')).gridTemplateColumns.split(' ').length);
         assert.equal(columnas, 3, 'Recursos debe tener 3 columnas en pantallas anchas');
         await page.waitForTimeout(1200); // termina la animación de entrada
-        const posiciones = await page.evaluate(() => ['btnHerrMovilChatEspanol','btnHerrMovilAlfabetizacion','btnHerrMovilJugar'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().top)));
+        const posiciones = await page.evaluate(() => ['btnZonaMiembros','btnHerrMovilChatEspanol','btnHerrMovilAlfabetizacion'].map(id => Math.round(document.getElementById(id).getBoundingClientRect().top)));
         assert.equal(new Set(posiciones).size, 1, 'Las tres primeras tarjetas van en la misma fila');
+        assert.equal(await page.locator('#btnZonaMiembros').getAttribute('href'), '/aula/');
+        assert.match(await page.locator('#btnZonaMiembros').innerText(), /Aula virtual/i);
         await page.locator('#btnCategorias').click();
         await page.waitForFunction(() => document.getElementById('herramientasMenuMovil')?.classList.contains('d-none'));
         await verificarIndicePublico(page, 'vocabulario');
