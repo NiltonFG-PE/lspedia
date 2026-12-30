@@ -22,21 +22,24 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new 
   await page.waitForFunction(()=>!document.getElementById('start').disabled);
   assert.ok(count('todos')>0);assert.equal(await page.locator('#total').innerText(),countText(count('todos')));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  // The manual rounds shouldn't depend on device motion or pending sensor timers.
+  if(await page.locator('#motion').getAttribute('aria-checked')==='true')await page.locator('#motion').click();
+  await page.locator('[data-orientation="portrait"]').click();
   await page.locator('[data-deck="vocabulario"]').click();await page.selectOption('#category','Colores');
   assert.ok(count('vocabulario','Colores')>=3);assert.equal(await page.locator('#total').innerText(),countText(count('vocabulario','Colores')));
   await page.locator('#start').click();await page.locator('#begin').waitFor({state:'visible'});
   await page.clock.install();await page.locator('#begin').click();await page.clock.runFor(3100);
   assert.equal(await page.locator('#card-category').innerText(),'Colores');
   assert.ok(await page.locator('#card-image').evaluate(i=>i.complete&&i.naturalWidth>0));
-  const firstColor=await page.locator('#card').evaluate(e=>getComputedStyle(e).backgroundColor);
+  const firstColor=await page.locator('#card').evaluate(e=>getComputedStyle(e).backgroundImage);
   assert.ok(await page.locator('#card-word').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=32 && e.scrollWidth<=e.clientWidth+1),'Color con texto grande y sin recorte en 390px');
-  await page.locator('#correct').click();await page.clock.runFor(900);assert.notEqual(await page.locator('#card').evaluate(e=>getComputedStyle(e).backgroundColor),firstColor);assert.equal(await page.locator('#score').innerText(),'✓ 1');
+  await page.locator('#correct').click();await page.clock.runFor(900);assert.notEqual(await page.locator('#card').evaluate(e=>getComputedStyle(e).backgroundImage),firstColor);assert.equal(await page.locator('#score').innerText(),'✓ 1');
   await page.locator('#pass').click();await page.clock.runFor(900);
   await page.locator('#pause').click();const time=await page.locator('#time').innerText();await page.clock.runFor(15000);assert.equal(await page.locator('#time').innerText(),time);
   await page.locator('#resume').click();await page.clock.runFor(61000);await page.locator('#results').waitFor({state:'visible'});
   assert.equal(await page.locator('#final-correct').innerText(),'1');assert.equal(await page.locator('#final-pass').innerText(),'1');
   console.log('PASS: mobile vocabulary category, real images, correct/pass, pause freezes timer, timeout results');
-  await page.locator('#menu').click();
+  await page.locator('#menu').click();await page.waitForFunction(()=>history.state?.adivinaScreen!=='turn');
   await page.locator('[data-orientation="landscape"]').click();
   assert.equal(await page.locator('[data-orientation="landscape"]').getAttribute('aria-pressed'),'true');
   await page.locator('[data-deck="Profesiones"]').click();
@@ -54,18 +57,19 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+new 
   assert.equal(await page.locator('#final-correct').innerText(),String(professions));assert.match(await page.locator('#end-reason').innerText(),/todas/);
   assert.equal(new Set(await page.locator('.review-word').allTextContents()).size,professions);
   console.log('PASS: explicit landscape mode, unlimited round, unique profession cards (images or emojis), deck exhaustion');
-  await page.locator('#menu').click();await page.locator('#motion').click();await page.clock.runFor(4100);assert.match(await page.locator('#sensor-status').innerText(),/No llegan datos/);
+  await page.locator('#menu').click();await page.waitForFunction(()=>history.state?.adivinaScreen!=='turn');await page.locator('#motion').click();await page.clock.runFor(4100);assert.match(await page.locator('#sensor-status').innerText(),/No llegan datos/);
   // Send orientation readings as a real device would; verify gate through the UI.
   await page.locator('#motion').click();
   async function sensor(beta,gamma=0){await page.evaluate(({beta,gamma})=>{const e=new Event('deviceorientation');Object.defineProperties(e,{beta:{value:beta},gamma:{value:gamma}});window.dispatchEvent(e);},{beta,gamma});}
+  const samples=async(beta,gamma=0,n=6,step=100)=>{for(let i=0;i<n;i++){await sensor(beta,gamma);await page.clock.runFor(step);}};
   await sensor(90);await page.locator('#start').click();await page.locator('#begin').click();await page.clock.runFor(3100);
-  await sensor(90);await page.clock.runFor(350);await sensor(90);await sensor(140);await page.clock.runFor(200);await sensor(140);
-  // Return to center while feedback is still visible; do not lose this movement.
-  await sensor(90);await page.clock.runFor(110);await sensor(90);await page.clock.runFor(600);
-  assert.equal(await page.locator('#score').innerText(),'✓ 1');
-  await sensor(120);await page.clock.runFor(110);await sensor(120);await page.clock.runFor(700);assert.equal(await page.locator('#score').innerText(),'✓ 2');
-  await sensor(120);await page.clock.runFor(500);await sensor(120);assert.equal(await page.locator('#score').innerText(),'✓ 2');
-  await sensor(0,90);await page.clock.runFor(350);await sensor(0,90);await sensor(0,40);await page.clock.runFor(200);await sensor(0,40);await page.clock.runFor(900);
+  // Neutral samples arm the gate; sustained tilt counts once, even when held.
+  await samples(90);await samples(140,0,5);assert.equal(await page.locator('#score').innerText(),'✓ 1');
+  // Return to center while feedback is visible; the next sustained tilt counts.
+  await samples(90,0,8);await samples(140,0,5);assert.equal(await page.locator('#score').innerText(),'✓ 2');
+  await samples(140,0,12);assert.equal(await page.locator('#score').innerText(),'✓ 2');
+  // Re-arm in the other orientation and tilt the opposite direction.
+  await samples(0,90,8);await samples(0,40,6);await page.clock.runFor(900);
   await page.locator('#pause').click();await page.locator('#finish').click();assert.equal(await page.locator('#final-pass').innerText(),'1');
   console.log('PASS: missing sensor fallback, simulated down/up, duplicate tilt rejected, both orientations');
   await page.goBack();await page.locator('#home').waitFor({state:'visible'});
