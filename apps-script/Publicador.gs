@@ -9452,6 +9452,40 @@ function rutasImagenesLotePublicador22_(fila, comprobarRutaLote) {
   return salida;
 }
 
+// Las importaciones parciales no deben borrar traducciones ya revisadas.
+function prepararInglesLotePublicador_(hoja, existente, fila, palabra, definicion, publicable) {
+  const anterior = function(campo) {
+    return existente ? String(obtenerValorFilaPublicador_(hoja, existente, campo) || '').trim() : '';
+  };
+  const inglesAnterior = anterior('ingles');
+  const definicionInglesAnterior = anterior('definicionIngles');
+  const mismaDefinicion = anterior('definicion') === definicion;
+  const ingles = terminoInglesUtilPublicador_(fila.ingles) || terminoInglesUtilPublicador_(inglesAnterior);
+  const definicionIngles = terminoInglesUtilPublicador_(fila.definicionIngles) ||
+    (mismaDefinicion ? terminoInglesUtilPublicador_(definicionInglesAnterior) : '');
+  const traduccion = publicable
+    ? completarInglesVocabularioPublicador_(palabra, definicion, ingles, definicionIngles)
+    : {ok:!!ingles, ingles:ingles, definicionIngles:definicionIngles};
+  const valores = {};
+  if (!existente || traduccion.ingles !== inglesAnterior) valores.ingles = traduccion.ingles;
+  if (!existente || traduccion.definicionIngles !== definicionInglesAnterior) valores.definicionIngles = traduccion.definicionIngles;
+  return {valores:valores, pendiente:!!publicable && (!traduccion.ok || (!!definicion && !traduccion.definicionIngles))};
+}
+
+function sincronizarSeccionesLotePublicador_(afectados, ejecutar) {
+  const resultados = [];
+  ['diccionario','vocabulario','ejemplos'].forEach(function(seccion) {
+    if (!afectados[seccion]) return;
+    try {
+      const r = ejecutar(seccion);
+      resultados.push(Object.assign({}, r, {seccion:seccion, ok:!!(r && r.ok)}));
+    } catch (error) {
+      resultados.push({seccion:seccion, ok:false, error:String(error && error.message || error)});
+    }
+  });
+  return resultados;
+}
+
 function publicarLotePublicadorLSPedia(datos) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) throw new Error('El Publicador está ocupado. Intenta nuevamente.');
@@ -9473,6 +9507,8 @@ function publicarLotePublicadorLSPedia(datos) {
   asegurarEncabezadoPublicador_(hojaDic, 'etiquetas');
   asegurarEncabezadoPublicador_(hojaDic, 'publicarSinImagen');
   asegurarEncabezadoPublicador_(hojaVoc, 'etiquetas');
+  asegurarEncabezadoPublicador_(hojaVoc, 'ingles');
+  asegurarEncabezadoPublicador_(hojaVoc, 'definicionIngles');
   const categoriasDic = obtenerValoresUnicosPublicador_(hojaDic,'categoria');
   const categoriasVoc = obtenerValoresUnicosPublicador_(hojaVoc,'categoria');
   const rutasExistentes = {};
@@ -9485,7 +9521,7 @@ function publicarLotePublicadorLSPedia(datos) {
     if (ruta && !rutasExistentes[ruta]) throw new Error('No existe en GitHub la imagen: ' + ruta);
     return ruta;
   }
-  const resumen = { creados:0, actualizados:0, borradores:0, sinVideoQuiz:0, errores:[], tipos:{} };
+  const resumen = { creados:0, actualizados:0, borradores:0, sinVideoQuiz:0, errores:[], traduccionesPendientes:[], tipos:{} };
   const afectados = { diccionario:false, vocabulario:false, ejemplos:false };
 
   filas.forEach(function(origenFila, indice) {
@@ -9502,32 +9538,37 @@ function publicarLotePublicadorLSPedia(datos) {
         if (!categoria) throw new Error('Falta categoría.');
         const real = categoriasDic.find(function(x){return normalizarClavePublicador_(x)===normalizarClavePublicador_(categoria);});
         if (!real) throw new Error('La categoría "' + categoria + '" no existe en Diccionario.');
-        const definicion = String(fila.definicion || '').trim();
         const imagenesLote = rutasImagenesLotePublicador22_(fila, comprobarRutaLote);
         const video = fila.video ? extraerYoutubeIdPublicador_(fila.video) : '';
         if (fila.video && !video) throw new Error('Video de YouTube inválido.');
         const existente = buscarFilaExistentePublicador_(hojaDic,palabra,real);
         const antes = existente ? snapshotFilaPublicador_(hojaDic,existente) : null;
+        const definicion = String(Object.prototype.hasOwnProperty.call(fila,'definicion') ? fila.definicion || '' : (existente ? obtenerValorFilaPublicador_(hojaDic,existente,'definicion') : '') || '').trim();
         const imagenAnterior = existente ? obtenerValorFilaPublicador_(hojaDic, existente, 'imagen') : '';
         const videoAnterior = existente ? obtenerValorFilaPublicador_(hojaDic, existente, 'video') : '';
         const fechaAnterior = existente ? obtenerValorFilaPublicador_(hojaDic, existente, 'fechaPublicacion') : '';
         const imagenFinal = imagenesLote.length ? imagenesLote.join(', ') : imagenAnterior;
         const videoFinal = video || videoAnterior;
         const etiquetas = normalizarEtiquetasTaxonomiaPublicador23_(fila.etiquetas);
-        const publicarSinImagen = !!definicion && esSiPublicador_(fila.publicarSinImagen) ? 'SI' : '';
-        const valores = {
-          palabra:palabra, variantes:limpiarTextoPublicador_(fila.variantes), definicion:definicion,
-          categoria:real, etiquetas:etiquetas.join(', '),
-          video:videoFinal, imagen:imagenFinal, publicarSinImagen:publicarSinImagen, senaSugerida:'',
-          ingles:limpiarTextoPublicador_(fila.ingles), definicionIngles:String(fila.definicionIngles || '').trim()
-        };
+        const autorizacion = Object.prototype.hasOwnProperty.call(fila,'publicarSinImagen') ? fila.publicarSinImagen : (existente ? obtenerValorFilaPublicador_(hojaDic,existente,'publicarSinImagen') : '');
+        const publicarSinImagen = !!definicion && esSiPublicador_(autorizacion) ? 'SI' : '';
+        const inglesLote = prepararInglesLotePublicador_(hojaDic,existente,fila,palabra,definicion,!!(imagenFinal || (definicion && publicarSinImagen === 'SI') || existente));
+        const valores = Object.assign({
+          palabra:palabra,
+          categoria:real, video:videoFinal, imagen:imagenFinal, publicarSinImagen:publicarSinImagen
+        }, inglesLote.valores);
+        if (!existente || Object.prototype.hasOwnProperty.call(fila,'definicion')) valores.definicion = definicion;
+        if (!existente || Object.prototype.hasOwnProperty.call(fila,'variantes')) valores.variantes = limpiarTextoPublicador_(fila.variantes);
+        if (!existente || Object.prototype.hasOwnProperty.call(fila,'etiquetas')) valores.etiquetas = etiquetas.join(', ');
+        if (!existente) valores.senaSugerida = '';
         if (videoFinal && !fechaAnterior) valores.fechaPublicacion = new Date();
         let numero;
         if (existente) { actualizarFilaPublicador_(hojaDic,existente,valores); numero=existente; resumen.actualizados++; }
         else { numero=escribirFilaPublicador_(hojaDic,valores); resumen.creados++; }
+        if (inglesLote.pendiente) resumen.traduccionesPendientes.push({fila:indice+1,palabra:palabra});
         if (!(imagenFinal || (definicion && publicarSinImagen === 'SI'))) resumen.borradores++;
-        registrarHistorialPublicador_(existente?'actualizar':'crear','diccionario',hojaDic,numero,palabra,antes,snapshotFilaPublicador_(hojaDic,numero));
         afectados.diccionario = true;
+        registrarHistorialPublicador_(existente?'actualizar':'crear','diccionario',hojaDic,numero,palabra,antes,snapshotFilaPublicador_(hojaDic,numero));
       } else if (tipo === 'vocabulario') {
         const categoria = limpiarTextoPublicador_(fila.categoria);
         if (!categoria) throw new Error('Falta categoría.');
@@ -9546,19 +9587,24 @@ function publicarLotePublicadorLSPedia(datos) {
         const imagenFinal = imagenesLote.length ? imagenesLote.join(', ') : imagenAnterior;
         const videoFinal = video || videoAnterior;
         const etiquetas = normalizarEtiquetasTaxonomiaPublicador23_(fila.etiquetas);
-        const valores = {
-          palabra:palabra, variantes:limpiarTextoPublicador_(fila.variantes),
-          definicion:String(fila.definicion||'').trim(), categoria:real, etiquetas:etiquetas.join(', '),
+        const definicion = String(Object.prototype.hasOwnProperty.call(fila,'definicion') ? fila.definicion || '' : (existente ? obtenerValorFilaPublicador_(hojaVoc,existente,'definicion') : '') || '').trim();
+        const inglesLote = prepararInglesLotePublicador_(hojaVoc,existente,fila,palabra,definicion,!!imagenFinal);
+        const valores = Object.assign({
+          palabra:palabra, categoria:real,
           nivel:nivel, video:videoFinal, imagen:imagenFinal
-        };
+        }, inglesLote.valores);
+        if (!existente || Object.prototype.hasOwnProperty.call(fila,'definicion')) valores.definicion = definicion;
+        if (!existente || Object.prototype.hasOwnProperty.call(fila,'variantes')) valores.variantes = limpiarTextoPublicador_(fila.variantes);
+        if (!existente || Object.prototype.hasOwnProperty.call(fila,'etiquetas')) valores.etiquetas = etiquetas.join(', ');
         if (videoFinal && !fechaAnterior) valores.fechaPublicacion = new Date();
         let numero;
         if (existente) { actualizarFilaPublicador_(hojaVoc,existente,valores); numero=existente; resumen.actualizados++; }
         else { numero=escribirFilaPublicador_(hojaVoc,valores); resumen.creados++; }
         if (!imagenFinal) resumen.borradores++;
         if (!videoFinal) resumen.sinVideoQuiz++;
-        registrarHistorialPublicador_(existente?'actualizar':'crear','vocabulario',hojaVoc,numero,palabra,antes,snapshotFilaPublicador_(hojaVoc,numero));
+        if (inglesLote.pendiente) resumen.traduccionesPendientes.push({fila:indice+1,palabra:palabra});
         afectados.vocabulario = true;
+        registrarHistorialPublicador_(existente?'actualizar':'crear','vocabulario',hojaVoc,numero,palabra,antes,snapshotFilaPublicador_(hojaVoc,numero));
       } else if (tipo === 'alfabetizacion' || tipo === 'ejemplos') {
         const caracter = limpiarTextoPublicador_(fila.caracter).toUpperCase();
         const nivel = limpiarTextoPublicador_(fila.nivel);
@@ -9577,8 +9623,8 @@ function publicarLotePublicadorLSPedia(datos) {
         if (existente) { actualizarFilaPublicador_(hojaEje,existente,valores); numero=existente; resumen.actualizados++; }
         else { numero=escribirFilaPublicador_(hojaEje,valores); resumen.creados++; }
         if (!imagenFinal) resumen.borradores++;
-        registrarHistorialPublicador_(existente?'actualizar':'crear','ejemplos',hojaEje,numero,palabra,antes,snapshotFilaPublicador_(hojaEje,numero));
         afectados.ejemplos = true;
+        registrarHistorialPublicador_(existente?'actualizar':'crear','ejemplos',hojaEje,numero,palabra,antes,snapshotFilaPublicador_(hojaEje,numero));
       } else {
         throw new Error('Tipo no permitido: ' + tipo);
       }
@@ -9588,13 +9634,13 @@ function publicarLotePublicadorLSPedia(datos) {
   });
 
   SpreadsheetApp.flush();
-  if (afectados.vocabulario) asegurarIdsQuizVocabulario_(hojaVoc);
-  const sincronizaciones = [];
-  if (afectados.diccionario) sincronizaciones.push(sincronizarDiccionarioJsonSinLockPublicador_());
-  if (afectados.vocabulario) sincronizaciones.push(sincronizarVocabularioJsonSinLockPublicador_());
-  if (afectados.ejemplos) sincronizaciones.push(sincronizarAlfabetizacionJsonSinLockPublicador_());
-  resumen.sincronizaciones = sincronizaciones;
-  resumen.ok = resumen.errores.length === 0;
+  resumen.sincronizaciones = sincronizarSeccionesLotePublicador_(afectados,function(seccion) {
+    if (seccion === 'diccionario') return sincronizarDiccionarioJsonSinLockPublicador_();
+    if (seccion === 'vocabulario') return sincronizarVocabularioJsonSinLockPublicador_();
+    return sincronizarAlfabetizacionJsonSinLockPublicador_();
+  });
+  resumen.ok = resumen.errores.length === 0 && resumen.traduccionesPendientes.length === 0 &&
+    resumen.sincronizaciones.every(function(r){return r.ok;});
   return resumen;
 
   } finally {

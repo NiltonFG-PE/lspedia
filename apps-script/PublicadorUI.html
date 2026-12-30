@@ -8613,7 +8613,7 @@ function parsearLotePublicador22(texto) {
     tipo:'tipo', palabra:'palabra', variantes:'variantes', definicion:'definicion', concepto:'definicion', categoria:'categoria',
     grupo:'grupo', grupotematico:'grupo', etiquetas:'etiquetas', tags:'etiquetas',
     nivel:'nivel', video:'video', youtube:'video', imagen:'imagen', imagenprincipal:'imagen', imagen2:'imagen2', segundaimagen:'imagen2',
-    caracter:'caracter', letra:'caracter', orden:'orden', ingles:'ingles', definicioningles:'definicionIngles'
+    caracter:'caracter', letra:'caracter', orden:'orden', ingles:'ingles', definicioningles:'definicionIngles', publicarsinimagen:'publicarSinImagen'
   };
   if (cabeceras.indexOf('palabra') === -1) throw new Error('No encuentro la columna “palabra”.');
   return lineas.slice(1).map(function(linea) {
@@ -8647,7 +8647,8 @@ function previsualizarLotePublicador22() {
 }
 
 function publicarLotePublicador22() {
-  if (!PUBLICADOR_LOTE_22.length) previsualizarLotePublicador22();
+  // Se vuelve a leer el texto: una vista previa antigua no debe publicarse.
+  previsualizarLotePublicador22();
   if (!PUBLICADOR_LOTE_22.length) return;
   if (!window.confirm('¿Procesar ' + PUBLICADOR_LOTE_22.length + ' filas? Se crearán o actualizarán registros y luego se sincronizarán los JSON afectados.')) return;
   const boton = document.getElementById('btnPublicarLote22');
@@ -8658,13 +8659,23 @@ function publicarLotePublicador22() {
     .withSuccessHandler(function(r) {
       if (boton) { boton.disabled=false; boton.textContent='🚀 Procesar lote'; }
       r = r || {};
-      let html = '<div class="control-item ' + ((r.errores || []).length ? 'aviso' : 'ok') + '"><b>' +
-        ((r.errores || []).length ? '⚠️ Lote terminado con observaciones' : '✅ Lote procesado') + '</b><br>' +
+      const fallosSync = (r.sincronizaciones || []).filter(function(x){return !x.ok;});
+      const traduccionesPendientes = r.traduccionesPendientes || [];
+      const observaciones = !!((r.errores || []).length || fallosSync.length || traduccionesPendientes.length);
+      let html = '<div class="control-item ' + (observaciones ? 'aviso' : 'ok') + '"><b>' +
+        (observaciones ? '⚠️ Lote terminado con observaciones' : '✅ Lote procesado') + '</b><br>' +
         'Creados ' + Number(r.creados || 0) + ' · actualizados ' + Number(r.actualizados || 0) +
         ' · borradores ' + Number(r.borradores || 0) +
         ' · sin video para Quiz ' + Number(r.sinVideoQuiz || 0) + '</div>';
       if ((r.errores || []).length) {
         html += '<div class="control-lista">' + r.errores.map(function(e){ return '<div class="control-item error">Fila ' + Number(e.fila || 0) + ': ' + escaparHtmlPublicador(e.mensaje || '') + '</div>'; }).join('') + '</div>';
+      }
+      if (fallosSync.length) {
+        html += '<div class="control-item aviso"><b>Filas guardadas en Sheets; sincronización pendiente.</b><br>No repitas el lote. Usa Sincronizar JSON para volver a intentar.</div>' +
+          fallosSync.map(function(e){return '<div class="control-item error">'+escaparHtmlPublicador(e.seccion+': '+(e.error || 'Sincronización no completada'))+'</div>';}).join('');
+      }
+      if (traduccionesPendientes.length) {
+        html += '<div class="control-item aviso"><b>Traducciones pendientes: '+traduccionesPendientes.length+'</b><br>'+traduccionesPendientes.map(function(e){return escaparHtmlPublicador('Fila '+e.fila+': '+e.palabra);}).join('<br>')+'</div>';
       }
       mostrarControlResultado22('previewLotePublicador22', html);
       recargarDatosPublicador();
