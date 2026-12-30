@@ -118,7 +118,6 @@ def validar_integracion_frontend():
     texto_actualizador_nuevo = actualizador_nuevo.read_text(encoding="utf-8")
     texto_workflow_vocab = workflow_vocab.read_text(encoding="utf-8")
     texto_quiz = quiz.read_text(encoding="utf-8")
-    texto_sw = sw.read_text(encoding="utf-8")
 
     requeridos_modulo = [
         "window.obtenerBancoHoja2 = obtener",
@@ -130,10 +129,15 @@ def validar_integracion_frontend():
     if faltantes:
         raise AssertionError("vocabulario-publico.js incompleto: " + ", ".join(faltantes))
 
-    if "js/vocabulario-publico.js" not in (ROOT / "index.html").read_text(encoding="utf-8"):
+    # Verificar la URL exacta (también el parámetro de versión): precargar
+    # solo la ruta sin versión no permite encontrarla en la caché offline.
+    from validar_presupuesto_frontend import recursos_shell
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    match = re.search(r'<script\b[^>]*\bsrc=["\'](js/vocabulario-publico\.js(?:\?[^"\']*)?)["\']', html)
+    if not match:
         raise AssertionError("index.html no carga la fuente pública esencial vocabulario-publico.js")
-    if '"js/vocabulario-publico.js"' not in texto_sw:
-        raise AssertionError("sw.js no cachea vocabulario-publico.js")
+    if match.group(1) not in recursos_shell():
+        raise AssertionError("sw.js no cachea la URL exacta de vocabulario-publico.js")
 
     # El generador estático debe obedecer la regla pública por imagen, no la del Quiz.
     requeridos_generador = [
