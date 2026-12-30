@@ -7166,7 +7166,9 @@ async function datosAlfabetizacion() {
 
 let PUBLICADOR_DECISION_SIN_IMAGEN = null;
 
-async function publicar() {
+async function publicar(revision) {
+  if (!revision || window.p26RevisionActiva31 !== revision) return;
+  const tipoPublicacion = revision.tipo;
 
   const boton =
     document.getElementById(
@@ -7191,7 +7193,7 @@ async function publicar() {
 
 
     if (
-      tipoActual ===
+      tipoPublicacion ===
       'diccionario'
     ) {
 
@@ -7199,7 +7201,7 @@ async function publicar() {
         await datosDiccionario();
 
     } else if (
-      tipoActual ===
+      tipoPublicacion ===
       'vocabulario'
     ) {
 
@@ -7213,11 +7215,14 @@ async function publicar() {
     }
 
 
-    datos.fechaPublicacion = document.getElementById(({diccionario:'dic',vocabulario:'voc',alfabetizacion:'alf'})[tipoActual]+'FechaPublicacion').value || lspHoyPublicadorPeru();
+    if (tipoActual !== tipoPublicacion || window.firmaFichaPublicador31(tipoPublicacion) !== revision.firma) {
+      throw new Error('La ficha cambió durante la preparación. Revisa antes de publicar.');
+    }
+    datos.fechaPublicacion = document.getElementById(({diccionario:'dic',vocabulario:'voc',alfabetizacion:'alf'})[tipoPublicacion]+'FechaPublicacion').value || lspHoyPublicadorPeru();
     datos.origenWeb = CONTEXTO_PUBLICADOR.modoWeb;
     datos.claveMovil = CONTEXTO_PUBLICADOR.claveMovil;
 
-    if (tipoActual === 'diccionario' && PUBLICADOR_DECISION_SIN_IMAGEN) {
+    if (tipoPublicacion === 'diccionario' && PUBLICADOR_DECISION_SIN_IMAGEN) {
       datos.publicarSinImagenDecidido = true;
       datos.publicarSinImagen = !!PUBLICADOR_DECISION_SIN_IMAGEN.publicar;
       PUBLICADOR_DECISION_SIN_IMAGEN = null;
@@ -7229,19 +7234,20 @@ async function publicar() {
     google.script.run
 
       .withSuccessHandler(
-        function(r){ window.LSPProgreso31.detener(); if(!r||r.ok!==true){publicacionFallida(new Error('El servidor no confirmó el guardado.'));return;} publicacionCorrecta(r); }
+        function(r){ window.desbloquearRevisionPublicador31(revision); window.LSPProgreso31.detener(); if(!r||r.ok!==true){publicacionFallida(new Error('El servidor no confirmó el guardado.'));return;} publicacionCorrecta(r); }
       )
 
       .withFailureHandler(
-        function(e){ window.LSPProgreso31.detener(); publicacionFallida(e); }
+        function(e){ window.desbloquearRevisionPublicador31(revision); window.LSPProgreso31.detener(); publicacionFallida(e); }
       )
 
       .publicarContenidoLSPedia(
-        (window.Panel30?(Panel30.begin(tipoActual),datos):datos)
+        (window.Panel30?(Panel30.begin(tipoPublicacion),datos):datos)
       );
 
 
   } catch (error) {
+    window.desbloquearRevisionPublicador31(revision);
     if(window.LSPProgreso31)window.LSPProgreso31.detener();
 
     publicacionFallida(
@@ -9730,7 +9736,85 @@ document.addEventListener('input',function(e){if(e.target&&/^(dic|voc|alf)/.test
 
 // Preflight unificado + decisión premium.
 var p26NumeroRevision = 0;
-ejecutarPreflightPublicador22=function(publicarDespues){if(!['diccionario','vocabulario','alfabetizacion'].includes(tipoActual))return;var botonActual=document.getElementById('btnPublicar');if(botonActual&&botonActual.disabled)return;actualizarEstadoPrevioPublicacion();var datosRevision=payloadPreflightPublicador22(),firmaRevision=JSON.stringify(datosRevision),numeroRevision=++p26NumeroRevision;var cont=document.getElementById('preflightServidorPublicador22'),boton=document.getElementById('btnPublicar');if(cont)cont.innerHTML='<div class="preflight-linea22">⏳ Revisando reglas, duplicados y recursos...</div>';p26Progreso(0,'Revisando reglas y datos…');if(publicarDespues&&boton){boton.disabled=true;boton.textContent='🔎 Revisando...';}google.script.run.withSuccessHandler(async function(r){if(numeroRevision!==p26NumeroRevision)return;if(JSON.stringify(payloadPreflightPublicador22())!==firmaRevision){if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}p26Progreso(0,'',true);actualizarEstadoPrevioPublicacion();if(cont)cont.textContent='Los campos cambiaron. Vuelve a revisar antes de publicar.';return;}actualizarEstadoPrevioPublicacion();renderPreflightPublicador22(r);if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}if(!publicarDespues){p26Progreso(0,'',true);return;}if(!r||!r.ok){mostrarEstado('error','❌ Corrige los puntos marcados antes de guardar.');p26PintarEstado();p26Progreso(0,'',true);return;}var motor=p26ReglasFormulario(tipoActual);if(motor.bloqueos.length){mostrarEstado('error','❌ '+motor.bloqueos.join(' '));p26PintarEstado();p26Progreso(0,'',true);return;}PUBLICADOR_DECISION_SIN_IMAGEN=null;p26Progreso(20,'Revisión completada. Preparando recursos…');if(tipoActual==='diccionario'&&(r.requiereConfirmacionSinImagen||motor.decision==='concepto-sin-imagen')){var d=await decisionPublicador26({icono:'🖼️',titulo:'Publicar sin imagen',subtitulo:'Diccionario · decisión especial',texto:'Esta ficha tiene concepto, pero no tiene imagen. Puedes publicarla como ficha textual o dejarla pendiente hasta agregar una imagen.',items:[{tipo:'ok',texto:'El concepto está disponible.'},{tipo:'aviso',texto:'No hay imagen de apoyo.'},{tipo:'ok',texto:'El video es opcional.'}],botones:[{id:'pendiente',texto:'Guardar como pendiente'},{id:'volver',texto:'Volver a editar'},{id:'publicar',texto:'Publicar solo con concepto',clase:'primario'}]});if(d==='volver'||d==='cancelar'){p26Progreso(0,'',true);return;}PUBLICADOR_DECISION_SIN_IMAGEN={publicar:d==='publicar'};}p26Progreso(20,'Preparando imágenes y datos…');publicar();}).withFailureHandler(function(error){if(numeroRevision!==p26NumeroRevision)return;if(publicarDespues&&boton){boton.disabled=false;actualizarEtiquetaBotonPublicarPremium();}if(cont)cont.innerHTML='<div class="preflight-linea22 error">❌ '+p26Esc(error&&error.message?error.message:error)+'</div>';p26Progreso(0,'',true);}).validarPreflightPublicadorLSPedia(datosRevision);};
+window.p26RevisionActiva31 = null;
+
+// Captura todos los campos y archivos, incluso la fecha, variantes e imágenes
+// adicionales que no forman parte de la consulta de comprobación al servidor.
+function firmaFichaPublicador31(tipo) {
+  var seccion = document.getElementById(tipo);
+  return JSON.stringify(Array.from(seccion.querySelectorAll('input, textarea, select')).map(function(el) {
+    return [el.id || el.name || '', el.type, el.type === 'file'
+      ? Array.from(el.files || []).map(function(f) { return [f.name, f.size, f.type, f.lastModified]; })
+      : el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value];
+  }));
+}
+
+function desbloquearRevisionPublicador31(revision) {
+  if (window.p26RevisionActiva31 !== revision) return;
+  window.p26RevisionActiva31 = null;
+  PUBLICADOR_DECISION_SIN_IMAGEN = null;
+  if (window.Panel30) Panel30.finish(revision.tipo);
+  if (revision.boton) revision.boton.disabled = false;
+  actualizarEtiquetaBotonPublicarPremium();
+}
+
+window.firmaFichaPublicador31 = firmaFichaPublicador31;
+window.desbloquearRevisionPublicador31 = desbloquearRevisionPublicador31;
+
+ejecutarPreflightPublicador22 = function(publicarDespues) {
+  if (!['diccionario','vocabulario','alfabetizacion'].includes(tipoActual)) return;
+  var boton = document.getElementById('btnPublicar');
+  if (window.p26RevisionActiva31 || (boton && boton.disabled)) return;
+  actualizarEstadoPrevioPublicacion();
+  var datos = payloadPreflightPublicador22();
+  var revision = {tipo:tipoActual, numero:++p26NumeroRevision, firma:firmaFichaPublicador31(tipoActual), boton:boton};
+  var cont = document.getElementById('preflightServidorPublicador22');
+  if (cont) cont.textContent = 'Revisando reglas, duplicados y recursos…';
+  p26Progreso(0,'Revisando reglas y datos…');
+  if (publicarDespues) {
+    window.p26RevisionActiva31 = revision;
+    if (window.Panel30) Panel30.begin(revision.tipo);
+    if (boton) { boton.disabled = true; boton.textContent = 'Revisando…'; }
+  }
+  function vigente() {
+    return revision.numero === p26NumeroRevision && tipoActual === revision.tipo &&
+      firmaFichaPublicador31(revision.tipo) === revision.firma;
+  }
+  function cancelar(mensaje) {
+    if (revision.numero !== p26NumeroRevision) return;
+    desbloquearRevisionPublicador31(revision);
+    p26Progreso(0,'',true);
+    if (mensaje && cont) cont.textContent = mensaje;
+  }
+  google.script.run.withSuccessHandler(async function(r) {
+    try {
+      if (revision.numero !== p26NumeroRevision) return;
+      if (!vigente()) { cancelar('La ficha cambió. Vuelve a revisar antes de publicar.'); return; }
+      actualizarEstadoPrevioPublicacion();
+      renderPreflightPublicador22(r);
+      if (!publicarDespues) { p26Progreso(0,'',true); return; }
+      if (!r || !r.ok) { mostrarEstado('error','Corrige los puntos marcados antes de guardar.'); p26PintarEstado(); cancelar(); return; }
+      var motor = p26ReglasFormulario(revision.tipo);
+      if (motor.bloqueos.length) { mostrarEstado('error',motor.bloqueos.join(' ')); p26PintarEstado(); cancelar(); return; }
+      PUBLICADOR_DECISION_SIN_IMAGEN = null;
+      p26Progreso(20,'Revisión completada. Preparando recursos…');
+      if (revision.tipo === 'diccionario' && (r.requiereConfirmacionSinImagen || motor.decision === 'concepto-sin-imagen')) {
+        var d = await decisionPublicador26({icono:'🖼️',titulo:'Publicar sin imagen',subtitulo:'Diccionario · decisión especial',texto:'Esta ficha tiene concepto, pero no tiene imagen. Puedes publicarla como ficha textual o dejarla pendiente hasta agregar una imagen.',items:[{tipo:'ok',texto:'El concepto está disponible.'},{tipo:'aviso',texto:'No hay imagen de apoyo.'},{tipo:'ok',texto:'El video es opcional.'}],botones:[{id:'pendiente',texto:'Guardar como pendiente'},{id:'volver',texto:'Volver a editar'},{id:'publicar',texto:'Publicar solo con concepto',clase:'primario'}]});
+        if (d !== 'publicar' && d !== 'pendiente') { cancelar(); return; }
+        if (!vigente()) { cancelar('La ficha cambió. Vuelve a revisar antes de publicar.'); return; }
+        PUBLICADOR_DECISION_SIN_IMAGEN = {publicar:d === 'publicar'};
+      }
+      p26Progreso(20,'Preparando imágenes y datos…');
+      await publicar(revision);
+    } catch (e) {
+      cancelar('No se pudo completar la revisión. Vuelve a intentarlo.');
+      mostrarEstado('error',p26Esc(e && e.message ? e.message : e));
+    }
+  }).withFailureHandler(function(error) {
+    if (revision.numero !== p26NumeroRevision) return;
+    cancelar('No se pudo completar la revisión: ' + String(error && error.message ? error.message : error));
+  }).validarPreflightPublicadorLSPedia(datos);
+};
 
 // Carga pesada bajo demanda para Editar/Alfabeto.
 window.asegurarDatosEditor26=function(forzar){if(PUBLICADOR_V26.datosEditorCargados&&!forzar)return Promise.resolve(datosPublicadorCache||{});if(PUBLICADOR_V26.promesaEditor&&!forzar)return PUBLICADOR_V26.promesaEditor;PUBLICADOR_V26.datosEditorCargando=true;var estado=document.getElementById('estado');if(estado&&['editar','alfabeto'].includes(tipoActual)){estado.className='estado cargando';estado.innerHTML='<div class="p26-carga-editor">⚡ Cargando únicamente los datos necesarios para editar...</div>';}PUBLICADOR_V26.promesaEditor=new Promise(function(resolve,reject){google.script.run.withSuccessHandler(function(d){PUBLICADOR_V26.datosEditorCargando=false;PUBLICADOR_V26.datosEditorCargados=true;PUBLICADOR_V26.promesaEditor=null;datosPublicadorCache=Object.assign({},datosPublicadorCache||{},d||{});cargarEditorContenido();cargarEditorAlfabetizacionBase();cargarEditorEliminar();cargarCategoriasBorradorPublicador();if(tipoActual==='editar')cargarEditorIcono();if(estado&&['editar','alfabeto'].includes(tipoActual))limpiarEstado();resolve(d||{});}).withFailureHandler(function(e){PUBLICADOR_V26.datosEditorCargando=false;PUBLICADOR_V26.promesaEditor=null;mostrarEstado('error','❌ No pude cargar los datos de edición: '+(e&&e.message?e.message:e));reject(e);}).obtenerDatosEditorPublicador26(payloadAutorizacionEditor());});return PUBLICADOR_V26.promesaEditor;};
@@ -10246,7 +10330,7 @@ Object.keys(d.values||{}).forEach(id=>{const el=$(id)||(g==='miembros'?$('lm-for
 async function discard(g){if(!await decision('Se eliminará el borrador local. Los textos actuales se conservarán en pantalla.'))return;try{localStorage.removeItem(key(g));}catch(_){}states[g]='Borrador eliminado. Los campos actuales siguen sin guardar.';banner(g);}
 // Sustituye el borrador único antiguo; los listeners existentes continúan usando la nueva función.
 programarGuardadoBorrador=function(){if(groups.includes(tipoActual))touch(tipoActual);};guardarBorradorPublicador=function(){persist(tipoActual);};limpiarBorradorGuardado=function(){clear(tipoActual);};
-const oldChange=cambiarTipo;cambiarTipo=async function(g,button){if(g===tipoActual)return;if(saving[tipoActual])return;if(dirty.has(tipoActual)&&!await decision(groups.includes(tipoActual)?'Tus cambios se conservarán en un borrador local. Aún no se han publicado.':'Esta sección tiene cambios sin guardar. Vuelve y guárdalos antes de continuar.'))return;persist(tipoActual);if(g==='inicio'){tipoActual='inicio';document.querySelectorAll('.tipo').forEach(b=>b.classList.toggle('activo',b===button));['diccionario','vocabulario','alfabetizacion','alfabeto','pendientes','editar','web','control','miembros'].forEach(id=>$(id)?.classList.add('oculto'));$('btnPublicar').style.display='none';$('estadoPrevioPublicacion').style.display='none';$('inicio').hidden=false;if($('publicadorShellSectionV283'))$('publicadorShellSectionV283').textContent='Inicio';if($('lsp-panel-ayuda'))$('lsp-panel-ayuda').hidden=true;loadHome();}else{$('inicio').hidden=true;if($('lsp-panel-ayuda'))$('lsp-panel-ayuda').hidden=false;oldChange(g,button);}refreshDirty();};
+const oldChange=cambiarTipo;cambiarTipo=async function(g,button){if(g===tipoActual)return;if(saving[tipoActual])return;if(dirty.has(tipoActual)&&!await decision(groups.includes(tipoActual)?'Tus cambios se conservarán en un borrador local. Aún no se han publicado.':'Esta sección tiene cambios sin guardar. Vuelve y guárdalos antes de continuar.'))return;if(saving[tipoActual])return;persist(tipoActual);if(g==='inicio'){tipoActual='inicio';document.querySelectorAll('.tipo').forEach(b=>b.classList.toggle('activo',b===button));['diccionario','vocabulario','alfabetizacion','alfabeto','pendientes','editar','web','control','miembros'].forEach(id=>$(id)?.classList.add('oculto'));$('btnPublicar').style.display='none';$('estadoPrevioPublicacion').style.display='none';$('inicio').hidden=false;if($('publicadorShellSectionV283'))$('publicadorShellSectionV283').textContent='Inicio';if($('lsp-panel-ayuda'))$('lsp-panel-ayuda').hidden=true;loadHome();}else{$('inicio').hidden=true;if($('lsp-panel-ayuda'))$('lsp-panel-ayuda').hidden=false;oldChange(g,button);}refreshDirty();};
 async function go(g){const b=Array.from(document.querySelectorAll('.tipo')).find(b=>(b.getAttribute('onclick')||'').includes("'"+g+"'"));if(b)await cambiarTipo(g,b);}
 function rpc(name,data){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||String(e))))[name](data));}
 async function loadHome(force){if(homeLoaded&&!force)return;homeLoaded=true;$('p30-home-message').textContent='Actualizando resumen…';const results=await Promise.allSettled([rpc('obtenerResumenInicio30',authPublicador21()),window.Miembros30?Miembros30.resumen():rpc('lspPanelResumenMiembros30',payloadAutorizacionEditor())]);const a=results[0],b=results[1];if(a.status==='fulfilled'){const d=a.value;[['dic',d.diccionario],['voc',d.vocabulario],['pending',d.pendientes],['today',d.accionesHoy]].forEach(([id,v])=>$('p30-kpi-'+id).textContent=String(v??'—'));}if(b.status==='fulfilled'){const d=b.value;$('p30-kpi-expiry').textContent=d.usuariosConfigurados?String(d.porVencer):'Sin conexión';$('p30-kpi-review').textContent=String(d.porRevisar??'—');$('p30-member-note').textContent=d.nota||'';}const claro=(m,etiqueta)=>{m=String(m||'');if(/supabase|DNS|fetch|getaddrinfo/i.test(m))return etiqueta+': no hay conexión con Supabase. Si el proyecto es gratuito, entra a supabase.com y revisa que no esté pausado.';if(/is not defined/i.test(m))return etiqueta+': falta un archivo del proyecto en Apps Script ('+m+').';return etiqueta+': '+m;};if(b.status==='rejected'){$('p30-kpi-expiry').textContent='Sin conexión';$('p30-kpi-review').textContent='—';}const errors=[];if(a.status==='rejected')errors.push(claro(a.reason&&a.reason.message,'Contenido'));if(b.status==='rejected')errors.push(claro(b.reason&&b.reason.message,'Miembros'));$('p30-home-message').textContent=errors.length?'Resumen parcial. '+errors.join(' '):'Actualizado '+new Intl.DateTimeFormat('es-PE',{hour:'2-digit',minute:'2-digit',timeZone:'America/Lima'}).format(new Date());}
