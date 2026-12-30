@@ -18,7 +18,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 BASE_URL = "https://lspedia.site"
 IMAGEN_RE = re.compile(r"\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#].*)?$", re.I)
@@ -112,19 +112,45 @@ def referencias_categorias(filas: list[dict], tipo: str) -> list[str]:
     refs = {slug(texto(f.get("categoria"))) for f in filas if publicable(f) and texto(f.get("categoria"))}
     return sorted(ref for ref in refs if ref)
 
-def bloque_url(loc: str) -> list[str]:
+def imagenes_por_ficha(diccionario: list[dict], vocabulario: list[dict]) -> dict[str, str]:
+    """Asocia cada ficha indexable con su imagen principal del dominio oficial."""
+    imagenes = {}
+    for tipo, filas, publica in (
+        ("diccionario", diccionario, publicable_diccionario),
+        ("vocabulario", vocabulario, publicable_vocabulario),
+    ):
+        for fila in filas:
+            if not publica(fila):
+                continue
+            refs = referencias_diccionario([fila]) if tipo == "diccionario" else referencias_vocabulario([fila])
+            if not refs:
+                continue
+            imagen = texto(fila.get("imagen")).split(",", 1)[0].strip()
+            if not imagen.startswith(("http://", "https://")):
+                imagen = f"{BASE_URL}/{imagen.lstrip('./')}"
+            partes = urlsplit(imagen)
+            if partes.scheme != "https" or partes.netloc != "lspedia.site":
+                continue
+            imagen = partes._replace(path=quote(partes.path, safe="/%"), fragment="").geturl()
+            imagenes[f"{BASE_URL}/{tipo}/{quote(refs[0], safe='')}/"] = imagen
+    return imagenes
+
+
+def bloque_url(loc: str, imagen: str = "") -> list[str]:
     loc_xml = xml_escape(loc, quote=False)
-    return [
-        "    <url>",
-        f"        <loc>{loc_xml}</loc>",
-        "    </url>",
-    ]
+    lineas = ["    <url>", f"        <loc>{loc_xml}</loc>"]
+    if imagen:
+        lineas += ["        <image:image>",
+                   f"            <image:loc>{xml_escape(imagen, quote=False)}</image:loc>",
+                   "        </image:image>"]
+    return lineas + ["    </url>"]
 
 
-def construir_sitemap(diccionario: list[str], vocabulario: list[str], categorias_dic: list[str], categorias_voc: list[str]) -> str:
+def construir_sitemap(diccionario: list[str], vocabulario: list[str], categorias_dic: list[str], categorias_voc: list[str], imagenes: dict[str, str] | None = None) -> str:
+    imagenes = imagenes or {}
     lineas = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ]
     lineas += bloque_url(f"{BASE_URL}/")
     lineas += bloque_url(f"{BASE_URL}/licencia.html")
@@ -134,11 +160,13 @@ def construir_sitemap(diccionario: list[str], vocabulario: list[str], categorias
 
     for referencia in diccionario:
         encoded = quote(referencia, safe="")
-        lineas += bloque_url(f"{BASE_URL}/diccionario/{encoded}/")
+        url = f"{BASE_URL}/diccionario/{encoded}/"
+        lineas += bloque_url(url, imagenes.get(url, ""))
 
     for referencia in vocabulario:
         encoded = quote(referencia, safe="")
-        lineas += bloque_url(f"{BASE_URL}/vocabulario/{encoded}/")
+        url = f"{BASE_URL}/vocabulario/{encoded}/"
+        lineas += bloque_url(url, imagenes.get(url, ""))
 
     for referencia in categorias_dic:
         encoded = quote(referencia, safe="")
@@ -165,7 +193,7 @@ def main() -> int:
         raise SystemExit("ERROR: no se encontró contenido público para el sitemap.")
 
     sitemap_path = repo / "sitemap.xml"
-    nuevo = construir_sitemap(refs_dic, refs_voc, cats_dic, cats_voc)
+    nuevo = construir_sitemap(refs_dic, refs_voc, cats_dic, cats_voc, imagenes_por_ficha(diccionario, vocabulario))
     anterior = sitemap_path.read_text(encoding="utf-8") if sitemap_path.exists() else ""
 
     if nuevo == anterior:
