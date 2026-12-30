@@ -194,9 +194,25 @@ def aplicar_script(ruta: Path) -> None:
     print("js/script.js: canonical pública solo si existe página SEO estática.")
 
 
+def aplicar_enlaces_publicos(ruta: Path) -> None:
+    contenido = ruta.read_text(encoding="utf-8")
+    if 'id="indicesPublicosSEO"' in contenido:
+        return
+    marcador = '<div class="footer-bottom text-center">'
+    if marcador not in contenido:
+        raise SystemExit("ERROR: no se encontró el pie de página para los índices públicos.")
+    enlaces = '''<nav id="indicesPublicosSEO" aria-label="Índices de palabras" class="d-flex flex-wrap justify-content-center gap-3 my-3 small">
+                <a href="/diccionario/" class="footer-link-licencia">Índice del diccionario</a>
+                <a href="/vocabulario/" class="footer-link-licencia">Índice de vocabulario</a>
+            </nav>
+            '''
+    ruta.write_text(contenido.replace(marcador, enlaces + marcador, 1), encoding="utf-8", newline="\n")
+
+
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
     aplicar_index(repo / "index.html")
+    aplicar_enlaces_publicos(repo / "index.html")
     aplicar_script(repo / "js" / "script.js")
     return 0
 
