@@ -290,7 +290,8 @@ const server = http.createServer((req, res) => {
         console.log('PASS: orden del inicio: buscador → Lo nuevo → categorías → estadísticas → Mi LSPedia');
 
         // Al abrir una categoría ya no es la pantalla de inicio: Lo nuevo se oculta y vuelve con «Vocabulario».
-        await page.locator('#panelCategorias > div > *').first().click();
+        await page.locator('#panelCategorias .categoria-card').first().click();
+        await page.locator('#resultadoCategorias').waitFor({state:'visible'});
         await page.waitForFunction(() => getComputedStyle(document.getElementById('lspMejorasInicio')).display === 'none');
         await page.locator('#btnCategorias').click();
         await page.waitForFunction(() => getComputedStyle(document.getElementById('lspMejorasInicio')).display !== 'none');
