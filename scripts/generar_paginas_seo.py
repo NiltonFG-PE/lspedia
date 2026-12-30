@@ -325,7 +325,7 @@ def pagina_html(
           <a class="cta" href="{escape(app_url, quote=True)}" rel="nofollow">Abrir ficha completa en LSPedia →</a>
           <div class="nota">La ficha completa incluye las funciones interactivas disponibles en LSPedia.</div>
         </section>'''
-    return f'''<!doctype html>
+    html = f'''<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -406,6 +406,8 @@ def pagina_html(
 </body>
 </html>
 '''
+    return "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
+
 
 
 def generar_diccionario(repo: Path, filas: list[dict]) -> int:
