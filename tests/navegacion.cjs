@@ -172,8 +172,10 @@ const server = http.createServer((req, res) => {
         assert.match(await page.locator('#resultadoCategorias').innerText(), /Yellow/);
 
         await page.locator('.lspedia-idioma-btn[data-idioma="es"]').click();
-        await page.waitForFunction(() => document.documentElement.lang === 'es');
-        assert.equal(await page.locator('#buscar').getAttribute('placeholder'), 'Buscar palabra y significado');
+        const configWeb = JSON.parse(fs.readFileSync(path.join(root,'data/web-config.json'),'utf8'));
+        const placeholderES = configWeb.heroes?.diccionario?.buscadorPlaceholder || 'Buscar palabra y significado';
+        await page.waitForFunction(expected => document.documentElement.lang === 'es' && document.getElementById('buscar')?.placeholder === expected, placeholderES);
+        assert.equal(await page.locator('#buscar').getAttribute('placeholder'), placeholderES);
         console.log('PASS: experiencia ES/EN completa en interfaz y Vocabulario');
         await context.close();
 

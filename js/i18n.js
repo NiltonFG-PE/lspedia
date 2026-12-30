@@ -555,6 +555,9 @@
             }
             ['placeholder','title','aria-label','alt'].forEach(attr => {
                 if(!el.hasAttribute(attr)) return;
+                // Estos dos buscadores gestionan su etiqueta en traducirHero,
+                // incluyendo la configuración del Publicador.
+                if(attr === 'placeholder' && (el.id === 'buscar' || el.id === 'buscarCategorias')) return;
                 if(!Object.prototype.hasOwnProperty.call(originales, attr)){
                     originales[attr] = el.getAttribute(attr);
                 }
@@ -588,7 +591,7 @@
         if(!el) return;
         if(!originalesAtributos.has(el)) originalesAtributos.set(el, {});
         const originales = originalesAtributos.get(el);
-        if(!Object.prototype.hasOwnProperty.call(originales, 'placeholder')) originales.placeholder = es;
+        originales.placeholder = es;
         el.setAttribute('placeholder', idioma === 'en' ? en : es);
     }
 
@@ -612,8 +615,13 @@
                 if(textos[3]) textos[3].innerHTML = 'Learning vocabulary is not enough; it also <strong>requires contact</strong> with Deaf people.';
             }
         }
-        setPlaceholder('buscar','Buscar palabra y significado','Search a Spanish word or type in English');
-        setPlaceholder('buscarCategorias','Buscar vocabulario','Search sign vocabulary');
+        const heroes = window.LSPediaWebConfig?.heroes || {};
+        const placeholderES = (tipo, fallback) => {
+            const value = heroes[tipo]?.buscadorPlaceholder;
+            return typeof value === 'string' && value.trim() ? value.replace(/[\u0000-\u001F\u007F]/g,' ').trim() : fallback;
+        };
+        setPlaceholder('buscar',placeholderES('diccionario','Buscar palabra y significado'),'Search a Spanish word or type in English');
+        setPlaceholder('buscarCategorias',placeholderES('vocabulario','Buscar vocabulario'),'Search sign vocabulary');
     }
 
     function resolverTraduccionResultado(original, root){
