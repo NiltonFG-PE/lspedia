@@ -2,6 +2,8 @@
 """Comprueba que sitemap.xml refleje exactamente el contenido público de LSPedia."""
 from pathlib import Path
 import sys
+from xml.etree import ElementTree as ET
+from urllib.parse import urlsplit, unquote
 
 from generar_sitemap import (
     cargar_lista,
@@ -53,7 +55,25 @@ def main() -> int:
                 print(f"ERROR sitemap público: falta categoría o canonical coherente: categoria/{fuente}/{ref}/", file=sys.stderr)
                 return 1
 
-    total = 2 + len(refs_dic) + len(refs_voc) + len(cats_dic) + len(cats_voc)
+    # Comprueba todas las URL de contenido generado, incluidos los índices.
+    urls = [n.text for n in ET.fromstring(actual).findall("{*}url/{*}loc")]
+    if len(urls) != len(set(urls)):
+        print("ERROR sitemap público: URL duplicada.", file=sys.stderr)
+        return 1
+    for url in urls:
+        ruta_url = unquote(urlsplit(url).path)
+        if not ruta_url.startswith(("/diccionario/", "/vocabulario/", "/categoria/")):
+            continue
+        pagina = ROOT / ruta_url.lstrip("/") / "index.html"
+        if not pagina.is_file():
+            print(f"ERROR sitemap público: no existe {url}", file=sys.stderr)
+            return 1
+        html = pagina.read_text(encoding="utf-8")
+        if f'rel="canonical" href="{url}"' not in html or "noindex" in html.lower() or "window.location.replace" in html:
+            print(f"ERROR sitemap público: URL no indexable o redirigida: {url}", file=sys.stderr)
+            return 1
+
+    total = 4 + len(refs_dic) + len(refs_voc) + len(cats_dic) + len(cats_voc)
     print(
         "Sitemap público validado: "
         f"Diccionario={len(refs_dic)} · Vocabulario={len(refs_voc)} · Categorías={len(cats_dic) + len(cats_voc)} · total URLs={total}."
