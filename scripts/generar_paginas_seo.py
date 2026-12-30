@@ -288,6 +288,7 @@ def pagina_html(
           </div>
         </section>'''
 
+    categoria_url = f"{BASE_URL}/categoria/{tipo}/{quote(slug(categoria), safe='')}/"
     ld = json_ld(tipo, palabra, categoria, definicion_visible, canonical, imagen)
     concepto_titulo = "Concepto" if es_dic else "Vocabulario visual"
 
@@ -317,7 +318,7 @@ def pagina_html(
           {video_voc}
           <figure class="voc-imagen">
             <figcaption>{escape(palabra)}</figcaption>
-            <img class="imagen" src="{escape(imagen, quote=True)}" alt="Ilustración de {escape(palabra, quote=True)}" loading="eager">
+            <img class="imagen" src="{escape(imagen, quote=True)}" alt="Ilustración de {escape(palabra, quote=True)}" loading="eager" decoding="async">
           </figure>
         </div>
         <section class="concepto">
@@ -394,7 +395,7 @@ def pagina_html(
 </header>
 <main>
   <nav class="miga" aria-label="Ruta">
-    <a href="{BASE_URL}/">LSPedia</a> › {escape(etiqueta)} › {escape(palabra)}
+    <a href="{BASE_URL}/">LSPedia</a> › <a href="{BASE_URL}/{tipo}/">{escape(etiqueta)}</a> › <a href="{escape(categoria_url, quote=True)}">{escape(categoria)}</a> › {escape(palabra)}
   </nav>
   <article class="voc-ficha">
     <span class="etiqueta">{escape(etiqueta)}</span>
@@ -688,7 +689,16 @@ def generar_categorias(repo: Path, filas_dic: list[dict], filas_voc: list[dict])
                 f"Explora {len(palabras)} palabras de la categoría {nombre} en {seccion} de LSPedia, "
                 "con apoyo visual y Lengua de Señas Peruana (LSP)."
             )
-            titulo = f"{nombre} — {seccion} | LSPedia"
+            titulo = f"{nombre} — {seccion} con apoyo en LSP | LSPedia"
+            enlaces = []
+            for item in sorted(items, key=lambda x: texto(x.get("palabra")).casefold()):
+                referencia = referencia_vocabulario(item) if tipo == "vocabulario" else referencia_diccionario(item)
+                url_item = f"{BASE_URL}/{tipo}/{quote(referencia, safe='')}/"
+                enlaces.append(
+                    '<li><a href="' + escape(url_item, quote=True) + '">' +
+                    escape(texto(item.get("palabra"))) + '</a></li>'
+                )
+            enlaces_html = "".join(enlaces)
             ld = {
                 "@context": "https://schema.org",
                 "@type": "CollectionPage",
@@ -727,15 +737,6 @@ def generar_categorias(repo: Path, filas_dic: list[dict], filas_voc: list[dict])
   <meta name="twitter:image" content="{escape(imagen, quote=True)}">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
   <style>
-    html.lsp-redireccion-app body{{opacity:0;visibility:hidden}}
-  </style>
-  <script>
-    // Los rastreadores sociales leen Open Graph; los navegadores humanos
-    // entran a la aplicación sin mostrar la página SEO intermedia.
-    document.documentElement.classList.add("lsp-redireccion-app");
-    window.location.replace({json.dumps(app_url, ensure_ascii=False)});
-  </script>
-  <style>
     body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f8fc;color:#172033;line-height:1.6}}
     header{{background:#0f1c35;padding:18px 20px}} header img{{width:150px;height:auto}}
     main{{max-width:900px;margin:32px auto;padding:0 18px 48px}}
@@ -744,12 +745,18 @@ def generar_categorias(repo: Path, filas_dic: list[dict], filas_voc: list[dict])
     .grid{{display:grid;grid-template-columns:1fr minmax(220px,340px);gap:28px;align-items:start;margin-top:24px}}
     .imagen{{width:100%;border-radius:18px;border:1px solid #dbe5f0}} .palabras{{color:#475467}}
     .cta{{display:inline-flex;margin-top:20px;background:#ffc107;color:#14213a;text-decoration:none;font-weight:800;border-radius:14px;padding:13px 18px}}
+    .miga{{margin-bottom:14px;font-size:.95rem}} .miga a,.listado a{{color:#155ec8}}
+    .listado{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;list-style:none;padding:0}}
+    .listado a{{display:block;padding:10px 12px;border:1px solid #dbe5f0;border-radius:10px;text-decoration:none;overflow-wrap:anywhere}}
+    .listado a:hover,.listado a:focus-visible{{background:#eaf2ff;text-decoration:underline}}
     @media(max-width:680px){{.grid{{grid-template-columns:1fr}}}}
   </style>
 </head>
 <body>
 <header><a href="{BASE_URL}/"><img src="{BASE_URL}/img/lspedia.png" alt="LSPedia"></a></header>
-<main><article>
+<main>
+<nav class="miga" aria-label="Ruta"><a href="{BASE_URL}/">LSPedia</a> › <a href="{BASE_URL}/{tipo}/">{escape(seccion)}</a> › {escape(nombre)}</nav>
+<article>
   <div class="tipo">{escape(seccion)} · Categoría</div>
   <h1>{escape(nombre)}</h1>
   <p>{escape(descripcion)}</p>
@@ -760,6 +767,8 @@ def generar_categorias(repo: Path, filas_dic: list[dict], filas_voc: list[dict])
     </div>
     <img class="imagen" src="{escape(imagen, quote=True)}" alt="Categoría {escape(nombre, quote=True)}" loading="eager">
   </div>
+  <h2>Palabras de {escape(nombre)}</h2>
+  <ul class="listado">{enlaces_html}</ul>
 </article></main>
 </body></html>
 """
@@ -775,7 +784,16 @@ def generar_categorias(repo: Path, filas_dic: list[dict], filas_voc: list[dict])
             shutil.copyfile(destino / "preview.jpg", social_image_path)
             social_url = f"{canonical}compartir-{SOCIAL_PREVIEW_VERSION}/"
             social_image = f"{canonical}{social_image_name}"
-            social_html = html
+            social_html = html.replace("</head>", f"""  <style>
+    html.lsp-redireccion-app body{{opacity:0;visibility:hidden}}
+  </style>
+  <script>
+    // Los rastreadores sociales leen Open Graph; los navegadores humanos
+    // entran a la aplicación sin mostrar la página SEO intermedia.
+    document.documentElement.classList.add("lsp-redireccion-app");
+    window.location.replace({json.dumps(app_url, ensure_ascii=False)});
+  </script>
+</head>""", 1)
             social_html = social_html.replace(
                 '<meta name="robots" content="index,follow,max-image-preview:large">',
                 '<meta name="robots" content="noindex,follow,max-image-preview:large">',
@@ -792,6 +810,69 @@ def generar_categorias(repo: Path, filas_dic: list[dict], filas_voc: list[dict])
             total += 1
     return total
 
+def generar_indice(repo: Path, tipo: str, filas: list[dict]) -> None:
+    """Índice público HTML con enlaces rastreables a todas las categorías."""
+    publicable = publicable_diccionario if tipo == "diccionario" else publicable_vocabulario
+    grupos: dict[str, list[dict]] = {}
+    nombres: dict[str, str] = {}
+    for fila in filas:
+        if publicable(fila):
+            nombre = texto(fila.get("categoria"))
+            ref = slug(nombre)
+            if ref:
+                grupos.setdefault(ref, []).append(fila)
+                nombres.setdefault(ref, nombre)
+    seccion = "Diccionario" if tipo == "diccionario" else "Vocabulario"
+    titulo = f"{seccion} visual de español y Lengua de Señas Peruana | LSPedia"
+    canonical = f"{BASE_URL}/{tipo}/"
+    descripcion = f"Explora {sum(map(len, grupos.values()))} palabras de {seccion.lower()} visual, organizadas por categorías, con apoyo en Lengua de Señas Peruana."
+    app_url = f"{BASE_URL}/?vista=vocabulario" if tipo == "vocabulario" else f"{BASE_URL}/?vista=diccionario"
+    categorias = []
+    for ref in sorted(grupos, key=lambda x: nombres[x].casefold()):
+        url = f"{BASE_URL}/categoria/{tipo}/{quote(ref, safe='')}/"
+        categorias.append(f'<li><a href="{escape(url, quote=True)}">{escape(nombres[ref])}<small>{len(grupos[ref])} palabras</small></a></li>')
+    lista = "".join(categorias)
+    html = f"""<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{escape(titulo)}</title>
+  <meta name="description" content="{escape(descripcion, quote=True)}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="{BASE_URL}/img/favicon.png">
+  <meta property="og:title" content="{escape(titulo, quote=True)}">
+  <meta property="og:description" content="{escape(descripcion, quote=True)}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{BASE_URL}/img/lspedia.png">
+  <style>
+    *{{box-sizing:border-box}} body{{margin:0;font:1rem/1.5 system-ui,sans-serif;background:#f5f8fc;color:#172033}}
+    header{{background:#0f1c35;padding:18px 24px}} header img{{width:150px;height:auto}}
+    main{{max-width:960px;margin:auto;padding:28px 18px 48px}} h1{{color:#173866;font-size:clamp(1.7rem,4vw,2.7rem)}}
+    a{{color:#155ec8}} .categorias{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;list-style:none;padding:0}}
+    .categorias a{{display:block;padding:16px;border:1px solid #dbe5f0;border-radius:14px;background:white;text-decoration:none;font-weight:700;overflow-wrap:anywhere}}
+    .categorias a:hover,.categorias a:focus-visible{{background:#eaf2ff;text-decoration:underline}} small{{display:block;color:#475467;font-weight:400;margin-top:4px}}
+    .cta{{display:inline-block;padding:12px 18px;border-radius:12px;background:#ffc107;color:#172033;text-decoration:none;font-weight:700}}
+  </style>
+</head>
+<body>
+<header><a href="{BASE_URL}/"><img src="{BASE_URL}/img/lspedia.png" alt="LSPedia"></a></header>
+<main>
+  <nav aria-label="Ruta"><a href="{BASE_URL}/">Inicio</a> › {seccion}</nav>
+  <h1>{seccion} visual con apoyo en Lengua de Señas Peruana</h1>
+  <p>{escape(descripcion)}</p>
+  <a class="cta" href="{app_url}">Abrir el buscador interactivo</a>
+  <h2>Categorías</h2>
+  <ul class="categorias">{lista}</ul>
+  <p><a href="{BASE_URL}/{'vocabulario' if tipo == 'diccionario' else 'diccionario'}/">Explorar {'Vocabulario' if tipo == 'diccionario' else 'Diccionario'}</a></p>
+</main>
+</body>
+</html>
+"""
+    (repo / tipo / "index.html").write_text(html, encoding="utf-8", newline="\n")
+
+
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
     diccionario = cargar_lista(repo / "data" / "palabras.json")
@@ -800,6 +881,8 @@ def main() -> int:
     total_voc = generar_vocabulario(repo, vocabulario)
     total_cat = generar_categorias(repo, diccionario, vocabulario)
     total_col = generar_colecciones(repo, vocabulario)
+    generar_indice(repo, "diccionario", diccionario)
+    generar_indice(repo, "vocabulario", vocabulario)
     if total_dic == 0 and total_voc == 0:
         raise SystemExit("ERROR: no se generó ninguna página SEO.")
     print(f"Páginas SEO generadas: Diccionario={total_dic} · Vocabulario={total_voc} · Categorías={total_cat} · Colecciones={total_col}.")
