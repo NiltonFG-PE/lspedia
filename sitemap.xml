@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://lspedia.site/</loc>
     </url>
@@ -14,891 +14,1779 @@
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/ecosistema/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/ecosistema.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/diccionario/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/diccionario.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/vocabulario/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/vocabulario.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/gracias/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/gracias.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/por-favor/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/porfavor.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/disculpa/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/Disculpa.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/de-nada/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/de%20nada.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/con-gusto/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/con%20gusto.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/felicitaciones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/felicitaciones.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/hipotesis/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/Hip%C3%B3tesis.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/discrepancia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/discrepancia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/uniformidad/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/uniformidad.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/flexible/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/flexible.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/resiliencia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/resiliencia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/psicosis/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/psicosis.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/abismo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/abismo1.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/trascender/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/Trascender1.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/hola/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/hola.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/adios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/Adi%C3%B3s.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/buenos-dias/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/Buenos%20d%C3%ADas.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/buenas-tardes/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/buenas%20tardes.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/buenas-noches/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/Buenas%20noches.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/bienvenido/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/Bienvenido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/digno/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/digno.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/inteligencia-artificial/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/ia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/contrato/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/contrato.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/renunciar/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/renunciar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/horario/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/horario.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/curriculum/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/curriculum.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/eficiencia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/eficiencia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/tesis/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/tesis.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/retar/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/retar.png</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/camara-gesell/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/camara-gesell.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/facilitador/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/facilitador.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/diccionario/neurodivergente/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/diccionario/neurodivergente.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/adulto-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/adulto.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/alto-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/alto.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ancho-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ancho.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/angosto-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/angosto.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/antiguo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/antiguo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bajo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/bajo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/barato-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/barato.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bonito-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/bonito.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bueno-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/bueno.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/caro-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/caro.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/claro-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/claro.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/confundido-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/confundido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/curioso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/curioso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/debil-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/debil.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/delgado-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/delgado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/desordenado-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/desordenado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/dificil-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/dificil.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/distraido-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/distraido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enfermo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/enfermo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/facil-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/facil.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/feo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/feo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/fuerte-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/fuerte.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/generoso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/generoso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/gordo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/gordo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/igual-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/igual.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/inteligente-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/inteligente.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/joven-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/joven.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/juntos-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/juntos.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lento-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/lento.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/limpio-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/limpio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/malo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/malo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/mentiroso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/mentiroso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nuevo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/nuevo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/obeso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/obeso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/peligroso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/peligroso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pequeno-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pequeno.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/rapido-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/rapido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sabio-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sabio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/seguro-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/seguro.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sucio-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sucio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tacano-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tacano.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/valiente-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/valiente.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/presumido-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/presumido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/alegre-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/alegre.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nervioso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/nervioso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ocupado-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ocupado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/libre-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/libre.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/vacio-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/vacio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/duro-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/duro.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/suave-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/suave.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pesado-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pesado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/oscuro-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/oscuro.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/famoso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/famoso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/seco-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/seco.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/caliente-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/caliente.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/dulce-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/dulce.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/casi-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/casi.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cerca-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cerca-2.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lejos-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/lejos.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bien-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/bien.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/arriba-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/arriba.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abajo-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/abajo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/siempre-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/siempre.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/a-veces-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/a-veces.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ya-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ya.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pronto-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pronto.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/luego-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/luego.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/amarillo-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/amarillo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/azul-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/azul.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/beige-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/beige.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/blanco-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/blanco.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/celeste-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/celeste.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/dorado-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/dorado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/guinda-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/guinda.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/marron-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/marron.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/morado-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/morado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/anaranjado-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/anaranjado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/negro-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/negro.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/rojo-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/rojo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/rosado-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/rosado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/turquesa-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/turquesa.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/verde-colores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/verde.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pregunta-comunicacion/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pregunta.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/felicitaciones-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/felicitaciones.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/gracias-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/gracias.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/por-favor-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/por-favor.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/perdon-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/perdon.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bienvenido-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/bienvenido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hasta-luego-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/hasta-luego.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/buenos-dias-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/buenos-dias.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/buenas-tardes-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/buenas-tardes.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/buenas-noches-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/buenas-noches.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cansado-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cansado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aburrido-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/aburrido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tranquilo-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tranquilo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/amor-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/amor.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/asustado-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/asustado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/carino-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cari%C3%B1o.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/celos-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/celos.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/contento-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/contento.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enojado-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/enojado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/envidia-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/envidia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/esperanza-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/esperanza.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/feliz-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/feliz.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/extranar-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/extra%C3%B1ar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/orgullo-negativo-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/orgullo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/soledad-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/soledad.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sorprendido-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sorprendido.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/triste-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tristeza.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/verguenza-emociones/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/verguenza.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ahijado-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ahijado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ahijada-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ahijada.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/compromiso-amoroso-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/compromiso-amoroso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/conviviente-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/conviviente.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cunado-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cunado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cunada-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cunada.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/familia-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/familia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hermana-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/hermana.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hermano-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/hermano.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/madrina-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/madrina.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/mama-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/mama.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/matrimonio-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/matrimonio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/novios-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/novio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nuera-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/nuera.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/padrino-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/padrino.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/papa-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/papa.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enamorados-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pareja.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/prima-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/prima.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/primo-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/primo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/suegro-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/suegro.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/suegra-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/suegra.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/viudo-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/viudo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/viuda-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/viuda.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/yerno-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/yerno.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abuelo-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/abuelo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abuela-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/abuela.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tio-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tia-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hijo-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/hijo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hija-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/hija.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/esposo-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/esposo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/esposa-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/esposa.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sobrino-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sobrino.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sobrina-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sobrina.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nieta-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/nieta.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nieto-familia-y-relaciones-personales/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/nieto.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/capital-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/capital.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/costa-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/costa.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pais-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pais.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/provincia-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/provincia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/region-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/region.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sierra-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sierra.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/peru-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/peru.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lima-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/lima.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/selva-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/selva.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ciudad-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ciudad.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pueblo-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pueblo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/distrito-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/distrito.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/como-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/como.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cual-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cual.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuando-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cuando.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/donde-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/donde.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/por-que-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/por-que.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/que-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/que.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/quien-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/quien.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/quienes-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/quienes.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuales-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cuales.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuantos-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cuantos.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/para-que-preguntas/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/para-que.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abril-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/abril.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/agosto-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/agosto.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ahora-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ahora.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/anteayer-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/anteayer.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ayer-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ayer.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/todos-los-dias-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/todos-los-dias-a-diario.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/diciembre-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/diciembre.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/domingo-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/domingo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/enero-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/enero.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/estaciones-del-ano-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/estaciones.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/febrero-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/febrero.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hoy-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/hoy.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/invierno-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/invierno.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/jueves-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/jueves.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/julio-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/julio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/junio-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/junio.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lunes-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/lunes.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/manana-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/manana.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/martes-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/martes.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/marzo-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/marzo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/mayo-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/mayo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/miercoles-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/miercoles.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/noviembre-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/noviembre.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/octubre-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/octubre.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/otono-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/otono.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pasado-manana-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pasado-manana.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/primavera-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/primavera.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/sabado-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/sabado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/septiembre-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/septiembre.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tarde-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tarde.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/verano-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/verano.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/viernes-tiempo/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/viernes.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bueno-valores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/bueno.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/honestidad-valores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/honestidad.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/paciencia-valores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/paciencia.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/apoyar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/apoyar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ayudar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ayudar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/examinar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/examinar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/advertir-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/advertir.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/practicar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/practicar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aceptar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/aceptar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/anadir-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/a%C3%B1adir.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abrir-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/abrir.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/bromear-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/bromear.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/abrazar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/abrazar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/atender-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/atender.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aplaudir-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/aplaudir.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/escuchar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/oir.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/agradecer-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/agradecer.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/jugar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/jugar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/conocer-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/conocer.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/entendimiento-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/entendimiento-comprender-darse-cuenta.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/faltar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/faltar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/numero-numeros/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/numero.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/saludos-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/saludos.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/muchas-gracias-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/muchas-gracias.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/gratis-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/gratis.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/nos-vemos-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/nos-vemos.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/hola-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/hola.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/chau-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/chau.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cuidate-cortesia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cuidate.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/educado-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/educado.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/no-entiendo-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/no-entiendo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/desatento-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/desatento.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/fino-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/fino.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/torpe-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/torpe.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/igualdad-valores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/igualdad.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/aguante-valores/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/aguante.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/peso-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/peso.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/no-conocer-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/no-conocer.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/fuego-naturaleza/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/fuego.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/izquierda-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/izquierda.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/derecha-adverbios/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/derecha.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ingresar-verbos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ingresar.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/listo-adjetivos/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/listo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/pero-comunicacion/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/pero.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cajamarca-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cajamarca.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/chiclayo-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/chiclayo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/lambayeque-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/lambayeque.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/iquitos-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/iquitos.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/trujillo-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/trujillo.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/piura-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/piura.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tumbes-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tumbes.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/huanuco-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/huanuco.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/puno-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/puno.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/jaen-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/jaen.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/chimbote-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/chimbote.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/cusco-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/cusco.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/tacna-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/tacna.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/arequipa-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/arequipa.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ayacucho-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ayacucho.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/vocabulario/ica-geografia/</loc>
+        <image:image>
+            <image:loc>https://lspedia.site/img/vocabulario/ica.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://lspedia.site/categoria/diccionario/ciencia/</loc>
