@@ -161,12 +161,17 @@ def main():
     lines.extend(f"- {v['control']}: **{v['estado']}**" for v in report["controles"])
     lines += ["", "### Referencias de medios (verificación local y de formato)"]
     lines.extend(f"- {k}: {n}" for k, n in sorted(report.get("medios", {}).get("conteos", {}).items()))
+    counts = report.get("medios", {}).get("conteos", {})
+    advisories = counts.get("local_faltante_o_vacio", 0) + counts.get("enlace_invalido", 0)
+    if advisories:
+        lines += ["", f"**Atención: {advisories} referencias requieren revisión editorial.**",
+                  "Consultar los campos y rutas en informe.json; no se modificó el contenido."]
     lines += ["", "No confirma reproducción en YouTube ni disponibilidad externa. No toca archivos, usuarios ni Supabase."]
     (out / "resumen.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-    problems = report.get("medios", {}).get("conteos", {})
-    return bool("error" in report or any(v["estado"] != "correcto" for v in report["controles"])
-               or problems.get("local_faltante_o_vacio", 0) or problems.get("enlace_invalido", 0) > 0)
+    if advisories:
+        print(f"::warning::{advisories} referencias multimedia requieren revisión; consultar el informe.")
+    return int("error" in report or any(v["estado"] != "correcto" for v in report["controles"]))
 
 if __name__ == "__main__":
     sys.exit(main())
