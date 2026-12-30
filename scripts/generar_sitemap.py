@@ -112,13 +112,11 @@ def referencias_categorias(filas: list[dict], tipo: str) -> list[str]:
     refs = {slug(texto(f.get("categoria"))) for f in filas if publicable(f) and texto(f.get("categoria"))}
     return sorted(ref for ref in refs if ref)
 
-def bloque_url(loc: str, changefreq: str, priority: str) -> list[str]:
+def bloque_url(loc: str) -> list[str]:
     loc_xml = xml_escape(loc, quote=False)
     return [
         "    <url>",
         f"        <loc>{loc_xml}</loc>",
-        f"        <changefreq>{changefreq}</changefreq>",
-        f"        <priority>{priority}</priority>",
         "    </url>",
     ]
 
@@ -128,24 +126,27 @@ def construir_sitemap(diccionario: list[str], vocabulario: list[str], categorias
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    lineas += bloque_url(f"{BASE_URL}/", "weekly", "1.0")
-    lineas += bloque_url(f"{BASE_URL}/licencia.html", "yearly", "0.2")
+    lineas += bloque_url(f"{BASE_URL}/")
+    lineas += bloque_url(f"{BASE_URL}/licencia.html")
+
+    lineas += bloque_url(f"{BASE_URL}/diccionario/")
+    lineas += bloque_url(f"{BASE_URL}/vocabulario/")
 
     for referencia in diccionario:
         encoded = quote(referencia, safe="")
-        lineas += bloque_url(f"{BASE_URL}/diccionario/{encoded}/", "monthly", "0.8")
+        lineas += bloque_url(f"{BASE_URL}/diccionario/{encoded}/")
 
     for referencia in vocabulario:
         encoded = quote(referencia, safe="")
-        lineas += bloque_url(f"{BASE_URL}/vocabulario/{encoded}/", "monthly", "0.8")
+        lineas += bloque_url(f"{BASE_URL}/vocabulario/{encoded}/")
 
     for referencia in categorias_dic:
         encoded = quote(referencia, safe="")
-        lineas += bloque_url(f"{BASE_URL}/categoria/diccionario/{encoded}/", "weekly", "0.7")
+        lineas += bloque_url(f"{BASE_URL}/categoria/diccionario/{encoded}/")
 
     for referencia in categorias_voc:
         encoded = quote(referencia, safe="")
-        lineas += bloque_url(f"{BASE_URL}/categoria/vocabulario/{encoded}/", "weekly", "0.7")
+        lineas += bloque_url(f"{BASE_URL}/categoria/vocabulario/{encoded}/")
 
     lineas.append("</urlset>")
     return "\n".join(lineas) + "\n"
