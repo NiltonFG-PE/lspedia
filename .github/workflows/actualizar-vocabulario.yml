@@ -11,6 +11,8 @@ on:
       - "scripts/migrar_quiz_vocabulario_local.py"
       - "scripts/normalizar_categorias.py"
       - "scripts/validar_lspedia.py"
+      - "scripts/validar_ingles.py"
+      - "scripts/generar_traducciones_en.py"
       - "scripts/publicar_generados.py"
       - ".github/workflows/actualizar-vocabulario.yml"
   schedule:
@@ -94,13 +96,15 @@ jobs:
         run: |
           python scripts/generar_paginas_seo.py
           python scripts/generar_sitemap.py
+          python scripts/generar_traducciones_en.py
+          python -m json.tool data/traducciones-en.json > /dev/null
           python scripts/validar_sitemap_publico.py
 
       - name: Guardar Lo nuevo y publicar cambios
         shell: bash
         run: |
-          git add data/nuevas-palabras.json sitemap.xml
-          git add -A -- diccionario vocabulario
+          git add data/nuevas-palabras.json data/traducciones-en.json sitemap.xml
+          git add -A -- diccionario vocabulario categoria coleccion
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar Lo nuevo y páginas públicas junto a Vocabulario"
           fi
