@@ -3,8 +3,8 @@
 
 No consulta GA4 ni usa credenciales. Solo verifica contratos de código entre
 backend Apps Script y frontend Admin para detectar regresiones antes de publicar.
-También protege la tolerancia a arranques lentos de Apps Script: timeout amplio,
-reintentos automáticos y conservación del último dashboard durante una recarga.
+También comprueba las consultas independientes y que las cifras ausentes no
+se confundan con ceros.
 """
 from pathlib import Path
 import sys
@@ -69,10 +69,11 @@ def main():
             "45000", "cacheRead(state.statsPeriod)", "if(fallback&&!data&&!force)",
         ], "vistas Analytics actuales")
         exigir(dashboard, [
-            "async function analytics(period,force)", "for(const delay of [0,1200])",
-            "cacheSet(period,d)", "38000", "state.data7=await analytics('7',force)",
-            "state.data30=await analytics('30',force)", "state.dataAll=await analytics('todo',force)",
-            "Analytics no pudo cargar los datos esenciales", "const token=++state.loadToken",
+            "async function analytics(period,force)", "cacheSet(period,d)", "45000",
+            "analytics('7',force)", "analytics('30',force)", "analytics('todo',force)",
+            "Promise.allSettled([p7,p30,pAll,contentP,repoP])",
+            "const token=++state.loadToken", "v==null?'—':fmt(v)",
+            "Inventario no disponible",
         ], "carga progresiva y recuperación de Analytics")
 
         # El JSONP administrativo solo puede apuntar al host oficial de Apps Script.
@@ -87,7 +88,7 @@ def main():
 
         print(
             "Admin Analytics validado: realtime, resumen, tráfico, páginas, geografía, "
-            "búsquedas, errores y conexión resiliente con reintentos."
+            "búsquedas, errores y consultas independientes y distinción entre ceros y datos ausentes."
         )
         return 0
     except Exception as exc:
