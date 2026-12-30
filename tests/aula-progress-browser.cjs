@@ -17,7 +17,7 @@ const mockApi=`(()=>{
  const modules=[{id:'m1',course_id:'c',title:'Fundamentos',position:1,published:true},{id:'m2',course_id:'c',title:'Práctica',position:2,published:true}];
  const lessons=[{id:'a',module_id:'m1',title:'Primera lección',position:1,published:true,main_url:'https://example.invalid/a.mp4'},{id:'b',module_id:'m1',title:'Segunda lección',position:2,published:true,main_url:'https://example.invalid/b.mp4'},{id:'c3',module_id:'m2',title:'Tercera lección',position:1,published:true}];
  let progress=[];window.mockProgressCalls=[];
- window.LspCourseAPI={load:async()=>({user:'test-student',admin:false,courseOnly:true,courses,modules,lessons,resources:[],enrollments:[],progress:progress.slice()}),progress:async(id,completed)=>{window.mockProgressCalls.push({id,completed});const row={lesson_id:id,completed};progress=progress.filter(x=>x.lesson_id!==id).concat(row);return row},asset:async()=>'',safeLink:()=>'',logout:async()=>{}};
+ window.LspCourseAPI={load:async()=>({user:'test-student',admin:false,courseOnly:true,courses,modules,lessons,resources:[],enrollments:[],progress:progress.slice()}),ownProfile:async()=>({name:'Estudiante de prueba',email:'test@example.invalid',role:'student'}),progress:async(id,completed)=>{window.mockProgressCalls.push({id,completed});const row={lesson_id:id,completed};progress=progress.filter(x=>x.lesson_id!==id).concat(row);return row},asset:async()=>'',safeLink:()=>'',logout:async()=>{}};
  })();`;
 const playerStub='window.LspPlayer={setIdentity(){},clear(){},load(){},pause(){},restart(){return true}};';
 (async()=>{
@@ -38,6 +38,31 @@ const playerStub='window.LspPlayer={setIdentity(){},clear(){},load(){},pause(){}
    await page.getByRole('button',{name:'Abrir curso →'}).click();
    await page.waitForFunction(()=>document.getElementById('lessonTitle').textContent==='Primera lección');
    assert.equal(await page.locator('#progressNum').textContent(),'0%');
+   const toggle=page.locator('#courseContentsToggle');
+   assert.equal(await toggle.isVisible(),mobile);
+   if(mobile){
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    assert.equal(await page.locator('#courseContentsLabel').textContent(),'Ver contenido del curso');
+    assert.equal(await page.locator('#courseContentsGlyph').textContent(),'+');
+    assert.equal(await page.locator('#moduleList').isVisible(),false);
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    assert.equal(await page.locator('#courseContentsLabel').textContent(),'Ocultar temario');
+    assert.equal(await page.locator('#courseContentsGlyph').textContent(),'−');
+    assert.equal(await page.locator('#moduleList').isVisible(),true);
+    await toggle.click();
+    assert.equal(await page.locator('#moduleList').isVisible(),false);
+    assert.equal(await page.locator('#progressNum').isVisible(),true);
+   }
+   assert.equal(await page.locator('#navAvatar').isVisible(),true);
+   await page.locator('#profileNav').click();
+   await page.locator('#avatarOptions').waitFor({state:'visible'});
+   assert.equal(await page.locator('#avatarOptions button').count(),7);
+   await page.locator('[data-avatar-choice=woman2]').click();
+   assert.equal(await page.locator('#navAvatar').getAttribute('data-avatar'),'woman2');
+   assert.equal(await page.locator('[data-avatar-choice=woman2]').getAttribute('aria-pressed'),'true');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('lsp-profile-avatar:test-student')),'woman2');
+   await page.locator('#closeProfile').click();
    if(mobile){
     assert.equal(await page.locator('#inlineProgress').isVisible(),true);
     assert.match(await page.locator('#inlineProgress').innerText(),/Faltan 3 lecciones/);
