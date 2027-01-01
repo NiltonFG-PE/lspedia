@@ -14,6 +14,6 @@
     document.head.appendChild(s);
   }
 
-  cargar('admin-vistas-completas.js?v=20270101-4','vistas-completas');
+  cargar('admin-vistas-completas.js?v=20270101-6','vistas-completas');
   cargar('admin-taxonomia.js?v=20260919-1','taxonomia');
 })();

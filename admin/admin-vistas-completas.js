@@ -26,7 +26,11 @@
   function cacheSig(){try{return ['7','30','90','365','todo'].map(p=>{const r=JSON.parse(sessionStorage.getItem(CACHE_PREFIX+p)||'null');return p+':'+(r&&r.ts||0);}).join('|');}catch(_e){return'';}}
   function bestData(order){for(const p of order){const d=cacheRead(p);if(d)return{period:p,data:d};}return null;}
 
+  function sessionActive(){
+    return document.body.classList.contains('admin-ready')&&!$('lockScreen')?.open;
+  }
   function credentials(){
+    if(!sessionActive())return {api:'',key:''};
     let api='',key='';
     try{const r=JSON.parse(localStorage.getItem(STORE_ACCESS)||'null');if(r&&r.api&&r.key){api=text(r.api);key=text(r.key);}}catch(_e){}
     if(!api)try{api=text(localStorage.getItem(STORE_URL));}catch(_e){}
@@ -237,10 +241,21 @@
   function activateNav(target){
     document.querySelectorAll('.admin-nav a,.mobile-nav a').forEach(a=>{const h=a.getAttribute('href')||'';const isHome=h==='./'||h==='#home'||/\/admin\/?$/.test(h);const isSearch=h.includes('busquedas')&&!h.includes('estadisticas');const isStats=h.includes('estadisticas');a.classList.toggle('active',target==='home'?isHome:target==='busquedas'?isSearch:target==='estadisticas'?isStats:false);});
   }
-  function show(target,ev){if(ev){ev.preventDefault();ev.stopPropagation();}state.view=target;const dash=$('dashboard'),search=createSearchView(),stats=createStatsView();if(dash)dash.style.display=target==='home'?'':'none';search.classList.toggle('active',target==='busquedas');stats.classList.toggle('active',target==='estadisticas');activateNav(target);if(target==='busquedas')renderSearch();else if(target==='estadisticas')loadAndRenderStats(false);else repairHomeTrends();history.replaceState(null,'',location.pathname+(target==='home'?'':'#'+target));window.scrollTo({top:0,behavior:'auto'});}
+  function show(target,ev){if(ev){ev.preventDefault();ev.stopPropagation();}if(!sessionActive()){
+      if(!$('lockScreen')?.open){
+        history.replaceState(null,'',location.pathname+(target==='home'?'':'#'+target));
+        $('adminKey')?.focus();
+      }
+      return;
+    }
+    state.view=target;const dash=$('dashboard'),search=createSearchView(),stats=createStatsView();if(dash)dash.style.display=target==='home'?'':'none';search.classList.toggle('active',target==='busquedas');stats.classList.toggle('active',target==='estadisticas');activateNav(target);if(target==='busquedas')renderSearch();else if(target==='estadisticas')loadAndRenderStats(false);else repairHomeTrends();history.replaceState(null,'',location.pathname+(target==='home'?'':'#'+target));window.scrollTo({top:0,behavior:'auto'});}
   function intercept(e){const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;const h=a.getAttribute('href')||'';if(h==='./'||h==='#home'||h===location.pathname){show('home',e);return;}if(h.includes('busquedas.html#estadisticas')||h==='#estadisticas'||h.endsWith('/#estadisticas')){show('estadisticas',e);return;}if(h.includes('busquedas.html#busquedas')||h==='#busquedas'||h.endsWith('/#busquedas')){show('busquedas',e);}}
 
   function init(){
+    window.addEventListener('lsp-admin-ready',()=>{
+      if(location.hash==='#busquedas')show('busquedas');
+      if(location.hash==='#estadisticas')show('estadisticas');
+    });
     installStyles();createSearchView();createStatsView();document.addEventListener('click',intercept,true);document.querySelectorAll('[data-go-home]').forEach(b=>b.addEventListener('click',e=>show('home',e)));window.addEventListener('hashchange',()=>{const h=location.hash;if(h==='#busquedas')show('busquedas');else if(h==='#estadisticas')show('estadisticas');else show('home');});
     ensureDiagnostico();const h=location.hash;if(h==='#busquedas')show('busquedas');else if(h==='#estadisticas')show('estadisticas');else repairHomeTrends();state.lastSig=cacheSig();let ticks=0;const timer=setInterval(()=>{ticks++;const sig=cacheSig();if(sig!==state.lastSig){state.lastSig=sig;repairHomeTrends();if(state.view==='busquedas')renderSearch();if(state.view==='estadisticas')renderStatsData(cacheRead(state.statsPeriod)||((bestData(['30','7','todo'])||{}).data),!cacheRead(state.statsPeriod));}else if(ticks%5===0&&state.view==='home')repairHomeTrends();if(ticks>225)clearInterval(timer);},800);
     window.addEventListener('lsp-admin-cache-updated',()=>{repairHomeTrends();if(state.view==='busquedas')renderSearch();if(state.view==='estadisticas')renderStatsData(cacheRead(state.statsPeriod)||((bestData(['30','7','todo'])||{}).data),!cacheRead(state.statsPeriod));});
