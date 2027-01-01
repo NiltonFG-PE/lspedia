@@ -47,7 +47,7 @@ test('Olvidar invalida la conexión en curso',async()=>{
     let finish;
     const probe=new Promise(resolve=>finish=resolve);
     const elements={};
-    const document={getElementById:id=>elements[id]??={classList:{add(){},remove(){}}}};
+    const document={getElementById:id=>elements[id]??={classList:{add(){},remove(){},contains(){return false}}}};
     const storage={removeItem(){},setItem(){throw Error('guardado inesperado')}};
     const ctx={document,URL,probe,clearTimeout,sessionStorage:storage,localStorage:storage};
     vm.runInNewContext(read('admin/admin-dashboard.js').replace('  init();',
@@ -56,6 +56,7 @@ test('Olvidar invalida la conexión en curso',async()=>{
     document.getElementById('adminKey').value='test';
     const pending=ctx.connect();
     assert.equal(elements.btnConnect.disabled,true);
+    assert.match(elements.accessNotice.textContent,/Validando/);
     ctx.forgetCredentials();
     finish();
     await pending;
