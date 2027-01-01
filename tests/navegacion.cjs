@@ -771,6 +771,18 @@ const server = http.createServer((req, res) => {
             await panel.selectOption('#editorialFilter','requested');
             await panel.waitForFunction(()=>!document.querySelector('#editorialCount').textContent.includes('Consultando'));
             assert.equal(await panel.locator('#editorialList li').count()<=10,true);
+            await panel.click('#editorialClear');
+            await panel.selectOption('#editorialSection','Diccionario');
+            await panel.fill('#editorialQuery','saludos adio');
+            assert.match(await panel.innerText('#editorialList'),/Adiós/);
+            await panel.fill('#editorialQuery','zzz-inexistente');
+            assert.equal(await panel.innerText('#editorialPage'),'');
+            await panel.click('#editorialClear');
+            assert.equal(await panel.inputValue('#editorialSection'),'');
+            assert.equal(await panel.inputValue('#editorialQuery'),'');
+            assert.match(await panel.innerText('#editorialPage'),/^Página 1 de /);
+            await panel.click('#editorialNext');
+            assert.match(await panel.innerText('#editorialPage'),/^Página 2 de /);
             const shaDemo='a'.repeat(40);
             await panel.route(url=>url.origin==='https://api.github.com'&&url.pathname==='/repos/NiltonFG-PE/lspedia/commits'&&url.searchParams.get('path')==='data/palabras.json',r=>r.fulfill({
                 json:[{sha:shaDemo,commit:{committer:{date:'2026-12-01T12:00:00Z'}}}]}));

@@ -12,7 +12,7 @@
    - El panel /admin/ y los laboratorios quedan fuera del fallback público.
    ============================================================ */
 
-const VERSION_APP = "v339";
+const VERSION_APP = "v340";
 const PREFIJO_CACHE = "lspedia-shell-";
 const PREFIJO_RUNTIME = "lspedia-runtime-";
 const CACHE_NOMBRE = PREFIJO_CACHE + VERSION_APP;
@@ -54,7 +54,7 @@ const ARCHIVOS_CASCARON = [
     "js/script.js?v=20261230-indices",
     "js/ficha-navegacion-ui.js?v=20261119-1",
     "js/vocabulario-publico.js?v=20261007-1",
-    "js/buscador-predictivo.js?v=20270101-7",
+    "js/buscador-predictivo.js?v=20270101-8",
     "js/mejoras-producto.js?v=20261230-academy",
     "js/buscador-enfoque.js?v=20261119-1",
     "fonts/poppins/poppins-latin-500-normal.woff2",

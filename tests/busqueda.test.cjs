@@ -118,3 +118,10 @@ test('la búsqueda por partes también reconoce fichas editadas y resalta tildes
         assert.ok(coincide('cuad lect'));
     } finally { dic.pop(); }
 });
+
+test('una palabra incompleta como adio se presenta como prefijo',()=>{
+    const {api}=prediccion('adio','listo',voc);
+    const [primera]=api.obtenerCandidatos('adio');
+    assert.equal(primera.p.palabra,'Adiós');
+    assert.equal(primera.tipo,'prefijo');
+});

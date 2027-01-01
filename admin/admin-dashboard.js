@@ -216,8 +216,9 @@
     const requested=filter==='requested';
     const demand=requested?aggregateMissing(state.dataAll):null;
     const count=row=>demand?.get(norm(row.word))?.busquedas||0;
+    const terms=q.split(' ');
     const matches=reviewRows.filter(row=>{
-      if(section&&section!==row.section||!row.search.includes(q))return false;
+      if(section&&section!==row.section||!terms.every(term=>row.search.includes(term)))return false;
       switch(filter){
         case 'requested':return row.issues.length>0&&count(row)>0;
         case 'pending':return row.issues.length>0;
@@ -238,6 +239,7 @@
     $('editorialList').innerHTML=matches.slice(start,end).map(row=>
       '<li><strong>'+esc(row.word||'Sin palabra')+(requested?' · '+fmt(count(row))+' búsquedas sin resultado':'')+'</strong><span>'+row.section+' · '+esc(row.category)+'</span><span>'+
       (row.issues.length?'Por completar · '+row.issues.join(', '):'Lista para publicar')+(row.video?'':' · Sin video')+'</span></li>').join('');
+    $('editorialPage').textContent=matches.length?'Página '+(reviewPage+1)+' de '+Math.ceil(matches.length/pageSize):'';
     $('editorialPrev').disabled=!reviewPage;
     $('editorialNext').disabled=end>=matches.length;
   }
@@ -852,6 +854,13 @@
       const resetReview=()=>{reviewPage=0;renderReview();};
       $('editorialSection').addEventListener('change',resetReview);
       $('editorialFilter').addEventListener('change',resetReview);
+      $('editorialClear').addEventListener('click',()=>{
+        $('editorialSection').value='';
+        $('editorialFilter').value='';
+        $('editorialQuery').value='';
+        resetReview();
+        $('editorialQuery').focus();
+      });
       $('editorialQuery').addEventListener('input',resetReview);
       $('editorialPrev').addEventListener('click',()=>{reviewPage--;renderReview();});
       $('editorialNext').addEventListener('click',()=>{reviewPage++;renderReview();});
