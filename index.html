@@ -16,43 +16,106 @@
         } catch (_error) {}
       })();
     </script>
-    <!-- Google Analytics (GA4) — solo dominio oficial.
-         LSPEDIA_GA_ONLY_OFFICIAL: una copia del frontend en otro dominio no
-         reutiliza ni contamina la propiedad Analytics de LSPedia. -->
+    <!-- LSPEDIA_GA_ONLY_OFFICIAL · Solo con permiso previo -->
     <script>
-        (function () {
-            const host = String(window.location.hostname || "").toLowerCase();
-            const esOficial = host === "lspedia.site" || host === "www.lspedia.site";
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-            if (!esOficial) return;
-
-            // La configuración queda en cola de inmediato; la librería externa
-            // espera a que la apertura principal de LSPedia ya haya terminado.
-            window.gtag("js", new Date());
-            window.gtag("config", "G-RJX3RP2CBR");
-
-            let gaSolicitado = false;
-            function cargarGA4() {
-                if (gaSolicitado) return;
-                gaSolicitado = true;
-                const ga = document.createElement("script");
-                ga.async = true;
-                ga.src = "https://www.googletagmanager.com/gtag/js?id=G-RJX3RP2CBR";
-                document.head.appendChild(ga);
+    (function(){
+        const host = window.location.hostname;
+        const esOficial = host === "lspedia.site" || host === "www.lspedia.site";
+        const key='lspedia.privacidad.v1', id='G-RJX3RP2CBR', flag='ga-disable-'+id;
+        const plazo=180*86400000;
+        let iniciado=false, permiso, reloj;
+        function leer(){
+            try {
+                const p=JSON.parse(localStorage.getItem(key));
+                const edad=Date.now()-p.fecha;
+                if(edad>=0 && edad<plazo && typeof p.analitica==='boolean' && typeof p.busquedas==='boolean')return p;
+            } catch(e){}
+            return null;
+        }
+        function borrar(){
+            if(!esOficial)return;
+            for(const valor of document.cookie.split(';')){
+                const nombre=valor.trim().split('=')[0];
+                if(!/^_ga(?:_[a-zA-Z0-9]+)?$/.test(nombre))continue;
+                for(const dominio of ['','; Domain='+host,'; Domain=lspedia.site'])
+                    document.cookie=nombre+'=; Path=/; Max-Age=0'+dominio;
             }
-
-            function programarGA4() {
-                if ("requestIdleCallback" in window) {
-                    window.requestIdleCallback(cargarGA4, { timeout: 2500 });
-                } else {
-                    setTimeout(cargarGA4, 900);
+        }
+        function aplicar(p){
+            permiso=p;
+            clearTimeout(reloj);
+            if(p) reloj=setTimeout(()=>actualizar(leer()),Math.min(86400000,Math.max(1,p.fecha+plazo-Date.now())));
+            window[flag]=!esOficial || !p?.analitica;
+            if(window[flag]){
+                window.gtag=undefined;
+                if(iniciado){
+                    (window.dataLayer||[]).push((function(){return arguments;})('consent','update',{analytics_storage:'denied'}));
+                    window.dataLayer.length=0;
                 }
+                borrar();
+                return;
             }
-
-            if (document.readyState === "complete") programarGA4();
-            else window.addEventListener("load", programarGA4, { once: true });
-        })();
+            window.dataLayer=window.dataLayer||[];
+            window.gtag=function(){
+                if(window[flag] || Date.now()>=permiso.fecha+plazo)return;
+                if(arguments[0]==='event' && !permiso.busquedas &&
+                  (arguments[2]?.search_term!==undefined || /search|busqueda/i.test(arguments[1])))return;
+                window.dataLayer.push(arguments);
+            };
+            const permisos={analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+            window.gtag('consent',iniciado?'update':'default',permisos);
+            if(iniciado)return;
+            iniciado=true;
+            window.gtag("js", new Date());
+            window.gtag("config", "G-RJX3RP2CBR", {cookie_expires:15552000,cookie_update:false,
+                page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+            const ga=document.createElement('script');
+            ga.async=true;
+            ga.src="https://www.googletagmanager.com/gtag/js?id=G-RJX3RP2CBR";
+            document.head.appendChild(ga);
+        }
+        const el=id=>document.getElementById(id);
+        function actualizar(p){
+            aplicar(p);
+            if(el('privAviso'))el('privAviso').hidden=!!p;
+            if(el('privPanel')?.open)preparar();
+        }
+        function preparar(){
+            el('privVisitas').checked=!!permiso?.analitica;
+            el('privConsultas').checked=!!(permiso?.analitica&&permiso.busquedas);
+            el('privConsultas').disabled=!el('privVisitas').checked;
+        }
+        aplicar(leer());
+        window.addEventListener('storage',e=>{if(e.key===key||e.key===null)actualizar(leer());});
+        window.addEventListener('pageshow',e=>{if(e.persisted)actualizar(leer());});
+        document.addEventListener('DOMContentLoaded',()=>{
+            const panel=el('privPanel'), visitas=el('privVisitas'), consultas=el('privConsultas');
+            el('privAviso').hidden=!!permiso;
+            function abrir(){preparar();panel.showModal();}
+            function guardar(analitica,busquedas){
+                const p={fecha:Date.now(),analitica,busquedas:analitica&&busquedas};
+                let ok=true;
+                try{localStorage.setItem(key,JSON.stringify(p));}catch(e){ok=false;try{localStorage.removeItem(key);}catch(e2){}}
+                if(panel.open)panel.close();
+                actualizar(p);
+                const estado=el('privEstado');
+                estado.textContent=ok?'Preferencias guardadas.':'Tu elección solo se aplica en esta página. El navegador bloquea el almacenamiento.';
+                clearTimeout(estado.timer);
+                estado.timer=setTimeout(()=>estado.textContent='',ok?2800:7500);
+            }
+            visitas.onchange=()=>{consultas.disabled=!visitas.checked;if(!visitas.checked)consultas.checked=false;};
+            document.querySelectorAll('[data-priv]').forEach(b=>b.onclick=()=>{
+                switch(b.dataset.priv){
+                    case 'abrir':abrir();break;
+                    case 'todo':guardar(true,true);break;
+                    case 'rechazar':guardar(false,false);break;
+                    case 'guardar':guardar(visitas.checked,consultas.checked);break;
+                    case 'cerrar':panel.close();break;
+                }
+            });
+            if(location.hash==='#preferencias-privacidad')abrir();
+        });
+    })();
     </script>
 
 <title>LSPedia - Diccionario visual de español con apoyo en Lengua de Señas Peruana</title>
@@ -493,6 +556,45 @@
     </div>
 
 
+<style>
+.privCaja{--ink:#112e4c;--nota:#405b73;--azul:#1555ad;--fondo:#fff;--borde:#c8dbed;color:var(--ink);background:var(--fondo);font:normal 15px/1.5 Poppins,system-ui,sans-serif;border:1px solid var(--borde);border-radius:20px;box-shadow:0 6px 26px #17345d12;padding:20px;box-sizing:border-box}
+html[data-lsp-tema=dark] .privCaja{--ink:#f4faff;--nota:#c1d6ec;--azul:#94c9ff;--fondo:#132941;--borde:#406083;color-scheme:dark}
+#privAviso:not([hidden]){display:flex;align-items:center;gap:20px;flex-wrap:wrap;width:min(1140px,94%);margin:16px auto}
+#privAviso>div:first-child{flex:1 1 350px}
+.privCaja h2{font:700 19px/1.3 Poppins,system-ui,sans-serif;color:var(--ink);margin:0 0 6px}
+.privCaja p,.privCaja small{display:block;font-size:14px;color:var(--nota);margin:0}
+.privCaja a{color:var(--azul);text-decoration:underline}
+.privOpciones,#privLinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.privCaja button,#privLinks button,#privLinks a{font-family:inherit;line-height:1.35;min-height:44px;border-radius:13px;padding:10px 14px}
+.privCaja button{font-size:14px;font-weight:600;background:transparent;border:1px solid var(--borde);color:var(--azul)}
+.privCaja button:is([data-priv=todo],[data-priv=rechazar],[data-priv=guardar]){background:#1555ad;color:white;border-color:#1555ad}
+.privCaja button:hover{box-shadow:0 0 0 3px #5694e550}
+.privCaja :focus-visible,#privLinks :focus-visible{outline:3px solid #e59913;outline-offset:3px}
+#privPanel{width:min(94vw,530px);max-height:88dvh;margin:auto;overflow:auto;overscroll-behavior:contain}
+#privPanel::backdrop{background:#061c39a6}
+#privPanel label{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--borde);cursor:pointer}
+#privPanel input{flex:0 0 22px;height:22px;accent-color:#1555ad}
+#privPanel p{margin-bottom:16px}
+#privLinks{margin:12px auto}
+#privLinks a,#privLinks button{background:#f0f6ff;color:#154982;border:0;font-size:14px;text-decoration:underline}
+#privEstado:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102e4e;color:#fff;z-index:9999;border-radius:14px;padding:12px 18px;pointer-events:none;width:max-content;max-width:90vw}
+@media(max-width:600px){#privAviso:not([hidden]){gap:12px;padding:15px}.privOpciones{width:100%}.privCaja .privOpciones button{flex:1 1 42%;padding:9px 6px}}
+</style>
+<aside class="privCaja" id="privAviso" aria-labelledby="privTitulo" hidden>
+  <div><h2 id="privTitulo">Tu privacidad importa</h2>
+  <p>¿Nos permites medir las visitas y las búsquedas con Google Analytics? Puedes usar el diccionario y los juegos aunque rechaces las cookies opcionales. <a href="/licencia.html#cookies" target="_blank" rel="noopener">Privacidad y cookies</a></p></div>
+  <div class="privOpciones"><button type="button" data-priv="todo">Aceptar todas</button><button type="button" data-priv="rechazar">Rechazar opcionales</button><button type="button" data-priv="abrir">Configurar</button></div>
+</aside>
+<dialog id="privPanel" class="privCaja" aria-labelledby="privTituloPanel">
+  <h2 id="privTituloPanel">Configurar privacidad</h2>
+  <p>Puedes cambiar de opinión en el pie de página. Si cierras sin guardar, se mantiene tu elección anterior.</p>
+  <label><input type="checkbox" checked disabled><span><strong>Necesarias · Siempre activas</strong><small>Permiten recordar tu decisión durante 180 días en este navegador y mantener las funciones básicas del sitio.</small></span></label>
+  <label><input type="checkbox" id="privVisitas"><span><strong>Estadísticas de uso</strong><small>Google Analytics usa cookies para medir visitas, secciones y actividad. Google puede procesar estos datos fuera del Perú.</small></span></label>
+  <label><input type="checkbox" id="privConsultas" disabled><span><strong>Compartir términos de búsqueda</strong><small>Con las estadísticas activas, permite enviar a Google las palabras que buscas para mejorar el catálogo. Evita escribir datos personales.</small></span></label>
+  <p>Los videos y sus miniaturas se sirven desde YouTube. <a href="/licencia.html#cookies" target="_blank" rel="noopener">Ver política de cookies</a></p>
+  <div class="privOpciones"><button type="button" data-priv="guardar">Guardar preferencias</button><button type="button" data-priv="rechazar">Rechazar opcionales</button><button type="button" data-priv="cerrar">Cerrar</button></div>
+</dialog>
+<div id="privEstado" role="status"></div>
     <div class="container py-4" id="contenidoPrincipalApp" role="main">
 
         <div class="row justify-content-center align-items-start mb-4 g-4 g-lg-4 g-xl-5" id="filaHeroPrincipal">
@@ -2315,6 +2417,12 @@
         <nav id="indicesPublicosSEO" aria-label="Índices de palabras" class="d-flex flex-wrap justify-content-center gap-3 my-3 small">
             <a id="indicePublicoDiccionario" href="/diccionario/" class="link-secondary d-none">Índice del diccionario</a>
             <a id="indicePublicoVocabulario" href="/vocabulario/" class="link-secondary">Índice de vocabulario</a>
+        </nav>
+        <nav id="privLinks" aria-label="Privacidad y condiciones">
+          <a href="/licencia.html#datos">Política de privacidad</a>
+          <a href="/licencia.html#cookies">Política de cookies</a>
+          <a href="/licencia.html#terminos">Términos y condiciones</a>
+          <button type="button" data-priv="abrir">Configurar privacidad</button>
         </nav>
             <div class="footer-bottom text-center">
             <span class="footer-escudo" aria-hidden="true">
