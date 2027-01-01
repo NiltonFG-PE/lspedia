@@ -83,6 +83,7 @@ assert(fs.readFileSync('juegos/caras-gestos.html','utf8').includes('url=../?vist
    await page.evaluate(()=>{
     window.QuizV2.salir();
     window.asegurarApiYouTube=()=>{};
+    game.estado.banco.pop(); // retirar el duplicado de Memoria para mantener cuatro opciones
     game.estado.banco.forEach((p,i)=>p.video='video'+i);
     game.estado.banco[0].palabra='Una expresión de varias palabras con <ejemplo>';
     game.estado.ronda.preguntas=[{...game.estado.banco[0],modoPregunta:'2'},{...game.estado.banco[1],modoPregunta:'3'}];
