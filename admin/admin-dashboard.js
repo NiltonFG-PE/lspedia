@@ -64,6 +64,9 @@
     state.loadToken++;
     clearTimeout(lockTimer);
     cacheClear();
+    stopAudit();
+    document.body?.classList.remove('admin-ready');
+    $('lockScreen').close?.();
     setInventory(null);
     state.locked=false;
     state.remember=false;
@@ -209,9 +212,13 @@
   }
   function renderReview(){
     const section=$('editorialSection').value,filter=$('editorialFilter').value,q=norm($('editorialQuery').value);
+    const requested=filter==='requested';
+    const demand=requested?aggregateMissing(state.dataAll):null;
+    const count=row=>demand?.get(norm(row.word))?.busquedas||0;
     const matches=reviewRows.filter(row=>{
       if(section&&section!==row.section||!row.search.includes(q))return false;
       switch(filter){
+        case 'requested':return row.issues.length>0&&count(row)>0;
         case 'pending':return row.issues.length>0;
         case 'ready':return !row.issues.length;
         case 'imageOnly':return row.issues.length===1&&row.issues[0]==='imagen';
@@ -221,10 +228,14 @@
         default:return true;
       }
     });
+    if(requested)matches.sort((a,b)=>count(b)-count(a)||a.word.localeCompare(b.word,'es'));
+    reviewPage=Math.max(0,Math.min(reviewPage,Math.ceil(matches.length/pageSize)-1));
     const start=reviewPage*pageSize,end=Math.min(start+pageSize,matches.length);
     $('editorialCount').textContent=matches.length?fmt(start+1)+'–'+fmt(end)+' de '+fmt(matches.length)+' fichas':'Sin coincidencias. Prueba con otro filtro.';
+    if(requested&&!state.dataAll)$('editorialCount').textContent=state.analyticsErrors.todo?'Historial no disponible. Actualiza el panel.':'Consultando el historial…';
+    if(requested&&matches.length)$('editorialCount').textContent+=' · Por palabra, sumando todas las secciones.';
     $('editorialList').innerHTML=matches.slice(start,end).map(row=>
-      '<li><strong>'+esc(row.word||'Sin palabra')+'</strong><span>'+row.section+' · '+esc(row.category)+'</span><span>'+
+      '<li><strong>'+esc(row.word||'Sin palabra')+(requested?' · '+fmt(count(row))+' búsquedas sin resultado':'')+'</strong><span>'+row.section+' · '+esc(row.category)+'</span><span>'+
       (row.issues.length?'Por completar · '+row.issues.join(', '):'Lista para publicar')+(row.video?'':' · Sin video')+'</span></li>').join('');
     $('editorialPrev').disabled=!reviewPage;
     $('editorialNext').disabled=end>=matches.length;
@@ -414,20 +425,119 @@
     $('deployGrid').innerHTML='<article class="card deploy-card"><h3>develop</h3><strong class="deploy-sha">'+esc(devSha?devSha.slice(0,8):'—')+'</strong><p>Commit actual de trabajo.</p></article><article class="card deploy-card"><h3>main</h3><strong class="deploy-sha">'+esc(mainSha?mainSha.slice(0,8):'—')+'</strong><p class="'+(same?'good':'warn')+'">'+(!devSha||!mainSha?'No comprobado.':same?'Mismo commit.':'Ramas distintas; comprueba la publicación real.')+'</p></article><article class="card deploy-card"><h3>GitHub Pages</h3><strong style="font-size:14px">'+esc(source)+'</strong><p>Fuente de publicación detectada por GitHub.</p></article><article class="card deploy-card"><h3>PWA visible</h3><strong>'+esc(r.liveVersion)+'</strong><p>Versión detectada en el Service Worker servido por el sitio.</p></article><article class="card deploy-card"><h3>PWA develop</h3><strong>'+esc(r.devVersion)+'</strong><p class="'+(r.liveVersion===r.devVersion?'good':'warn')+'">'+(r.liveVersion===r.devVersion?'Coincide con la versión visible.':'La versión visible y develop no coinciden.')+'</p></article><article class="card deploy-card"><h3>Rama por defecto</h3><strong style="font-size:17px">'+esc(r.repo&&r.repo.default_branch||'—')+'</strong><p>Configuración del repositorio.</p></article>';
   }
 
-  async function testResources(){
-    if(!state.content)return;
-    const btn=$('btnAuditResources');btn.disabled=true;btn.textContent='Probando…';
-    const rows=[...state.content.dic,...state.content.voc].filter(x=>imageReal(x.imagen)).slice(0,30);
-    let failed=0,ok=0;
-    for(const x of rows){
-      const path=text(x.imagen).split(',')[0].trim();
-      let url=path;
-      if(!/^https?:/i.test(path))url='../'+path.replace(/^\.\/?/,'').replace(/^\//,'');
-      try{const r=await fetch(url,{method:'GET',cache:'no-store'});if(r.ok)ok++;else failed++;}catch(_e){failed++;}
+  let resourceRun=null;
+  function stopAudit(){
+    if(!resourceRun)return;
+    resourceRun.abort();resourceRun=null;
+    $('btnAuditResources').textContent='Revisar recursos';
+    $('mediaStatus').textContent='Revisión cancelada. Puedes volver a iniciarla.';
+  }
+  function validYoutube(value){
+    const id=/^[a-zA-Z0-9_-]{11}$/;
+    if(id.test(value))return true;
+    try{
+      const u=new URL(value);
+      if(u.protocol!=='https:'||u.username||u.password||u.port)return false;
+      const pieces=u.pathname.split('/').filter(Boolean);
+      if(u.hostname==='youtu.be')return pieces.length===1&&id.test(pieces[0]);
+      if(!['www.youtube.com','youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(u.hostname))return false;
+      if(u.pathname==='/watch')return id.test(u.searchParams.get('v')||'');
+      return pieces.length===2&&['embed','shorts','live'].includes(pieces[0])&&id.test(pieces[1]);
+    }catch(_e){return false;}
+  }
+  function mediaPlan(content,origin){
+    const images=new Map(),issues=[];
+    let videos=0,invalid=0;
+    for(const [section,entries] of [['Diccionario',content.dic],['Vocabulario',content.voc]]){
+      for(const item of entries){
+        const label=section+' · '+(wordOf(item)||'Sin palabra')+' · '+categoryOf(item);
+        const video=text(item.video);
+        if(video){
+          videos++;
+          if(!validYoutube(video)){invalid++;issues.push(label+' · Revisar formato del video');}
+        }
+        // No interpretar las descripciones de ilustraciones como rutas de red.
+        const src=text(item.imagen);
+        if(!imageReal(src)&&! /^(?:img\/|\.\.?\/|\/|https?:\/\/)/i.test(src))continue;
+        src.split(',').forEach((part,i)=>{
+          const title=label+' · Imagen '+(i+1);
+          try{
+            const path=part.trim();
+            if(!imageReal(path)){issues.push(title+' · Ruta no reconocida');return;}
+            const url=new URL(path,origin+'/');
+            if(url.origin!==origin||url.username||url.password||!url.pathname.startsWith('/img/')){
+              issues.push(title+' · Fuera del catálogo local, sin comprobar');return;
+            }
+            url.hash='';
+            if(!images.has(url.href))images.set(url.href,[]);
+            images.get(url.href).push(title);
+          }catch(_e){issues.push(title+' · Ruta inválida');}
+        });
+      }
     }
-    btn.disabled=false;btn.textContent='Probar recursos';
-    const old=$('resourceAuditResult');if(old)old.remove();
-    const div=document.createElement('div');div.id='resourceAuditResult';div.className='notice '+(failed?'notice-warn':'notice-ok');div.style.marginTop='10px';div.textContent='Muestra de recursos: '+ok+' accesibles · '+failed+' con error, sobre '+rows.length+' imágenes probadas.';$('auditGrid').insertAdjacentElement('afterend',div);
+    return {images,issues,videos,invalid};
+  }
+  function loadImage(url,signal){
+    return new Promise(resolve=>{
+      const img=new Image();
+      const finish=reason=>{
+        clearTimeout(timer);
+        signal.removeEventListener('abort',cancel);
+        img.onload=img.onerror=null;
+        if(reason)img.removeAttribute('src');
+        resolve(reason);
+      };
+      const cancel=()=>finish('Cancelado');
+      const timer=setTimeout(()=>finish('Tiempo agotado'),10000);
+      signal.addEventListener('abort',cancel,{once:true});
+      img.onload=()=>finish(img.naturalWidth&&img.naturalHeight?'':'Sin dimensiones');
+      img.onerror=()=>finish('No se pudo cargar');
+      img.referrerPolicy='no-referrer';
+      img.src=url;
+    });
+  }
+  async function testResources(){
+    if(resourceRun){stopAudit();return;}
+    const status=$('mediaStatus');
+    if(!state.content){status.textContent='Inventario no disponible. Actualiza el panel e inténtalo de nuevo.';return;}
+    const run=new AbortController();
+    resourceRun=run;
+    const btn=$('btnAuditResources'),bar=$('mediaProgress'),list=$('mediaIssues');
+    btn.textContent='Cancelar revisión';
+    $('mediaDetails').hidden=true;list.textContent='';
+    try{
+      const {images,issues,videos,invalid}=mediaPlan(state.content,location.origin);
+      const jobs=[...images.entries()];
+      let index=0,done=0,failed=0;
+      bar.max=jobs.length||1;bar.value=0;bar.hidden=!jobs.length;
+      status.textContent='Revisando '+fmt(jobs.length)+' imágenes…';
+      async function worker(){
+        while(index<jobs.length&&!run.signal.aborted){
+          const [url,titles]=jobs[index++];
+          const error=await loadImage(url,run.signal);
+          if(run.signal.aborted)return;
+          if(error){
+            failed++;
+            for(const title of titles)issues.push(title+' · '+error+' · '+new URL(url).pathname);
+          }
+          bar.value=++done;
+          if(done%10===0)status.textContent=fmt(done)+' de '+fmt(jobs.length)+' imágenes revisadas';
+        }
+      }
+      await Promise.all(Array.from({length:4},worker));
+      if(resourceRun!==run)return;
+      for(const issue of issues){
+        const li=document.createElement('li');li.textContent=issue;list.appendChild(li);
+      }
+      $('mediaDetails').hidden=!issues.length;
+      status.textContent=fmt(done-failed)+' de '+fmt(done)+' imágenes únicas cargadas. '+
+        fmt(videos-invalid)+' de '+fmt(videos)+' videos con formato válido. '+
+        (issues.length?fmt(issues.length)+' observaciones.':'Sin incidencias en los recursos revisados.');
+    }catch(_e){
+      if(resourceRun===run)status.textContent='No se pudo terminar la revisión. Vuelve a intentarlo.';
+    }finally{
+      if(resourceRun===run){resourceRun=null;btn.textContent='Revisar recursos';}
+    }
   }
 
   function wireTermButtons(root){
@@ -464,12 +574,79 @@
   }
   function savePublisher(){const u=text($('publisherUrl').value);if(u&&!validApiUrl(u.split('?')[0])){alert('La URL debe ser una implementación /exec oficial de Google Apps Script.');return;}try{if(u)localStorage.setItem(STORE_PUBLISHER,u);else localStorage.removeItem(STORE_PUBLISHER);}catch(_e){alert('El navegador bloqueó el almacenamiento. No se guardaron los cambios.');return;}state.publisherUrl=u;closePublisherModal();setNotice(u?'URL privada del Publicador guardada solo en este navegador.':'Se quitó la URL del Publicador.','ok');}
 
-  function lock(){state.locked=true;closePublisherModal();state.key='';try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){};$('unlockKey').value='';$('lockScreen').classList.remove('d-none');$('unlockKey').focus();}
-  async function unlock(){if($('btnUnlock').disabled)return;const version=accessVersion;const key=text($('unlockKey').value);if(!key)return;const c=readCredentials();const api=state.api||c.api;if(!api){forgetCredentials();$('lockScreen').classList.add('d-none');return;}const btn=$('btnUnlock');btn.disabled=true;btn.textContent='Comprobando…';try{await probeAccess(api,key);if(version!==accessVersion)return;state.api=api;state.key=key;state.locked=false;$('unlockKey').value='';sessionStorage.setItem(SESSION_KEY,key);$('lockScreen').classList.add('d-none');btn.textContent='Desbloquear';btn.disabled=false;resetAutolock();}catch(e){btn.textContent='Clave incorrecta';btn.disabled=false;setTimeout(()=>btn.textContent='Desbloquear',1300);}}
-  let lockTimer=null;function resetAutolock(){clearTimeout(lockTimer);if(!state.locked&&state.key)lockTimer=setTimeout(lock,AUTOLOCK_MS);}
+  let lastActivity=Date.now();
+  function markConnected(){
+    $('adminKey').value='';
+    document.body.classList.add('admin-ready');
+    lastActivity=Date.now();
+    window.dispatchEvent(new Event('lsp-admin-ready'));
+  }
+  function lock(){
+    if(state.locked)return;
+    const wasConnected=document.body.classList.contains('admin-ready');
+    state.locked=true;
+    accessVersion++;
+    clearTimeout(lockTimer);
+    stopAudit();
+    closePublisherModal();
+    state.key='';state.remember=false;
+    $('adminKey').value='';$('rememberAccess').checked=false;
+    $('btnConnect').disabled=false;$('btnConnect').textContent='Entrar';
+    $('unlockKey').value='';$('unlockMessage').textContent='';
+    $('btnUnlock').disabled=false;
+    $('btnUnlock').textContent=wasConnected?'Desbloquear':'Volver al formulario';
+    if(!wasConnected)$('accessStatus').textContent='Sin conectar';
+    $('leaveSession').hidden=!wasConnected;
+    try{localStorage.removeItem(STORE_ACCESS);}catch(_e){}
+    try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){}
+    cacheClear();
+    $('lockScreen').classList.remove('d-none');
+    $('lockScreen').showModal();
+    $('unlockKey').focus();
+  }
+  function dismissLock(){
+    $('lockScreen').close();
+    $('lockScreen').classList.add('d-none');
+    $('unlockKey').value='';state.locked=false;
+  }
+  async function unlock(){
+    const btn=$('btnUnlock');
+    if(!state.locked||btn.disabled)return;
+    if(!document.body.classList.contains('admin-ready')){
+      dismissLock();$('adminKey').focus();return;
+    }
+    const version=accessVersion,key=text($('unlockKey').value);
+    if(!key){$('unlockMessage').textContent='Escribe la clave privada.';$('unlockKey').focus();return;}
+    btn.disabled=true;btn.textContent='Comprobando…';$('unlockMessage').textContent='';
+    try{
+      await probeAccess(state.api,key);
+      if(version!==accessVersion)return;
+      sessionStorage.setItem(SESSION_KEY,key);
+      state.key=key;dismissLock();
+      lastActivity=Date.now();resetAutolock();
+      $('btnLock').focus();
+    }catch(e){
+      if(version!==accessVersion)return;
+      $('unlockKey').value='';
+      $('unlockMessage').textContent=/clave incorrecta|unauthorized|no autorizado/i.test(e.message)
+        ?'Clave incorrecta. Vuelve a intentarlo.':'No se pudo validar la sesión. Revisa la conexión y los permisos del navegador.';
+      $('unlockKey').focus();
+    }finally{
+      if(version===accessVersion){btn.textContent='Desbloquear';btn.disabled=false;}
+    }
+  }
+  let lockTimer=null;
+  function resetAutolock(event){
+    clearTimeout(lockTimer);
+    if(state.locked||!state.key)return;
+    const now=Date.now();
+    if(now-lastActivity>=AUTOLOCK_MS){lock();return;}
+    if(event&&event.isTrusted&&event.type!=='visibilitychange'&&event.type!=='pageshow')lastActivity=now;
+    lockTimer=setTimeout(lock,AUTOLOCK_MS-(now-lastActivity));
+  }
 
   async function connect(){
-    if($('btnConnect').disabled)return;
+    if(state.locked||$('btnConnect').disabled)return;
     const api=text($('apiUrl').value),key=text($('adminKey').value),remember=$('rememberAccess').checked;
     if(!validApiUrl(api)){setNotice('La URL debe ser una implementación /exec oficial de Google Apps Script.','bad');return;}
     if(!key){setNotice('Escribe la clave privada del Admin.','bad');return;}
@@ -482,10 +659,14 @@
       await probeAccess(api,key);
       if(version!==accessVersion)return;
       state.api=api;state.key=key;state.remember=remember;
-      saveCredentials(api,key,remember);
+      try{saveCredentials(api,key,remember);}catch(_e){
+        state.key='';
+        throw new Error('No se pudo guardar la sesión. Revisa los permisos de almacenamiento de este navegador.');
+      }
       $('accessStatus').textContent='Conectado';
       $('accessPanel').classList.add('d-none');
       $('dashboard').classList.remove('d-none');
+      markConnected();
       btn.textContent='Entrar';btn.disabled=false;
       setNotice('Acceso correcto. Cargando primero los indicadores esenciales…','info');
       // La carga pesada ocurre después de entrar y ya no bloquea el acceso.
@@ -515,6 +696,9 @@
     $('btnRefresh').disabled=true;$('freshness').textContent='Actualizando…';setNotice('Cargando el panel…','info');
     state.repo=null;state.workflows=[];state.alerts=[];state.contentError='';state.analyticsErrors={};state.contentPending=true;state.repoPending=true;
     state.data7=null;state.data30=null;state.dataAll=null;state.content=null;state.audit=null;
+    stopAudit();
+    $('mediaStatus').textContent='Pulsa «Revisar recursos» para empezar.';
+    $('mediaProgress').hidden=true;$('mediaDetails').hidden=true;
     setInventory(null);
     $('categoryList').textContent='Consultando…';$('pageListHome').textContent='Consultando…';$('contentQuality').textContent='';
     renderKpis();renderTrends();renderPending();renderAudit();$('funnel').textContent='Consultando…';
@@ -540,10 +724,10 @@
       $('trendGrid').innerHTML='<div class="notice notice-warn" style="grid-column:1/-1">No se pudo cargar el análisis de 30 días: '+esc(e.message)+'</div>';
     });
     const pAll=analytics('todo',force).then(d=>{
-      if(token!==state.loadToken)return;state.dataAll=d;renderPending();
+      if(token!==state.loadToken)return;state.dataAll=d;renderPending();if(state.content)renderReview();
     }).catch(e=>{
       if(token!==state.loadToken)return;
-      state.analyticsErrors['todo']=true;
+      state.analyticsErrors['todo']=true;if(state.content)renderReview();
       $('pendingTable').innerHTML='<div class="notice notice-warn">No se pudo cargar el historial completo: '+esc(e.message)+'</div>';
     });
 
@@ -574,21 +758,27 @@
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape'&&!state.locked&&!$('publisherModal').classList.contains('d-none'))closePublisherModal();
     });
+    $('lockScreen').addEventListener('cancel',e=>e.preventDefault());
+    $('leaveSession').addEventListener('click',()=>{
+      forgetCredentials();
+      location.replace(location.pathname);
+    });
     $('btnConnect').addEventListener('click',connect);
     $('btnRefresh').addEventListener('click',()=>{cacheClear();loadAll(true);});
     $('btnClearCache').addEventListener('click',()=>{cacheClear();setNotice('Caché del Admin vaciada. La próxima actualización consultará Analytics otra vez.','ok');});
-    $('btnForget').addEventListener('click',()=>{if(confirm('¿Olvidar la URL y la clave de este navegador?'))forgetCredentials();});
+    $('btnForget').addEventListener('click',()=>{if(confirm('¿Olvidar la URL y la clave de Analytics en este navegador?')){forgetCredentials();location.replace(location.pathname);}});
     $('btnLock').addEventListener('click',lock);$('btnUnlock').addEventListener('click',unlock);$('unlockKey').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
     $('btnPublisherSettings').addEventListener('click',openPublisherModal);$('btnOpenPublisher').addEventListener('click',()=>openPublisher(''));$('btnClosePublisherModal').addEventListener('click',closePublisherModal);$('btnSavePublisher').addEventListener('click',savePublisher);$('btnRemovePublisher').addEventListener('click',()=>{$('publisherUrl').value='';savePublisher();});$('publisherModal').addEventListener('click',e=>{if(e.target===$('publisherModal'))closePublisherModal();});
     $('btnAuditResources').addEventListener('click',testResources);
     ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>window.addEventListener(ev,resetAutolock,{passive:true}));
+    window.addEventListener('pageshow',resetAutolock);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resetAutolock();});
   }
 
   async function init(){
     initEvents();state.publisherUrl=readPublisherUrl();
     const c=readCredentials();state.api=c.api;state.key=c.key;state.remember=c.remember;
-    $('apiUrl').value=c.api;$('adminKey').value=c.key;$('rememberAccess').checked=c.remember;
+    $('apiUrl').value=c.api;$('adminKey').value='';$('rememberAccess').checked=c.remember;
     if(c.api&&c.key&&validApiUrl(c.api)){
       $('accessPanel').classList.remove('d-none');$('dashboard').classList.add('d-none');
       $('accessStatus').textContent='Comprobando';
@@ -599,11 +789,13 @@
         if(version!==accessVersion)return;
         $('accessStatus').textContent='Conectado';
         $('accessPanel').classList.add('d-none');$('dashboard').classList.remove('d-none');
+      markConnected();
         $('btnConnect').disabled=false;$('btnConnect').textContent='Entrar';
         loadAll(false).catch(e=>{setNotice('El acceso es correcto, pero Analytics no pudo terminar de cargar: '+e.message,'bad');$('btnRefresh').disabled=false;});
       }catch(e){
         if(version!==accessVersion)return;
         $('btnConnect').disabled=false;$('btnConnect').textContent='Entrar';
+        state.key='';
         $('accessStatus').textContent='Sin conectar';
         $('accessPanel').classList.remove('d-none');$('dashboard').classList.add('d-none');
         setNotice(String(e&&e.message||'No se pudo conectar.'),'bad');

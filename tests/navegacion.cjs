@@ -717,6 +717,44 @@ const server = http.createServer((req, res) => {
             await panel.click('#btnLock');
             assert.equal(await panel.locator('#unlockKey').evaluate(el=>document.activeElement===el),true);
 
+            await panel.click('#btnUnlock');
+            // Las respuestas se generan en el navegador de prueba. No se consulta Apps Script.
+            await panel.route('https://script.google.com/macros/s/demo/exec*',r=>{
+                const url=new URL(r.request().url());
+                const callback=url.searchParams.get('callback');
+                if(!/^[a-zA-Z0-9_]+$/.test(callback))return r.abort();
+                const data={ok:true,resumen:{usuarios:10,sesiones:12},busquedasSinResultadoPorSeccion:{
+                    items:[{termino:'Animal',busquedas:7,seccion:'Diccionario'}],totalBusquedas:7}};
+                return r.fulfill({contentType:'text/javascript',body:callback+'('+JSON.stringify(data)+');'});
+            });
+            await panel.fill('#adminKey','prueba-local');
+            await panel.check('#rememberAccess');
+            await panel.click('#btnConnect');
+            await panel.waitForSelector('#editorial',{timeout:10000});
+            assert.equal(await panel.inputValue('#adminKey'),'');
+            await panel.click('#editorial summary');
+            await panel.selectOption('#editorialFilter','requested');
+            await panel.waitForFunction(()=>!document.querySelector('#editorialCount').textContent.includes('Consultando'));
+            assert.equal(await panel.locator('#editorialList li').count()<=10,true);
+            await panel.click('#btnAuditResources');
+            await panel.waitForFunction(()=>document.querySelector('#mediaStatus').textContent.includes('imágenes únicas cargadas'),null,{timeout:45000});
+            const audit=await panel.innerText('#mediaStatus');
+            console.log('Auditoría de imágenes del catálogo',audit);
+            assert.match(audit,/Sin incidencias/);
+            assert.ok(await panel.locator('#mediaProgress').evaluate(el=>el.value>30&&el.value===el.max));
+            await panel.click('#btnLock');
+            await panel.keyboard.press('Escape');
+            assert.equal(await panel.locator('#lockScreen').isVisible(),true);
+            assert.ok(await panel.evaluate(()=>!localStorage.getItem('lspedia_admin_access_v2')&&!sessionStorage.getItem('lspedia_admin_busquedas_key_v1')));
+            await panel.fill('#unlockKey','prueba-local');
+            await panel.click('#btnUnlock');
+            await panel.waitForSelector('#lockScreen',{state:'hidden',timeout:5000});
+            await panel.click('#btnLock');
+            await panel.reload();
+            await panel.waitForSelector('#accessPanel');
+            assert.equal(await panel.locator('#dashboard').isVisible(),false);
+            console.log('PASS: imágenes, bloqueo, reingreso y recarga del panel a '+width+' px');
+
             let intentos = 0;
             await panel.route('**/prueba-recuperacion', r => r.fulfill({
                 contentType:'text/html',

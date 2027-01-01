@@ -36,3 +36,18 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 70px}.admin-nav{display:fl
 .editorial-pages{display:flex;gap:10px;flex-wrap:wrap}
 .editorial-pages button{min-height:44px}
 .editorial :focus-visible{outline:3px solid #1769a6;outline-offset:2px}
+
+dialog.lock-screen{border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#101c32;overflow:auto;color:#142137}
+dialog.lock-screen::backdrop{background:#101c32}
+#unlockMessage{margin:10px 0;color:#8a2e19;min-height:16px}
+body:not(.admin-ready) .lsp-view,body:not(.admin-ready) #dashboard{display:none!important}
+#publisherUrl{font-size:16px}
+
+.media-check{margin-bottom:14px;overflow-wrap:anywhere}
+.media-check p,.media-check li{font-size:14px;line-height:1.55;color:#344862}
+.media-check progress{width:100%;accent-color:#087967}
+.media-check summary{font-weight:700;color:#164b82;cursor:pointer;padding:10px 0}
+.media-check ul{max-height:21rem;overflow:auto;padding-left:20px}
+.media-check li{padding-bottom:8px}
+#btnAuditResources{min-height:44px}
+#leaveSession[hidden]{display:none}

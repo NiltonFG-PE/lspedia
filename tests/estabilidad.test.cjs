@@ -114,3 +114,33 @@ test('Inventario separa requisitos de publicación, video opcional y filtros',()
     ctx.setInventory(null);
     assert.equal(elements.editorial.hidden,true);
 });
+
+test('La auditoría no confunde indicaciones de dibujo con imágenes y comprueba rutas secundarias',()=>{
+    const ctx={URL};
+    vm.runInNewContext(read('admin/admin-dashboard.js').replace('  init();','  globalThis.mediaPlan=mediaPlan;'),ctx);
+    const result=ctx.mediaPlan({dic:[
+        {palabra:'Ave',imagen:'Dibujo de ave, sobre una rama'},
+        {palabra:'Casa',imagen:'img/casa.webp, img/casa2.webp',video:'https://youtu.be/abcdefghijk'},
+        {palabra:'Animal',imagen:'img/casa.webp',video:'youtube incorrecto'},
+        {palabra:'Sol',imagen:'https://example.org/sol.png',video:'ABCDEFGHIJK'}
+    ],voc:[]},'https://lspedia.site');
+    assert.equal(result.images.size,2);
+    assert.equal(result.images.get('https://lspedia.site/img/casa.webp').length,2);
+    assert.equal(result.issues.length,2);
+    assert.equal(result.invalid,1);
+    assert.equal(result.videos,3);
+});
+test('Prioridad editorial por término, sin contar fichas ya publicables',()=>{
+    const els={};
+    const document={getElementById:id=>els[id]??={value:'',insertAdjacentHTML(){}}};
+    const ctx={document};
+    vm.runInNewContext(read('admin/admin-dashboard.js').replace('  init();','  Object.assign(globalThis,{state,setInventory,renderReview});'),ctx);
+    ctx.state.dataAll={busquedasSinResultadoPorSeccion:{items:[
+        {termino:'Árbol',busquedas:4},{termino:'arbol',busquedas:6},{termino:'Luna',busquedas:8},{termino:'Sol',busquedas:12}
+    ]}};
+    ctx.setInventory({dic:[{palabra:'Luna'},{palabra:'Árbol'}],voc:[{palabra:'Sol',categoria:'Clima',imagen:'img/sol.png'}]});
+    els.editorialFilter.value='requested';
+    ctx.renderReview();
+    assert.match(els.editorialList.innerHTML,/Árbol · 10 búsquedas.*Luna · 8 búsquedas/);
+    assert.doesNotMatch(els.editorialList.innerHTML,/Sol/);
+});

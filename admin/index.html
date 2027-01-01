@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0f172a">
   <title>Inicio | LSPedia Admin</title>
   <link rel="icon" type="image/png" href="../img/favicon.png">
-  <link rel="stylesheet" href="admin-dashboard.css?v=20270101-5">
+  <link rel="stylesheet" href="admin-dashboard.css?v=20270101-6">
 </head>
 <body>
 <header class="topbar">
@@ -43,7 +43,7 @@
       <button id="btnConnect" class="btn btn-primary" type="button">Entrar</button>
     </div>
     <div id="accessNotice" role="status" aria-live="polite"></div>
-    <label class="remember"><input id="rememberAccess" type="checkbox"><span><b>Recordar acceso en este dispositivo</b><small>Solo úsalo en un equipo personal.</small></span></label>
+    <label class="remember"><input id="rememberAccess" type="checkbox"><span><b>Recordar acceso en este dispositivo</b><small>Solo en tu equipo personal. Al bloquear el panel se quitará la clave guardada.</small></span></label>
   </section>
 
   <section id="dashboard" class="d-none">
@@ -99,6 +99,7 @@
           <div class="editorial-controls">
             <label>Sección<select id="editorialSection"><option value="">Ambas secciones</option><option>Diccionario</option><option>Vocabulario</option></select></label>
             <label>Estado<select id="editorialFilter">
+              <option value="requested">Pendientes con búsquedas sin resultado</option>
               <option value="pending">Pendientes de publicación</option><option value="imageOnly">Solo falta la imagen para publicar</option>
               <option value="image">Sin imagen válida</option><option value="definition">Sin definición obligatoria</option>
               <option value="video">Sin video registrado</option><option value="ready">Listas para publicar</option><option value="">Todas</option>
@@ -121,7 +122,13 @@
     </section>
 
     <section class="section-block" id="salud">
-      <div class="section-head"><div><span class="section-kicker">CALIDAD</span><h2>🩺 Auditoría de contenido</h2><p>Duplicados, campos incompletos y coherencia básica de los JSON públicos.</p></div><button id="btnAuditResources" class="btn btn-soft btn-small" type="button">Probar recursos</button></div>
+      <div class="section-head"><div><span class="section-kicker">CALIDAD</span><h2>🩺 Auditoría de contenido</h2><p>Duplicados, campos incompletos y coherencia básica de los JSON públicos.</p></div><button id="btnAuditResources" class="btn btn-soft btn-small" type="button">Revisar recursos</button></div>
+      <section class="card panel media-check">
+        <p>Se revisan las imágenes locales, incluidas las secundarias, y el formato de los enlaces de YouTube. La revisión no reproduce videos. En datos móviles puede consumir parte de tu plan.</p>
+        <progress id="mediaProgress" aria-label="Imágenes revisadas" max="1" value="0" hidden></progress>
+        <p id="mediaStatus" role="status">Pulsa «Revisar recursos» para empezar.</p>
+        <details id="mediaDetails" hidden><summary>Ver fichas que requieren revisión</summary><ul id="mediaIssues"></ul></details>
+      </section>
       <div id="auditGrid" class="audit-grid"><div class="skeleton h130"></div><div class="skeleton h130"></div></div>
     </section>
 
@@ -151,17 +158,17 @@
 <div id="publisherModal" class="modal d-none" role="dialog" aria-modal="true" aria-labelledby="publisherModalTitle">
   <div class="modal-card">
     <div class="modal-head"><div><h2 id="publisherModalTitle">Conectar Publicador</h2><p>La URL se guarda solo en este navegador.</p></div><button id="btnClosePublisherModal" aria-label="Cerrar configuración del Publicador" class="icon-btn" type="button">×</button></div>
-    <label class="field"><span>URL privada completa del Publicador</span><input id="publisherUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec?modo=publicador&key=..."></label>
+    <label class="field"><span>URL privada completa del Publicador</span><input id="publisherUrl" type="password" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec?modo=publicador&key=..."></label>
     <p class="modal-note">Cuando pulses “Crear” en una búsqueda, el Admin copiará la palabra y abrirá esta URL. No se publica la clave en GitHub.</p>
     <div class="modal-actions"><button id="btnSavePublisher" class="btn btn-primary" type="button">Guardar</button><button id="btnRemovePublisher" class="btn btn-danger-soft" type="button">Quitar URL</button></div>
   </div>
 </div>
 
-<div id="lockScreen" class="lock-screen d-none" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-  <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Se bloqueó por seguridad. Vuelve a escribir tu clave para continuar.</p><input id="unlockKey" aria-label="Clave privada" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><a href="#busquedas">Ir a Búsquedas</a></div>
-</div>
+<dialog id="lockScreen" class="lock-screen d-none" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Escribe tu clave para continuar o vuelve al acceso para iniciar otra sesión.</p><input id="unlockKey" aria-label="Clave privada" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><p id="unlockMessage" role="status"></p><button id="leaveSession" class="btn btn-soft" type="button">Volver al acceso</button></div>
+</dialog>
 
-<script src="admin-dashboard.js?v=20270101-5"></script>
-<script src="admin-estadisticas-instantaneas.js?v=20270101-4"></script>
+<script src="admin-dashboard.js?v=20270101-6"></script>
+<script src="admin-estadisticas-instantaneas.js?v=20270101-6"></script>
 </body>
 </html>
