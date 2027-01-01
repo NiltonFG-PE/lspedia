@@ -12,7 +12,7 @@
    - El panel /admin/ y los laboratorios quedan fuera del fallback público.
    ============================================================ */
 
-const VERSION_APP = "v336";
+const VERSION_APP = "v337";
 const PREFIJO_CACHE = "lspedia-shell-";
 const PREFIJO_RUNTIME = "lspedia-runtime-";
 const CACHE_NOMBRE = PREFIJO_CACHE + VERSION_APP;
@@ -47,7 +47,7 @@ const ARCHIVOS_CASCARON = [
     "css/chat-herramienta.css?v=20261104-2",
     "js/security.js?v=20261113-2",
     "vendor/bootstrap/5.3.7/js/bootstrap.bundle.min.js",
-    "js/lazy-modules.js?v=20261119-2",
+    "js/lazy-modules.js?v=20270101-1",
     "js/lspedia-media.js?v=20261113-2",
     "js/lspedia-core.js?v=20261210-comunidad-2",
     "js/busqueda-core.js?v=20261007-preguntas-1",
@@ -222,7 +222,3 @@ self.addEventListener("fetch", (event) => {
     })());
     return;
 });
-
-
-
-

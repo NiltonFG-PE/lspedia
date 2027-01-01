@@ -245,7 +245,7 @@
       "icono": "😀",
       "orden": 2,
       "etiqueta": "",
-      "activo": true
+      "activo": false
     },
     "sopa": {
       "nombre": "Sopa de Señas",

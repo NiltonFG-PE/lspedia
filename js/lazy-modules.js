@@ -35,8 +35,8 @@
             global: 'SubtitulosV2'
         },
         quiz: {
-            js: 'js/quiz.js?v=20260922-2',
-            css: 'css/quiz.css?v=20260925-3',
+            js: 'js/quiz.js?v=20270101-1',
+            css: 'css/quiz.css?v=20270101-1',
             global: 'QuizV2'
         }
     };
@@ -359,4 +359,23 @@
     }
 
     window.LSPediaModulos = Object.freeze({ cargar, cargarVarios, yaCargado });
+})();
+
+
+// La configuración del publicador controla la disponibilidad independientemente del filtro.
+(function instalarFiltrosJuegos(){
+    const menu = document.getElementById('quizMenuJuegos');
+    const barra = menu?.querySelector('.practica-filtros');
+    if (!barra) return;
+    const tarjetas = [...menu.querySelectorAll('[data-practica]')];
+    const filtros = [...barra.querySelectorAll('[data-grupo]')];
+    function filtrar(grupo) {
+        for (const boton of filtros) boton.setAttribute('aria-pressed', String(boton.dataset.grupo === grupo));
+        for (const tarjeta of tarjetas) {
+            const mostrar = grupo === 'todos' || tarjeta.dataset.practica.split(' ').includes(grupo);
+            tarjeta.classList.toggle('fuera-de-grupo', !mostrar);
+        }
+    }
+    for (const boton of filtros) boton.addEventListener('click', () => filtrar(boton.dataset.grupo));
+    barra.hidden = false;
 })();

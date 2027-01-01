@@ -94,6 +94,9 @@
         'Evita hablar o hacer ruido cerca del celular mientras esté escuchando.':'Avoid talking or making noise near the phone while it is listening.',
 
         // Juegos.
+        '¿Qué quieres practicar?':'What would you like to practice?',
+        'Practicar mis errores':'Review my mistakes',
+        'Señas':'Signs', 'Palabras':'Words', 'Números':'Numbers', 'Todos':'All',
         '🎮 Jugar - LSPedia':'🎮 Play - LSPedia',
         'Toca un juego. La animación te muestra qué harás.':'Tap a game. The animation shows what you will do.',
         'Adivina qué soy':'Guess what I am',

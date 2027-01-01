@@ -156,7 +156,7 @@
     <link rel="stylesheet" href="css/fonts-poppins.css?v=20261113-1">
     <link href="vendor/bootstrap/5.3.7/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css?v=20261119-tablet-ios-2">
-    <link rel="stylesheet" href="css/quiz.css?v=20261119-3">
+    <link rel="stylesheet" href="css/quiz.css?v=20270101-1">
     <link rel="stylesheet" href="css/mejoras-producto.css?v=20261210-nav-1">
     <link rel="stylesheet" href="css/buscador-enfoque.css?v=20261119-dic-1">
     <link rel="stylesheet" href="css/miembros-acceso.css?v=20261009-4">
@@ -1179,9 +1179,14 @@
             <!-- MENÚ: elegir a qué juego jugar -->
             <div id="quizMenuJuegos" class="row justify-content-center">
                 <div class="col-lg-10">
-                    <p class="text-muted small text-center mb-4 juegos-menu-subtitulo">Toca un juego. La animación te muestra qué harás.</p>
+                    <div class="practica-filtros" role="group" aria-label="¿Qué quieres practicar?" hidden>
+                        <button type="button" aria-pressed="true" data-grupo="todos">Todos</button>
+                        <button type="button" aria-pressed="false" data-grupo="senas">Señas</button>
+                        <button type="button" aria-pressed="false" data-grupo="palabras">Palabras</button>
+                        <button type="button" aria-pressed="false" data-grupo="numeros">Números</button>
+                    </div>
                     <div class="row g-3">
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="senas">
                             <a href="juegos/adivina-que-soy.html" class="quiz-selector-btn menu-juego-btn w-100 h-100 text-decoration-none" aria-label="Jugar Adivina qué soy">
                                 <span class="juego-preview" aria-hidden="true" style="background:#eee7f7">
                                     <img src="img/adivina/leon.svg" alt="" loading="lazy" width="90" height="90" style="border-radius:18px;transform:rotate(-8deg)">
@@ -1190,18 +1195,7 @@
                                 <span class="juego-desc">Mira las señas y mueve el celular</span>
                             </a>
                         </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
-                            <a href="juegos/caras-gestos.html" class="quiz-selector-btn menu-juego-btn w-100 h-100 text-decoration-none" aria-label="Jugar Caras y gestos">
-                                <span class="juego-preview preview-caras-gestos" aria-hidden="true">
-                                    <span class="jp-face jp-face-a">😲</span>
-                                    <span class="jp-face jp-face-b">🤗</span>
-                                    <span class="jp-gesture">🙌</span>
-                                </span>
-                                <span class="fw-bold juego-titulo">Caras y gestos</span>
-                                <span class="juego-desc">Mira, expresa y adivina</span>
-                            </a>
-                        </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="senas palabras">
                             <a href="juegos/sopa-de-senas.html" class="quiz-selector-btn menu-juego-btn w-100 h-100 text-decoration-none" aria-label="Jugar Sopa de Señas">
                                 <span class="juego-preview preview-sopa-senas" aria-hidden="true" style="display:grid;grid-template-columns:repeat(3,24px);gap:4px;align-content:center;justify-content:center;background:#eaf2ff;border-radius:18px;padding:12px">
                                     <span style="display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#fff;color:#003068;font-weight:800">L</span>
@@ -1215,7 +1209,7 @@
                                 <span class="juego-desc">Encuentra palabras por temas</span>
                             </a>
                         </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="palabras">
                             <button type="button" class="quiz-selector-btn menu-juego-btn w-100 h-100" id="btnMenuJuegoCompletar" aria-label="Juego Completar la palabra">
                                 <span class="juego-preview preview-completar" aria-hidden="true">
                                     <span class="jp-palabra"><b>C</b><b>A</b><b class="jp-hueco">_</b><b>A</b></span><i class="jp-ficha">S</i>
@@ -1224,7 +1218,7 @@
                                 <span class="juego-desc">Lleva la letra al espacio</span>
                             </button>
                         </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="palabras">
                             <button type="button" class="quiz-selector-btn menu-juego-btn w-100 h-100" id="btnMenuJuegoUnir" aria-label="Juego Unir con flechas">
                                 <span class="juego-preview preview-unir" aria-hidden="true">
                                     <span class="jp-nodo jp-nodo-a">🖼️</span><span class="jp-linea"></span><span class="jp-nodo jp-nodo-b">CASA</span>
@@ -1233,7 +1227,7 @@
                                 <span class="juego-desc">Arrastra y conecta</span>
                             </button>
                         </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="senas">
                             <button type="button" class="quiz-selector-btn menu-juego-btn w-100 h-100" id="btnMenuJuegoQuiz" aria-label="Juego Quiz">
                                 <span class="juego-preview preview-quiz" aria-hidden="true">
                                     <span class="jp-quiz-card"><b>?</b><i>✓</i></span><span class="jp-estrellas">★ ★</span>
@@ -1242,7 +1236,7 @@
                                 <span class="juego-desc">Mira, piensa y elige</span>
                             </button>
                         </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="numeros">
                             <button type="button" class="quiz-selector-btn menu-juego-btn w-100 h-100" id="btnMenuJuegoMatematicas" aria-label="Juego Matematicas">
                                 <span class="juego-preview preview-matematicas" aria-hidden="true">
                                     <span class="jp-math"><b>3</b><i>+</i><b>2</b><em>=</em><strong>5</strong></span><span class="jp-dots">●●● + ●●</span>
@@ -1251,7 +1245,7 @@
                                 <span class="juego-desc">Junta, quita, agrupa y reparte</span>
                             </button>
                         </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="numeros">
                             <button type="button" class="quiz-selector-btn menu-juego-btn w-100 h-100" id="btnMenuJuegoCarrera" aria-label="Juego Carrera matemática">
                                 <span class="juego-preview preview-carrera" aria-hidden="true">
                                     <span class="jp-carrera-road"><i class="jp-carrera-car">🏎️</i></span>
@@ -1261,7 +1255,7 @@
                                 <span class="juego-desc">Corre, esquiva y resuelve</span>
                             </button>
                         </div>
-                        <div class="col-6 col-md-3 menu-juego-col">
+                        <div class="col-6 col-md-3 menu-juego-col" data-practica="palabras">
                             <button type="button" class="quiz-selector-btn menu-juego-btn w-100 h-100" id="btnMenuJuegoOraciones" aria-label="Juego Construye la oración">
                                 <span class="juego-preview preview-oraciones" aria-hidden="true">
                                     <span class="jp-chip jp-chip-1">NIÑO</span><span class="jp-chip jp-chip-2">TOMA</span><span class="jp-chip jp-chip-3">AGUA</span>
@@ -1346,7 +1340,7 @@
 
                         <div id="quizContenidoPregunta"></div>
 
-                        <div id="quizFeedback" class="text-center small fw-bold mt-3"></div>
+                        <div id="quizFeedback" role="status" aria-live="polite" class="text-center small fw-bold mt-3"></div>
                         <div class="d-flex justify-content-center gap-2 mt-3">
                             <button id="btnSiguientePregunta" class="btn btn-primary rounded-pill fw-bold d-none">Siguiente →</button>
                         </div>
@@ -1389,6 +1383,7 @@
                         </div>
 
                         <div class="d-flex justify-content-center gap-2 flex-wrap">
+                            <button type="button" id="btnQuizRepasar" class="btn btn-primary fw-bold py-2 px-4 rounded-pill d-none">Practicar mis errores</button>
                             <button id="btnReiniciarQuiz" class="btn btn-warning fw-bold py-2 px-4 rounded-pill">🔁 Jugar de nuevo</button>
                             <button id="btnQuizSalirResultados" class="btn quiz-btn-salir fw-bold py-2 px-4">⏻ Salir</button>
                         </div>
@@ -2080,7 +2075,7 @@
          lazy-modules.js ya intercepta clics antes que script.js, así que el
          orden lógico se mantiene aunque todos ejecuten tras el parseo del HTML. -->
     <script defer src="vendor/bootstrap/5.3.7/js/bootstrap.bundle.min.js"></script>
-    <script defer src="js/lazy-modules.js?v=20261119-2"></script>
+    <script defer src="js/lazy-modules.js?v=20270101-1"></script>
     <script defer src="js/lspedia-media.js?v=20261113-2"></script>
     <script defer src="js/lspedia-core.js?v=20261210-comunidad-2"></script>
     <script defer src="js/busqueda-core.js?v=20261007-preguntas-1"></script>

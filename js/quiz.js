@@ -426,6 +426,18 @@ const QuizV2 = (function () {
             }
             return Object.assign({}, p, { modoPregunta });
         });
+        iniciarPreguntas();
+    }
+
+    function repasarErrores() {
+        const errores = estado.ronda.preguntas.filter((_, i) => estado.ronda.respuestas[i]?.correcta === false);
+        if (!errores.length) return;
+        estado.ronda.preguntas = mezclar(errores);
+        iniciarPreguntas();
+    }
+
+    function iniciarPreguntas() {
+        cancelarAvanceAutomatico();
         estado.ronda.indice = 0;
         estado.ronda.puntaje = 0;
         estado.ronda.respuestas = [];
@@ -482,6 +494,14 @@ const QuizV2 = (function () {
             <div class="quiz-video-controles d-flex align-items-center justify-content-center flex-wrap gap-2 mb-3">
                 <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle quiz-video-btn" id="quizBtnRetroceder" title="Retroceder 1 segundo" aria-label="Retroceder 1 segundo">⏪</button>
                 <button type="button" class="btn btn-sm btn-primary rounded-circle quiz-video-btn" id="quizBtnPlayPause" title="Reproducir / Pausar" aria-label="Reproducir o pausar el video">▶️</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle quiz-video-btn" id="quizBtnAvanzar" title="Adelantar 2 segundos" aria-label="Adelantar 2 segundos">⏩</button>
+                <div class="quiz-video-velocidad-grupo">
+                    <button type="button" class="btn btn-sm btn-outline-secondary quiz-video-btn-velocidad" id="quizBtnLento" title="Reducir velocidad" aria-label="Reducir velocidad">🐢</button>
+                    <span class="small fw-bold text-muted" id="quizVelocidadLabel">1x</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary quiz-video-btn-velocidad" id="quizBtnRapido" title="Aumentar velocidad" aria-label="Aumentar velocidad">🐇</button>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-circle quiz-video-btn" id="quizBtnMeGusta" title="Me gusta" aria-label="Me gusta">🤍</button>
+            </div>
             <div class="row g-2" id="quizOpcionesDinamicas"></div>
         `;
         const cont = contenedor.querySelector("#quizOpcionesDinamicas");
@@ -811,7 +831,7 @@ const QuizV2 = (function () {
     // RESPUESTA GENÉRICA (modos 1 y 3, que usan botones de texto)
     // ---------------------------------------------------------
     function responder(botonElegido, esCorrecta, palabraCorrecta) {
-        const botones = document.querySelectorAll("#quizContenidoPregunta button");
+        const botones = document.querySelectorAll("#quizContenidoPregunta .quiz-opcion-btn");
         botones.forEach((b) => {
             b.disabled = true;
             if (b.textContent.indexOf(palabraCorrecta) > -1 || b === botonElegido) {
@@ -868,7 +888,8 @@ const QuizV2 = (function () {
         }
         el("quizPuntaje").textContent = `⭐ ${estado.ronda.puntaje}`;
         el("btnSiguientePregunta").classList.remove("d-none");
-        programarAvanceAutomatico();
+        el("quizBarraProgreso").style.width = Math.round(100 * estado.ronda.respuestas.length / estado.ronda.preguntas.length) + "%";
+        if (esCorrecta) programarAvanceAutomatico();
     }
 
     function calcularPuntos(nivel, tiempoUsado, tiempoTotal) {
@@ -903,7 +924,7 @@ const QuizV2 = (function () {
                 mostrarCuentaRegresivaQuiz("¡Fin!");
                 detenerTemporizador();
                 const pregunta = estado.ronda.preguntas[estado.ronda.indice];
-                document.querySelectorAll("#quizContenidoPregunta button, .quiz-video-opcion").forEach((b) => {
+                document.querySelectorAll("#quizContenidoPregunta .quiz-opcion-btn, .quiz-video-opcion").forEach((b) => {
                     b.disabled = true; b.style.pointerEvents = "none";
                 });
                 if (pregunta.modoPregunta === "2") {
@@ -929,7 +950,7 @@ const QuizV2 = (function () {
 
     // ---------------------------------------------------------
     // AVANCE AUTOMÁTICO A LA SIGUIENTE PREGUNTA
-    // Tras responder (bien o mal, o por tiempo agotado), esperamos un
+    // Solo al acertar esperamos un
     // instante para que se vea el feedback y pasamos solos a la
     // siguiente pregunta, sin depender de que toquen "Siguiente".
     // El botón "Siguiente" se deja visible igual, por si alguien
@@ -977,6 +998,7 @@ const QuizV2 = (function () {
     }
 
     function siguientePregunta() {
+        if (estado.ronda.indice >= estado.ronda.respuestas.length) return;
         cancelarAvanceAutomatico();
         estado.ronda.indice++;
         mostrarPreguntaActual();
@@ -1099,6 +1121,7 @@ const QuizV2 = (function () {
     }
 
     function mostrarResultadosMemoria() {
+        el("btnQuizRepasar")?.classList.add("d-none");
         const segundos = Math.floor((Date.now() - estado.memoria.inicio) / 1000);
         const precision = estado.memoria.intentos > 0 ? Math.round((estado.memoria.aciertos / estado.memoria.intentos) * 100) : 0;
         mostrarBloque("quizResultados");
@@ -1120,6 +1143,7 @@ const QuizV2 = (function () {
         const total = respuestas.length;
         const correctas = respuestas.filter((r) => r.correcta).length;
         const incorrectas = total - correctas;
+        el("btnQuizRepasar")?.classList.toggle("d-none", !incorrectas);
         const porcentaje = total > 0 ? Math.round((correctas / total) * 100) : 0;
 
         el("quizResultadoIcono").textContent = porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "🙂" : "💪";
@@ -1360,6 +1384,7 @@ const QuizV2 = (function () {
             "btnQuizNivel"
         );
 
+        el("btnQuizRepasar")?.addEventListener("click", repasarErrores);
         const btnSiguiente = el("btnSiguientePregunta");
         if (btnSiguiente) btnSiguiente.addEventListener("click", siguientePregunta);
 
