@@ -293,6 +293,10 @@ const QuizV2 = (function () {
     // PANTALLA: INTRO (selección de nivel y modo)
     // ---------------------------------------------------------
     function mostrarIntro() {
+        detenerCronoMemoria();
+        detenerTemporizador();
+        cancelarAvanceAutomatico();
+        destruirReproductorQuizVideo();
         mostrarBloque("quizIntro");
         renderSelectorNivel();
         renderSelectorModo();
@@ -320,7 +324,7 @@ const QuizV2 = (function () {
         niveles.forEach((n) => {
             const col = document.createElement("div");
             col.className = "col-6 col-md-3";
-            col.innerHTML = `<div class="quiz-selector-btn" data-nivel="${n.valor}"><span class="icono">${n.icono}</span><span class="small fw-bold">${n.label}</span></div>`;
+            col.innerHTML = `<button type="button" class="quiz-selector-btn w-100" data-nivel="${n.valor}"><span class="icono">${n.icono}</span><span class="small fw-bold">${n.label}</span></button>`;
             col.querySelector(".quiz-selector-btn").addEventListener("click", () => {
                 estado.nivel = n.valor;
                 actualizarClasesActivas();
@@ -346,7 +350,7 @@ const QuizV2 = (function () {
         modos.forEach((m) => {
             const col = document.createElement("div");
             col.className = "col-6 col-md";
-            col.innerHTML = `<div class="quiz-selector-btn" data-modo="${m.valor}"><span class="icono">${m.icono}</span><span class="small fw-bold">${m.label}</span></div>`;
+            col.innerHTML = `<button type="button" class="quiz-selector-btn w-100" data-modo="${m.valor}"><span class="icono">${m.icono}</span><span class="small fw-bold">${m.label}</span></button>`;
             col.querySelector(".quiz-selector-btn").addEventListener("click", () => {
                 estado.modo = m.valor;
                 actualizarClasesActivas();
@@ -361,6 +365,7 @@ const QuizV2 = (function () {
     function actualizarClasesActivas() {
         document.querySelectorAll("#quizSelectorNivel [data-nivel]").forEach((n) => {
             n.classList.toggle("activo", n.dataset.nivel === estado.nivel);
+            n.setAttribute("aria-pressed", String(n.dataset.nivel === estado.nivel));
         });
         document.querySelectorAll("#quizSelectorModo [data-modo]").forEach((n) => {
             n.classList.toggle("activo", n.dataset.modo === estado.modo);
@@ -384,6 +389,7 @@ const QuizV2 = (function () {
     }
 
     function actualizarConteoDisponibles() {
+        el("quizRitmo").hidden = estado.modo === "4";
         const disponibles = bancoFiltrado().length;
         const texto = el("quizTotalDisponibles");
         const btn = el("btnEmpezarQuiz");
@@ -443,12 +449,24 @@ const QuizV2 = (function () {
     }
 
     function iniciarPreguntas() {
+        detenerCronoMemoria();
+        estado.ronda.sinTiempo = el("quizSinTiempo").checked;
+        el("quizAvisoRitmo").hidden = !estado.ronda.sinTiempo;
+        el("quizBarraTiempo").parentElement.hidden = estado.ronda.sinTiempo;
         cancelarAvanceAutomatico();
         estado.ronda.indice = 0;
         estado.ronda.puntaje = 0;
         estado.ronda.respuestas = [];
         mostrarBloque("quizActivo");
         mostrarPreguntaActual();
+    }
+
+    function actualizarProgreso(hechas, total) {
+        const barra = el("quizBarraProgreso");
+        const porcentaje = Math.round(100 * hechas / total);
+        barra.style.width = porcentaje + "%";
+        barra.setAttribute("aria-valuenow", porcentaje);
+        barra.setAttribute("aria-valuetext", hechas + " de " + total);
     }
 
     function mostrarPreguntaActual() {
@@ -465,8 +483,9 @@ const QuizV2 = (function () {
         el("quizPuntaje").textContent = `⭐ ${estado.ronda.puntaje}`;
         el("quizNivelBadge").textContent = pregunta.nivel;
         el("quizNivelBadge").className = "badge " + claseNivel(pregunta.nivel);
-        el("quizBarraProgreso").style.width = Math.round((estado.ronda.indice / total) * 100) + "%";
+        actualizarProgreso(estado.ronda.indice, total);
         el("quizFeedback").textContent = "";
+        el("quizFeedback").removeAttribute("data-resultado");
         el("btnSiguientePregunta").classList.add("d-none");
 
         const contenedor = el("quizContenidoPregunta");
@@ -476,7 +495,13 @@ const QuizV2 = (function () {
         else if (pregunta.modoPregunta === "2") renderModoPalabraAVideo(contenedor, pregunta);
         else renderModoVerdaderoFalso(contenedor, pregunta);
 
-        iniciarTemporizador(CONFIG.TIEMPOS_POR_NIVEL[pregunta.nivel] || 15);
+        if (estado.ronda.sinTiempo) {
+            detenerTemporizador();
+            ocultarCuentaRegresivaQuiz();
+            estado.temporizador.total = estado.temporizador.restante = 0;
+        } else {
+            iniciarTemporizador(CONFIG.TIEMPOS_POR_NIVEL[pregunta.nivel] || 15);
+        }
     }
 
     function claseNivel(nivel) {
@@ -517,7 +542,7 @@ const QuizV2 = (function () {
             const boton = document.createElement("button");
             boton.className = "btn btn-outline-primary w-100 quiz-opcion-btn";
             boton.textContent = op.palabra;
-            boton.onclick = () => responder(boton, op.palabra === pregunta.palabra, pregunta.palabra, "[data-op-tipo='texto']");
+            boton.onclick = () => responder(boton, op.palabra === pregunta.palabra, pregunta.palabra);
             col.appendChild(boton);
             cont.appendChild(col);
         });
@@ -609,7 +634,7 @@ const QuizV2 = (function () {
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
                 const wrapActual = el("quizVideoWrap");
-                if (!data || !wrapActual || !data.width || !data.height) return;
+                if (!data || wrapActual !== wrap || !data.width || !data.height) return;
                 wrapActual.style.aspectRatio = `${data.width} / ${data.height}`;
             })
             .catch(() => { /* si falla la red, se mantiene el valor por defecto */ });
@@ -631,7 +656,7 @@ const QuizV2 = (function () {
             playerVars: { rel: 0, modestbranding: 1, playsinline: 1, autoplay: 1, mute: 1, loop: 1, playlist: videoId },
             events: {
                 onReady: (evento) => {
-                    if (!estadoVideo.player) return;
+                    if (!estadoVideo.player || evento.target !== estadoVideo.player) return;
                     estadoVideo.player.setPlaybackRate(estadoVideo.velocidades[estadoVideo.velocidadIndex]);
                     actualizarEtiquetaVelocidad();
                     enlazarControlesVideoQuiz();
@@ -639,6 +664,7 @@ const QuizV2 = (function () {
                     actualizarBotonPlayPauseQuiz();
                 },
                 onStateChange: (evento) => {
+                    if (evento.target !== estadoVideo.player) return;
                     actualizarBotonPlayPauseQuiz(evento);
                     // Respaldo por si "loop" de la API no repite el video en
                     // algún navegador: al terminar, se reinicia a mano.
@@ -652,6 +678,7 @@ const QuizV2 = (function () {
     }
 
     function destruirReproductorQuizVideo() {
+        estadoVideo.videoIdPendiente = null;
         if (estadoVideo.player && typeof estadoVideo.player.destroy === "function") {
             try { estadoVideo.player.destroy(); } catch (e) { /* ya estaba destruido */ }
         }
@@ -762,12 +789,13 @@ const QuizV2 = (function () {
         contenedor.innerHTML = `
             <div id="quizCuentaRegresiva" class="quiz-cuenta-regresiva d-none"></div>
             <div class="text-center mb-3">
-                <span class="badge bg-dark quiz-palabra-destacada px-4 py-2">${pregunta.palabra}</span>
+                <span class="badge bg-dark quiz-palabra-destacada px-4 py-2"></span>
                 <p class="text-muted small mt-2">¿Cuál video representa esta palabra?</p>
             </div>
             <div class="row g-2" id="quizOpcionesDinamicas"></div>
         `;
         const cont = contenedor.querySelector("#quizOpcionesDinamicas");
+        contenedor.querySelector(".quiz-palabra-destacada").textContent = pregunta.palabra;
         opciones.forEach((op) => {
             const col = document.createElement("div");
             col.className = "col-6";
@@ -775,7 +803,11 @@ const QuizV2 = (function () {
             div.type = "button";
             div.className = "quiz-video-opcion w-100 p-0";
             div.setAttribute("aria-label", "Opción " + (cont.childElementCount + 1));
-            div.innerHTML = `<img src="https://img.youtube.com/vi/${op.video}/hqdefault.jpg" alt="Opción de video">`;
+            const img = document.createElement("img");
+            img.alt = "Opción de video";
+            img.src = "https://img.youtube.com/vi/" + encodeURIComponent(op.video) + "/hqdefault.jpg";
+            div.appendChild(img);
+            div.dataset.video = op.video;
             div.onclick = () => responderVideo(div, op.palabra === pregunta.palabra, pregunta);
             col.appendChild(div);
             cont.appendChild(col);
@@ -789,7 +821,7 @@ const QuizV2 = (function () {
         if (!esCorrecta) {
             // resalta cuál era el correcto reproduciendo su miniatura marcada
             todos.forEach((d) => {
-                if (d.querySelector("img").src.indexOf(pregunta.video) > -1) d.classList.add("correcta");
+                if (d.dataset.video === pregunta.video) d.classList.add("correcta");
             });
         }
         finalizarPregunta(esCorrecta, pregunta.palabra, { ocultarTextoRespuesta: true });
@@ -821,12 +853,13 @@ const QuizV2 = (function () {
                 </div>
                 <button type="button" class="btn btn-sm btn-outline-danger rounded-circle quiz-video-btn" id="quizBtnMeGusta" title="Me gusta" aria-label="Me gusta">🤍</button>
             </div>
-            <p class="text-center fw-bold mb-3 quiz-pregunta-vof">¿Esta seña significa <span class="text-primary quiz-palabra-vof">"${palabraMostrada}"</span>?</p>
+            <p class="text-center fw-bold mb-3 quiz-pregunta-vof">¿Esta seña significa <span class="text-primary quiz-palabra-vof"></span>?</p>
             <div class="row g-2" id="quizOpcionesDinamicas">
                 <div class="col-6"><button class="btn btn-outline-success w-100 quiz-opcion-btn" id="btnQuizVerdadero">✅ Verdadero</button></div>
                 <div class="col-6"><button class="btn btn-outline-danger w-100 quiz-opcion-btn" id="btnQuizFalso">❌ Falso</button></div>
             </div>
         `;
+        contenedor.querySelector(".quiz-palabra-vof").textContent = '"' + palabraMostrada + '"';
         const btnV = contenedor.querySelector("#btnQuizVerdadero");
         const btnF = contenedor.querySelector("#btnQuizFalso");
         btnV.onclick = () => responder(btnV, esAfirmacionVerdadera, pregunta.palabra);
@@ -840,12 +873,7 @@ const QuizV2 = (function () {
     // ---------------------------------------------------------
     function responder(botonElegido, esCorrecta, palabraCorrecta) {
         const botones = document.querySelectorAll("#quizContenidoPregunta .quiz-opcion-btn");
-        botones.forEach((b) => {
-            b.disabled = true;
-            if (b.textContent.indexOf(palabraCorrecta) > -1 || b === botonElegido) {
-                // marca visualmente
-            }
-        });
+        botones.forEach(b => { b.disabled = true; });
         botonElegido.classList.add(esCorrecta ? "correcta" : "incorrecta");
         botonElegido.classList.replace("btn-outline-primary", esCorrecta ? "btn-success" : "btn-danger");
         if (!esCorrecta) {
@@ -857,6 +885,7 @@ const QuizV2 = (function () {
     }
 
     function finalizarPregunta(esCorrecta, palabraCorrecta, opciones) {
+        if (estado.ronda.respuestas.length !== estado.ronda.indice) return;
         detenerTemporizador();
         ocultarCuentaRegresivaQuiz();
         const pregunta = estado.ronda.preguntas[estado.ronda.indice];
@@ -880,7 +909,9 @@ const QuizV2 = (function () {
             tiempoUsado: tiempoUsado
         });
 
+        el("quizPuntaje").textContent = "⭐ " + estado.ronda.puntaje;
         const feedback = el("quizFeedback");
+        feedback.dataset.resultado = esCorrecta ? "bien" : "repasar";
         if (esCorrecta) {
             feedback.textContent = "✅ ¡Correcto!";
             feedback.style.color = "#16a34a";
@@ -896,12 +927,13 @@ const QuizV2 = (function () {
         }
         el("quizPuntaje").textContent = `⭐ ${estado.ronda.puntaje}`;
         el("btnSiguientePregunta").classList.remove("d-none");
-        el("quizBarraProgreso").style.width = Math.round(100 * estado.ronda.respuestas.length / estado.ronda.preguntas.length) + "%";
-        if (esCorrecta) programarAvanceAutomatico();
+        actualizarProgreso(estado.ronda.respuestas.length, estado.ronda.preguntas.length);
+        if (esCorrecta && !estado.ronda.sinTiempo) programarAvanceAutomatico();
     }
 
     function calcularPuntos(nivel, tiempoUsado, tiempoTotal) {
         const base = nivel === "Difícil" ? 30 : nivel === "Medio" ? 20 : 10;
+        if (!tiempoTotal) return base;
         const bonoVelocidad = Math.max(0, Math.round(((tiempoTotal - tiempoUsado) / tiempoTotal) * 10));
         return base + bonoVelocidad;
     }
@@ -939,7 +971,7 @@ const QuizV2 = (function () {
                     // Modo Palabra→Video: si se acaba el tiempo sin elegir,
                     // igual se resalta cuál era la miniatura correcta.
                     document.querySelectorAll(".quiz-video-opcion").forEach((d) => {
-                        if (d.querySelector("img").src.indexOf(pregunta.video) > -1) d.classList.add("correcta");
+                        if (d.dataset.video === pregunta.video) d.classList.add("correcta");
                     });
                     finalizarPregunta(false, pregunta.palabra, { ocultarTextoRespuesta: true });
                 } else {
@@ -1016,12 +1048,17 @@ const QuizV2 = (function () {
     // MODO 4: MEMORIA (relacionar palabra con video)
     // ---------------------------------------------------------
     function iniciarModoMemoria() {
+        destruirReproductorQuizVideo();
+        detenerCronoMemoria();
+        detenerTemporizador();
+        cancelarAvanceAutomatico();
+        el("quizMemoriaEstado").textContent = "Elige una carta para comenzar.";
         const paresObjetivo = paresMemoriaParaNivel(estado.nivel);
         const pool = mezclar(bancoFiltrado()).slice(0, paresObjetivo);
         const cartas = [];
         pool.forEach((p, idx) => {
             cartas.push({ id: "p" + idx, parejaId: idx, tipo: "palabra", valor: p.palabra });
-            cartas.push({ id: "v" + idx, parejaId: idx, tipo: "video", valor: p.video });
+            cartas.push({ id: "v" + idx, parejaId: idx, tipo: "video", valor: p.video, respaldo: p.palabra });
         });
         estado.memoria.cartas = mezclar(cartas);
         estado.memoria.primeraSeleccion = null;
@@ -1032,7 +1069,6 @@ const QuizV2 = (function () {
 
         mostrarBloque("quizMemoria");
         renderGridMemoria();
-        detenerCronoMemoria();
         estado.memoria.cronoId = setInterval(actualizarCronoMemoria, 1000);
         actualizarCronoMemoria();
     }
@@ -1049,7 +1085,7 @@ const QuizV2 = (function () {
             div.setAttribute("aria-label", "Carta " + div.dataset.numero);
             div.dataset.id = carta.id;
             div.innerHTML = `
-                <div class="quiz-memoria-cara quiz-memoria-dorso" aria-hidden="true">🤟</div>
+                <div class="quiz-memoria-cara quiz-memoria-dorso" data-numero="${div.dataset.numero}" aria-hidden="true">🤟</div>
                 <div class="quiz-memoria-cara quiz-memoria-frente"></div>
             `;
             div.onclick = () => seleccionarCartaMemoria(carta, div);
@@ -1067,6 +1103,7 @@ const QuizV2 = (function () {
 
         if (!estado.memoria.primeraSeleccion) {
             estado.memoria.primeraSeleccion = { carta, divCarta };
+            el("quizMemoriaEstado").textContent = "Busca la pareja de la carta " + divCarta.dataset.numero + ".";
             return;
         }
 
@@ -1077,8 +1114,10 @@ const QuizV2 = (function () {
         const primera = estado.memoria.primeraSeleccion;
         const esPar = primera.carta.parejaId === carta.parejaId;
 
-        setTimeout(() => {
+        estado.memoria.espera = setTimeout(() => {
+            estado.memoria.espera = null;
             if (esPar) {
+                el("quizMemoriaEstado").textContent = "¡Pareja encontrada!";
                 primera.divCarta.classList.add("acertada");
                 divCarta.classList.add("acertada");
                 primera.divCarta.disabled = divCarta.disabled = true;
@@ -1094,10 +1133,15 @@ const QuizV2 = (function () {
                 primera.divCarta.classList.add("error-temp");
                 divCarta.classList.add("error-temp");
                 reproducirSonidoIncorrecto();
-                setTimeout(() => {
+                el("quizMemoriaEstado").textContent = "Son diferentes. Prueba con otra pareja.";
+                estado.memoria.espera = setTimeout(() => {
+                    estado.memoria.espera = null;
                     volverACerrar(primera.divCarta);
                     volverACerrar(divCarta);
+                    estado.memoria.primeraSeleccion = null;
+                    estado.memoria.bloqueado = false;
                 }, 500);
+                return;
             }
             estado.memoria.primeraSeleccion = null;
             estado.memoria.bloqueado = false;
@@ -1112,7 +1156,13 @@ const QuizV2 = (function () {
         if (carta.tipo === "palabra") {
             frente.textContent = carta.valor;
         } else {
-            frente.innerHTML = `<img src="https://img.youtube.com/vi/${carta.valor}/mqdefault.jpg" alt="Seña">`;
+            const img = document.createElement("img");
+            img.alt = "Seña";
+            img.onerror = () => {
+                if (frente.contains(img)) frente.textContent = carta.respaldo;
+            };
+            frente.replaceChildren(img);
+            img.src = "https://img.youtube.com/vi/" + encodeURIComponent(carta.valor) + "/mqdefault.jpg";
         }
     }
 
@@ -1131,10 +1181,14 @@ const QuizV2 = (function () {
     }
 
     function detenerCronoMemoria() {
+        clearTimeout(estado.memoria.espera);
+        estado.memoria.espera = null;
         if (estado.memoria.cronoId) { clearInterval(estado.memoria.cronoId); estado.memoria.cronoId = null; }
     }
 
     function mostrarResultadosMemoria() {
+        el("quizSoloErrores").hidden = true;
+        el("quizRevisionTitulo").textContent = "Parejas encontradas";
         el("btnQuizRepasar")?.classList.add("d-none");
         const segundos = Math.floor((Date.now() - estado.memoria.inicio) / 1000);
         const precision = estado.memoria.intentos > 0 ? Math.round((estado.memoria.aciertos / estado.memoria.intentos) * 100) : 0;
@@ -1145,7 +1199,14 @@ const QuizV2 = (function () {
         el("statCorrectas").textContent = estado.memoria.aciertos;
         el("statIncorrectas").textContent = Math.max(0, estado.memoria.intentos - estado.memoria.aciertos);
         el("statPorcentaje").textContent = precision + "%";
-        el("quizRevisionLista").innerHTML = `<p class="text-muted small text-center mb-0">Modo memoria: no aplica revisión palabra por palabra.</p>`;
+        const lista = el("quizRevisionLista");
+        lista.replaceChildren();
+        estado.memoria.cartas.filter(c => c.tipo === "palabra").forEach(c => {
+            const fila = document.createElement("div");
+            fila.className = "quiz-revision-item ok";
+            fila.textContent = "✓ " + c.valor;
+            lista.appendChild(fila);
+        });
     }
 
     // ---------------------------------------------------------
@@ -1153,11 +1214,23 @@ const QuizV2 = (function () {
     // ---------------------------------------------------------
     function mostrarResultados() {
         mostrarBloque("quizResultados");
+        destruirReproductorQuizVideo();
         const respuestas = estado.ronda.respuestas;
         const total = respuestas.length;
         const correctas = respuestas.filter((r) => r.correcta).length;
         const incorrectas = total - correctas;
         el("btnQuizRepasar")?.classList.toggle("d-none", !incorrectas);
+        el("quizRevisionTitulo").textContent = "Revisión de respuestas";
+        const filtro = el("quizSoloErrores");
+        filtro.hidden = !incorrectas || !correctas;
+        filtro.textContent = "Solo errores (" + incorrectas + ")";
+        filtro.setAttribute("aria-pressed", "false");
+        filtro.onclick = () => {
+            const soloErrores = filtro.getAttribute("aria-pressed") !== "true";
+            filtro.setAttribute("aria-pressed", String(soloErrores));
+            filtro.textContent = soloErrores ? "Ver todas" : "Solo errores (" + incorrectas + ")";
+            el("quizRevisionLista").querySelectorAll(".ok").forEach(fila => fila.hidden = soloErrores);
+        };
         const porcentaje = total > 0 ? Math.round((correctas / total) * 100) : 0;
 
         el("quizResultadoIcono").textContent = porcentaje >= 80 ? "🏆" : porcentaje >= 50 ? "🙂" : "💪";
@@ -1172,7 +1245,15 @@ const QuizV2 = (function () {
         respuestas.forEach((r, i) => {
             const fila = document.createElement("div");
             fila.className = "quiz-revision-item " + (r.correcta ? "ok" : "fail");
-            fila.innerHTML = `<span>${i + 1}. <strong>${r.palabra}</strong> <span class="text-muted">(${r.categoria} · ${r.nivel})</span></span><span>${r.correcta ? "✅" : "❌"}</span>`;
+            const datos = document.createElement("span");
+            const palabra = document.createElement("strong");
+            palabra.textContent = (i + 1) + ". " + r.palabra;
+            const detalle = document.createElement("small");
+            detalle.textContent = [r.categoria, r.nivel].filter(Boolean).join(" · ");
+            datos.append(palabra, detalle);
+            const resultado = document.createElement("b");
+            resultado.textContent = r.correcta ? "✓ Acierto" : "↻ Repasar";
+            fila.append(datos, resultado);
             lista.appendChild(fila);
         });
     }
@@ -1300,8 +1381,8 @@ const QuizV2 = (function () {
     }
 
     function volverAlMenu() {
-        const rondaEnCurso = estado.ronda.preguntas.length > 0 && estado.ronda.indice < estado.ronda.preguntas.length;
-        const memoriaEnCurso = estado.memoria.cartas.length > 0 && estado.memoria.aciertos < estado.memoria.cartas.length / 2;
+        const rondaEnCurso = !el("quizActivo").classList.contains("d-none") && estado.ronda.preguntas.length > 0 && estado.ronda.indice < estado.ronda.preguntas.length;
+        const memoriaEnCurso = !el("quizMemoria").classList.contains("d-none") && estado.memoria.cartas.length > 0 && estado.memoria.aciertos < estado.memoria.cartas.length / 2;
         if (rondaEnCurso || memoriaEnCurso) {
             mostrarConfirmacionVolverQuiz(ejecutarVolverAlMenuQuiz);
             return;

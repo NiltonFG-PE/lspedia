@@ -12,6 +12,10 @@
 (function () {
     'use strict';
 
+    // Descargar los estilos de juegos a baja prioridad sin bloquear el primer pintado.
+    const estilosJuegos = document.getElementById('estilosJuegos');
+    if (estilosJuegos) estilosJuegos.media = 'all';
+
     const VERSION = '20261119-1';
     const modulos = {
         alfabetizacion: {
@@ -35,8 +39,8 @@
             global: 'SubtitulosV2'
         },
         quiz: {
-            js: 'js/quiz.js?v=20270101-1',
-            css: 'css/quiz.css?v=20270101-1',
+            js: 'js/quiz.js?v=20270101-7',
+            css: 'css/quiz.css?v=20270101-7',
             global: 'QuizV2'
         }
     };
@@ -360,7 +364,39 @@
         if (nodo.querySelectorAll) nodo.querySelectorAll('img').forEach(optimizarImagen);
     }
 
+    function prepararAvatar() {
+        const video = document.querySelector('#colAvatarHero video');
+        const fuente = video?.querySelector('source[data-src]');
+        if (!fuente) return;
+        const movimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let visible = false;
+        function actualizar() {
+            if (!visible || document.hidden || movimiento.matches || navigator.connection?.saveData) {
+                if (!video.paused) video.pause();
+                return;
+            }
+            if (!fuente.hasAttribute('src')) {
+                fuente.src = fuente.dataset.src;
+                video.load();
+            }
+            video.play()?.catch(() => {});
+        }
+        if ('IntersectionObserver' in window) {
+            const observador = new IntersectionObserver(entradas => {
+                visible = entradas[entradas.length - 1].isIntersecting;
+                actualizar();
+            });
+            observador.observe(video);
+        } else {
+            visible = true;
+            actualizar();
+        }
+        document.addEventListener('visibilitychange', actualizar);
+        movimiento.addEventListener?.('change', actualizar);
+    }
+
     function iniciarOptimizacionMedios() {
+        prepararAvatar();
         document.querySelectorAll('img').forEach(optimizarImagen);
         if ('MutationObserver' in window) {
             const observer = new MutationObserver((cambios) => {

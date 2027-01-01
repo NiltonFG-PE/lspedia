@@ -80,8 +80,8 @@
         }
         guardarPrioridad(v);
     }
-    function bonoPrioridadLocal(p){
-        const v=leerPrioridad()[normal(p&&p.palabra)];
+    function bonoPrioridadLocal(p,prioridades){
+        const v=prioridades[normal(p&&p.palabra)];
         if(!v) return 0;
         const conteo=Math.max(0,Number(v.conteo)||0);
         const dias=(Date.now()-(Number(v.ultima)||0))/86400000;
@@ -179,13 +179,26 @@
         return {tipo:'alias',texto:t('Coincidencia relacionada','Related match')};
     }
 
-    function clasificar(p,q,mapas){
+    const fichas = new WeakMap();
+    function prepararFicha(p){
+        const anterior=fichas.get(p);
+        const campos=[p.palabra,p.variantes,p.ingles,p.word,p.english,p.traduccionIngles,p.traduccioningles,
+            p.definicion,p.ejemplo,p.definicioningles,p.definicionIngles,aliasesOcultos(p).join('\u0000')];
+        if(anterior && campos.every((valor,i)=>valor===anterior.campos[i]))return anterior;
         const nombre=normal(p&&p.palabra);
-        if(!nombre||!q) return null;
         const vars=variantes(p).map(v=>({original:v,norm:normal(v)})).filter(x=>x.norm);
         const ocultos=aliasesOcultos(p).map(v=>({original:v,norm:normal(v)})).filter(x=>x.norm);
         const ingles=formasIngles(p).map(v=>({original:v,norm:normal(v)})).filter(x=>x.norm);
 
+        const contenido=normal((p&&p.definicion||'')+' '+(p&&p.ejemplo||'')+' '+(p&&p.definicioningles||'')+' '+(p&&p.definicionIngles||''));
+        const ficha={campos,nombre,vars,ocultos,ingles,contenido,nombreMorf:normalizarFormaSimple(nombre)};
+        fichas.set(p,ficha);
+        return ficha;
+    }
+
+    function clasificar(p,q,mapas){
+        const {nombre,vars,ocultos,ingles,contenido,nombreMorf}=prepararFicha(p);
+        if(!nombre||!q)return null;
         if(nombre===q) return {score:0,tipo:'exacta',detalle:''};
         const vExacta=vars.find(x=>x.norm===q);
         if(vExacta) return {score:7,tipo:'variante',detalle:vExacta.original};
@@ -193,8 +206,7 @@
         const inglesExacto=ingles.find(x=>x.norm===q);
         if(inglesExacto) return {score:9,tipo:'ingles',detalle:inglesExacto.original};
 
-        const nombreMorf=normalizarFormaSimple(nombre);
-        if(q.length>=4 && nombreMorf && nombreMorf===normalizarFormaSimple(q)){
+        if(q.length>=4 && nombreMorf && nombreMorf===mapas.forma){
             return {score:11,tipo:'morfologia',detalle:t('Forma singular/plural','Singular/plural form')};
         }
 
@@ -225,32 +237,31 @@
         // por prefijo. Así "carre" puede mostrar Carrera y también Carro.
         const limite=limiteEdicion(q);
         if(limite>0){
-            let mejor={d:Infinity,tipo:'',detalle:''};
-            const formas=[{norm:nombre,tipo:'palabra',detalle:''}]
-                .concat(vars.map(x=>({norm:x.norm,tipo:'variante',detalle:x.original})))
-                .concat(ingles.map(x=>({norm:x.norm,tipo:'ingles',detalle:x.original})))
-                .concat(ocultos.map(x=>({norm:x.norm,tipo:'oculto',detalle:''})));
-            formas.forEach(f=>{
-                const d=levenshtein(q,f.norm);
-                if(d<mejor.d) mejor={d,tipo:f.tipo,detalle:f.detalle};
-            });
-            if(mejor.d<=limite){
-                const longitud=Math.max(q.length,nombre.length);
-                if(longitud&&mejor.d/longitud<=0.38){
-                    return {score:48+mejor.d*8,tipo:'correccion',detalle:t('Posible corrección','Possible correction')};
-                }
+            let mejor=limite+1;
+            function comparar(forma){
+                if(Math.abs(q.length-forma.length)>limite || mejor===1)return;
+                mejor=Math.min(mejor,levenshtein(q,forma));
+            }
+            comparar(nombre);
+            for(const grupo of [vars,ingles,ocultos])for(const f of grupo)comparar(f.norm);
+            if(mejor<=limite && mejor/Math.max(q.length,nombre.length)<=0.38){
+                return {score:48+mejor*8,tipo:'correccion',detalle:t('Posible corrección','Possible correction')};
             }
         }
 
+        if(q.length>=3 && nombre.includes(' '+q))return {score:39,tipo:'palabraInterna',detalle:''};
+        if(mapas.tokens.length>=2 && mapas.tokens.every(token=>nombre.split(' ').some(x=>x.startsWith(token)))){
+            return {score:42,tipo:'palabraInterna',detalle:''};
+        }
         if(nombre.includes(q)) return {score:78,tipo:'contiene',detalle:''};
         const vCont=vars.find(x=>x.norm.includes(q));
         if(vCont) return {score:84,tipo:'variante',detalle:vCont.original};
 
         if(q.length>=4){
-            const contenido=normal((p&&p.definicion||'')+' '+(p&&p.ejemplo||'')+' '+(p&&p.definicioningles||'')+' '+(p&&p.definicionIngles||''));
+            
             if(contenido.includes(q)) return {score:110,tipo:'significado',detalle:t('Coincide con el significado','Matches the meaning')};
 
-            const tokens=q.split(/\s+/).filter(x=>x.length>=3);
+            const tokens=mapas.tokens;
             if(tokens.length>=2 && tokens.every(token=>contenido.includes(token))){
                 return {score:116,tipo:'significado',detalle:t('Coincide con el significado','Matches the meaning')};
             }
@@ -263,6 +274,9 @@
         if(!q) return [];
         const datos=window.App&&Array.isArray(window.App.datos)?window.App.datos:[];
         const mapas=mapaAyudas();
+        const prioridades=leerPrioridad();
+        mapas.forma=normalizarFormaSimple(q);
+        mapas.tokens=q.split(' ').filter(x=>x.length>=3);
         const vistos=new Set();
         const lista=[];
         datos.forEach(p=>{
@@ -272,7 +286,7 @@
             const k=normal(p.palabra)+'|'+normal(p.categoria);
             if(vistos.has(k)) return;
             vistos.add(k);
-            c.score-=bonoPrioridadLocal(p);
+            c.score-=bonoPrioridadLocal(p,prioridades);
             lista.push({p,score:c.score,tipo:c.tipo,detalle:c.detalle});
         });
         lista.sort((a,b)=>
@@ -296,6 +310,15 @@
             return '<div class="sugerencia-thumb-wrap lsp-pred-imagen"><img src="'+escapar(img)+'" alt="" loading="lazy"></div>';
         }
         return '<div class="sugerencia-thumb-wrap sin-video">🤟</div>';
+    }
+
+    function resaltar(nombre,q){
+        const visible=texto(nombre);
+        const letras=Array.from(visible);
+        const plano=letras.map(x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()).join('');
+        const inicio=plano.indexOf(q);
+        if(inicio<0 || plano.length!==letras.length)return escapar(visible);
+        return escapar(letras.slice(0,inicio).join(''))+'<mark>'+escapar(letras.slice(inicio,inicio+q.length).join(''))+'</mark>'+escapar(letras.slice(inicio+q.length).join(''));
     }
 
     function meta(c){
@@ -347,6 +370,7 @@
             const boton=document.createElement('button');
             boton.type='button';
             boton.className='list-group-item list-group-item-action text-start lsp-pred-item';
+            boton.id='prediccion-'+i;
             boton.dataset.predIndex=String(i);
             // Referencia estable para la selección táctil dentro del overlay móvil.
             if(typeof obtenerIdPalabra === 'function'){
@@ -354,7 +378,7 @@
             }
             boton.setAttribute('role','option');
             boton.setAttribute('aria-selected','false');
-            boton.innerHTML='<div class="sugerencia-fila">'+miniatura(c.p)+'<div class="sugerencia-texto"><div class="lsp-pred-titulo"><strong>'+escapar(c.p.palabra)+'</strong>'+meta(c)+'</div><span class="badge" style="font-size:10px">'+escapar(texto(c.p.categoria))+'</span></div></div>';
+            boton.innerHTML='<div class="sugerencia-fila">'+miniatura(c.p)+'<div class="sugerencia-texto"><div class="lsp-pred-titulo"><strong>'+resaltar(c.p.palabra,q)+'</strong>'+meta(c)+'</div><span class="badge" style="font-size:10px">'+escapar(texto(c.p.categoria))+'</span></div></div>';
             boton.addEventListener('click',()=>abrir(c));
             cont.appendChild(boton);
         });
@@ -364,6 +388,7 @@
     let renderPendiente;
     function programarRender(){
         clearTimeout(renderPendiente);
+        document.getElementById('buscar')?.removeAttribute?.('aria-activedescendant');
         indiceActivo=-1;
         // El buscador base corre primero. Repintamos justo después con el
         // ranking predictivo para conservar como respaldo todo lo anterior.
@@ -382,12 +407,14 @@
             b.classList.toggle('active',activo);
             b.setAttribute('aria-selected',activo?'true':'false');
         });
+        document.getElementById('buscar')?.setAttribute?.('aria-activedescendant',botones[indiceActivo].id);
         botones[indiceActivo].scrollIntoView({block:'nearest'});
         return true;
     }
 
     function instalarTeclado(input){
         input.addEventListener('keydown',e=>{
+            if(e.isComposing)return;
             if(e.key==='ArrowDown'){
                 if(moverSeleccion(1)){e.preventDefault();e.stopPropagation();}
                 return;
@@ -398,6 +425,7 @@
             }
             if(e.key==='Escape'){
                 clearTimeout(renderPendiente);
+                input.removeAttribute?.('aria-activedescendant');
                 const cont=document.getElementById('sugerencias');
                 if(cont){cont.style.display='none';indiceActivo=-1;e.preventDefault();}
                 return;
@@ -443,6 +471,48 @@
         document.head.appendChild(s);
     }
 
+    function activarSugerencias(input,panel){
+        if(!panel || typeof MutationObserver==='undefined')return;
+        let activo=null;
+        function limpiar(){
+            activo?.classList.remove('lsp-elegida');
+            activo=null;
+            input.removeAttribute('aria-activedescendant');
+        }
+        new MutationObserver(()=>{
+            limpiar();
+            if(!panel.querySelector('.lsp-pred-item')){
+                panel.removeAttribute('role');
+                panel.removeAttribute('aria-label');
+            }
+        }).observe(panel,{childList:true,attributeFilter:['style']});
+        input.addEventListener('keydown',e=>{
+            if(e.isComposing || panel.style.display==='none' || panel.querySelector('.lsp-pred-item'))return;
+            if(e.key==='Escape'){
+                panel.style.display='none';limpiar();return;
+            }
+            if(e.key==='Enter'&&activo&&panel.contains(activo)){
+                e.preventDefault();e.stopImmediatePropagation();activo.click();limpiar();return;
+            }
+            if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+            const filas=[...panel.querySelectorAll('button:not(:disabled)')].filter(b=>b.getClientRects().length);
+            if(!filas.length)return;
+            e.preventDefault();
+            const i=filas.indexOf(activo),paso=e.key==='ArrowDown'?1:-1;
+            limpiar();
+            activo=filas[i===-1&&paso<0?filas.length-1:(i+paso+filas.length)%filas.length];
+            if(!activo.id)activo.id=panel.id+'-fila-'+filas.indexOf(activo);
+            activo.classList.add('lsp-elegida');
+            input.setAttribute('aria-activedescendant',activo.id);
+            activo.scrollIntoView({block:'nearest'});
+        },true);
+        panel.addEventListener('error',e=>{
+            const caja=e.target.closest?.('.sugerencia-thumb-wrap');
+            if(!caja)return;
+            caja.classList.add('sin-video');
+            caja.textContent='🤟';
+        },true);
+    }
     function iniciar(){
         const input=document.getElementById('buscar');
         const btn=document.getElementById('btnBuscar');
@@ -451,6 +521,18 @@
         inyectarCss();
         input.addEventListener('input',programarRender,false);
         instalarTeclado(input);
+        activarSugerencias(input,document.getElementById('sugerencias'));
+        const vocab=document.getElementById('buscarCategorias');
+        const limpiar=document.getElementById('limpiarVocabulario');
+        if(vocab&&limpiar&&vocab.setAttribute){
+            activarSugerencias(vocab,document.getElementById('sugerenciasCategorias'));
+            limpiar.hidden=false;
+            limpiar.addEventListener('click',()=>{
+                vocab.value='';
+                vocab.focus({preventScroll:true});
+                vocab.dispatchEvent(new Event('input',{bubbles:true}));
+            });
+        }
         if(btn) btn.addEventListener('click',registrarBusquedaConfirmada,false);
         input.addEventListener('keypress',e=>{if(e.key==='Enter'&&indiceActivo<0) registrarBusquedaConfirmada();},false);
         document.addEventListener('lspedia:datosConsultablesListos',()=>{

@@ -12,7 +12,7 @@
    - El panel /admin/ y los laboratorios quedan fuera del fallback público.
    ============================================================ */
 
-const VERSION_APP = "v338";
+const VERSION_APP = "v339";
 const PREFIJO_CACHE = "lspedia-shell-";
 const PREFIJO_RUNTIME = "lspedia-runtime-";
 const CACHE_NOMBRE = PREFIJO_CACHE + VERSION_APP;
@@ -31,7 +31,7 @@ const ARCHIVOS_CASCARON = [
     "vendor/bootstrap/5.3.7/css/bootstrap.min.css",
     "css/estilos.css?v=20261119-tablet-ios-2",
     "css/mejoras-producto.css?v=20261210-nav-1",
-    "css/buscador-enfoque.css?v=20261119-dic-1",
+    "css/buscador-enfoque.css?v=20270101-7",
     "css/miembros-acceso.css?v=20261009-4",
     "css/estilos-inline-extraidos.css?v=20261230-compacto",
     "css/correcciones-premium.css?v=20261210-nav-1",
@@ -47,14 +47,14 @@ const ARCHIVOS_CASCARON = [
     "css/chat-herramienta.css?v=20261104-2",
     "js/security.js?v=20261113-2",
     "vendor/bootstrap/5.3.7/js/bootstrap.bundle.min.js",
-    "js/lazy-modules.js?v=20270101-3",
+    "js/lazy-modules.js?v=20270101-7",
     "js/lspedia-media.js?v=20261113-2",
     "js/lspedia-core.js?v=20261210-comunidad-2",
     "js/busqueda-core.js?v=20261007-preguntas-1",
     "js/script.js?v=20261230-indices",
     "js/ficha-navegacion-ui.js?v=20261119-1",
     "js/vocabulario-publico.js?v=20261007-1",
-    "js/buscador-predictivo.js?v=20261221-1",
+    "js/buscador-predictivo.js?v=20270101-7",
     "js/mejoras-producto.js?v=20261230-academy",
     "js/buscador-enfoque.js?v=20261119-1",
     "fonts/poppins/poppins-latin-500-normal.woff2",

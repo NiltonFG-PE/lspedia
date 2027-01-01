@@ -420,3 +420,33 @@ html[data-lsp-tema="dark"] body #bloqueBuscador #btnBuscarSenaDiccionario:disabl
     border-color: #365072;
 }
 html[data-lsp-tema="dark"] #btnBuscarSenaDiccionario .sena-ia-action-icon { background: #2b4568; }
+
+/* Superficie de búsqueda compartida. Mantener los colores de cada sección. */
+.buscador-indice-linea .input-group {transition:box-shadow .18s ease}
+.buscador-indice-linea .input-group:focus-within{box-shadow:0 0 0 4px #2479ce29,0 6px 14px #19375614!important}
+#limpiarVocabulario{border:0;background:transparent;color:#405678;font-size:24px;line-height:1;min-width:40px;padding:0 7px;align-self:stretch}
+#buscarCategorias:placeholder-shown + #limpiarVocabulario{display:none}
+#limpiarVocabulario:focus-visible,.buscador-indice-linea button:focus-visible{outline:3px solid #062e61;outline-offset:-4px}
+:is(#sugerencias,#sugerenciasCategorias):not(:empty){
+  --fila-azul:#12528d;--fila-fondo:#eaf5ff;--fila-tinta:#143654;--fila-categoria:#315b7b;--fila-etiqueta:#eef4fa;
+  max-height:min(50vh,420px);max-height:min(50dvh,420px);overflow-y:auto!important;
+  overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 14px 32px #102e511f,0 0 0 1px #203f6d24!important;
+}
+:is(#sugerencias,#sugerenciasCategorias) button.list-group-item{min-height:50px;transition:background-color .14s ease;scroll-margin:5px}
+:is(#sugerencias,#sugerenciasCategorias) .sugerencia-texto{overflow-wrap:anywhere;line-height:1.35}
+:is(#sugerencias,#sugerenciasCategorias) .sugerencia-texto strong{font-size:.98rem;letter-spacing:-.01em}
+:is(#sugerencias,#sugerenciasCategorias) .sugerencia-texto .badge{display:table;white-space:normal;border-radius:6px;font-size:.71rem!important;line-height:1.35;padding:3px 7px;background:var(--fila-etiqueta)!important;color:var(--fila-categoria)!important}
+#sugerencias .lsp-pred-meta{font-size:.72rem;font-weight:600;line-height:1.3}
+#sugerencias .lsp-pred-titulo{gap:4px 8px}
+#sugerencias .lsp-pred-titulo mark{padding:0;border-radius:3px;color:inherit;background:linear-gradient(transparent 58%,#ffcf458c 58%)}
+:is(#sugerencias,#sugerenciasCategorias) button:is(.lsp-elegida,.lsp-pred-item.active,:focus-visible){background:var(--fila-fondo)!important;color:var(--fila-tinta)!important;box-shadow:inset 4px 0 var(--fila-azul);outline:2px solid var(--fila-azul)!important;outline-offset:-2px}
+html[data-lsp-tema="dark"] :is(#sugerencias,#sugerenciasCategorias):not(:empty){--fila-azul:#99d0ff;--fila-fondo:#213f62;--fila-tinta:#fff;--fila-categoria:#c9e5ff;--fila-etiqueta:#243f5c}
+html[data-lsp-tema="dark"] #limpiarVocabulario{color:#b9d8fc}
+@media(max-width:480px){
+ .buscador-indice-linea :is(#btnBuscar,#btnBuscarCategorias){padding-inline:13px!important;min-width:46px}
+ .buscador-indice-linea :is(#buscar,#buscarCategorias){min-width:0;font-size:16px!important;padding-inline:10px!important}
+ :is(#sugerencias,#sugerenciasCategorias) .sugerencia-fila{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .buscador-indice-linea .input-group,:is(#sugerencias,#sugerenciasCategorias) button.list-group-item{transition:none}
+}

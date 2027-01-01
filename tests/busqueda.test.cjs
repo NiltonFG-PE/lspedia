@@ -104,3 +104,17 @@ test('la fuente publica un error recuperable y acepta un banco vacío al reinten
     assert.equal(api.estado(), 'listo');
     assert.equal(api.total(), 0);
 });
+
+test('la búsqueda por partes también reconoce fichas editadas y resalta tildes', () => {
+    const registro = {palabra:'Lengua de señas peruana',categoria:'Prueba'};
+    dic.push(registro);
+    try {
+        const {api,panel} = prediccion('adio', 'listo', voc);
+        assert.ok(panel.items.some(x=>/<mark>Adió<\/mark>s/.test(x.innerHTML)));
+        const coincide = q => api.obtenerCandidatos(q).some(x=>x.p===registro && x.tipo==='palabraInterna');
+        assert.ok(coincide('leng perua'));
+        registro.palabra = 'Cuaderno de lectura';
+        assert.ok(!coincide('leng perua'));
+        assert.ok(coincide('cuad lect'));
+    } finally { dic.pop(); }
+});
