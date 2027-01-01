@@ -64,6 +64,7 @@
     state.loadToken++;
     clearTimeout(lockTimer);
     cacheClear();
+    setInventory(null);
     state.locked=false;
     state.remember=false;
     $('unlockKey').value='';
@@ -75,6 +76,7 @@
     state.api='';state.key='';state.data7=null;state.data30=null;state.dataAll=null;
     $('dashboard').classList.add('d-none');
     $('accessPanel').classList.remove('d-none');
+    if($('accessNotice'))$('accessNotice').textContent='';
     $('apiUrl').value='';$('adminKey').value='';$('rememberAccess').checked=false;
     $('accessStatus').textContent='Sin conectar';
   }
@@ -173,6 +175,61 @@
   function categoryOf(x){return text(x&&x.categoria)||'Sin categoría';}
   function definitionOf(x){return text(x&&(x.definicion||x.concepto||x.descripcion));}
 
+  let reviewRows=[],reviewPage=0;
+  const pageSize=10;
+  function reviewEntry(x,section){
+    const issues=[];
+    if(!wordOf(x))issues.push('palabra');
+    if(!text(x.categoria))issues.push('categoría');
+    if(section==='Diccionario'&&!text(x.definicion))issues.push('definición');
+    if(!imageReal(x.imagen))issues.push('imagen');
+    return {section,word:wordOf(x),category:categoryOf(x),issues,video:!!text(x.video),
+      search:norm(wordOf(x)+' '+categoryOf(x))};
+  }
+  function setInventory(content){
+    const box=$('editorial');
+    if(!box)return;
+    box.hidden=true;
+    reviewRows=[];
+    reviewPage=0;
+    $('editorialTotals').textContent='';
+    $('editorialList').textContent='';
+    if(!content)return;
+    for(const [name,items] of [['Diccionario',content.dic],['Vocabulario',content.voc]]){
+      const rows=items.map(x=>reviewEntry(x,name));
+      reviewRows.push(...rows);
+      const n=rows.filter(row=>!row.issues.length).length;
+      const percentage=rows.length?(100*n/rows.length).toLocaleString('es-PE',{maximumFractionDigits:1})+'%':'—';
+      $('editorialTotals').insertAdjacentHTML('beforeend',
+        '<div class="quality-box"><strong>'+percentage+'</strong><span>'+name+'</span><small>'+fmt(n)+' de '+fmt(rows.length)+' listas</small>'+
+        '<progress aria-label="'+name+'" max="'+(rows.length||1)+'" value="'+n+'"></progress></div>');
+    }
+    box.hidden=false;
+    renderReview();
+  }
+  function renderReview(){
+    const section=$('editorialSection').value,filter=$('editorialFilter').value,q=norm($('editorialQuery').value);
+    const matches=reviewRows.filter(row=>{
+      if(section&&section!==row.section||!row.search.includes(q))return false;
+      switch(filter){
+        case 'pending':return row.issues.length>0;
+        case 'ready':return !row.issues.length;
+        case 'imageOnly':return row.issues.length===1&&row.issues[0]==='imagen';
+        case 'definition':return row.issues.includes('definición');
+        case 'image':return row.issues.includes('imagen');
+        case 'video':return !row.video;
+        default:return true;
+      }
+    });
+    const start=reviewPage*pageSize,end=Math.min(start+pageSize,matches.length);
+    $('editorialCount').textContent=matches.length?fmt(start+1)+'–'+fmt(end)+' de '+fmt(matches.length)+' fichas':'Sin coincidencias. Prueba con otro filtro.';
+    $('editorialList').innerHTML=matches.slice(start,end).map(row=>
+      '<li><strong>'+esc(row.word||'Sin palabra')+'</strong><span>'+row.section+' · '+esc(row.category)+'</span><span>'+
+      (row.issues.length?'Por completar · '+row.issues.join(', '):'Lista para publicar')+(row.video?'':' · Sin video')+'</span></li>').join('');
+    $('editorialPrev').disabled=!reviewPage;
+    $('editorialNext').disabled=end>=matches.length;
+  }
+
   function auditContent(content){
     const all=[...content.dic.map(x=>({x,src:'Diccionario'})),...content.voc.map(x=>({x,src:'Vocabulario'}))];
     const seen=new Map(),duplicates=[];
@@ -258,7 +315,7 @@
     return row?Number(row.eventos)||0:null;
   }
 
-  function setNotice(message,type){const e=$('globalNotice');e.textContent=message;e.className='notice '+(type==='bad'?'notice-bad':type==='warn'?'notice-warn':type==='ok'?'notice-ok':'notice-info');}
+  function setNotice(message,type){const e=$('accessNotice')&&!$('accessPanel').classList.contains('d-none')?$('accessNotice'):$('globalNotice');e.textContent=message;e.className='notice '+(type==='bad'?'notice-bad':type==='warn'?'notice-warn':type==='ok'?'notice-ok':'notice-info');}
 
   function renderKpis(){
     const d=state.data7||{},sum=d.resumen||{},missing=d.busquedasSinResultadoPorSeccion||{};
@@ -379,7 +436,7 @@
   }
 
   async function openPublisher(term){
-    state.publisherUrl=text(localStorage.getItem(STORE_PUBLISHER));
+    state.publisherUrl=readPublisherUrl();
     if(!state.publisherUrl){openPublisherModal();return;}
     if(term){try{await navigator.clipboard.writeText(term);}catch(_e){}}
     let url=state.publisherUrl;
@@ -388,15 +445,31 @@
     if(term)setNotice('“'+term+'” fue copiada. Se abrió el Publicador para que puedas crearla.','ok');
   }
 
-  function openPublisherModal(){state.publisherUrl=text(localStorage.getItem(STORE_PUBLISHER));$('publisherUrl').value=state.publisherUrl;$('publisherModal').classList.remove('d-none');}
-  function closePublisherModal(){$('publisherModal').classList.add('d-none');}
-  function savePublisher(){const u=text($('publisherUrl').value);if(u&&!validApiUrl(u.split('?')[0])){alert('La URL debe ser una implementación /exec oficial de Google Apps Script.');return;}if(u)localStorage.setItem(STORE_PUBLISHER,u);else localStorage.removeItem(STORE_PUBLISHER);state.publisherUrl=u;closePublisherModal();setNotice(u?'URL privada del Publicador guardada solo en este navegador.':'Se quitó la URL del Publicador.','ok');}
+  function readPublisherUrl(){
+    try{return text(localStorage.getItem(STORE_PUBLISHER));}catch(_e){return '';}
+  }
+  let publisherTrigger=null;
+  function openPublisherModal(){
+    publisherTrigger=document.activeElement;
+    state.publisherUrl=readPublisherUrl();
+    $('publisherUrl').value=state.publisherUrl;
+    $('publisherModal').classList.remove('d-none');
+    $('publisherUrl').focus();
+  }
+  function closePublisherModal(){
+    $('publisherModal').classList.add('d-none');
+    $('publisherUrl').value='';
+    if(!state.locked)publisherTrigger?.focus();
+    publisherTrigger=null;
+  }
+  function savePublisher(){const u=text($('publisherUrl').value);if(u&&!validApiUrl(u.split('?')[0])){alert('La URL debe ser una implementación /exec oficial de Google Apps Script.');return;}try{if(u)localStorage.setItem(STORE_PUBLISHER,u);else localStorage.removeItem(STORE_PUBLISHER);}catch(_e){alert('El navegador bloqueó el almacenamiento. No se guardaron los cambios.');return;}state.publisherUrl=u;closePublisherModal();setNotice(u?'URL privada del Publicador guardada solo en este navegador.':'Se quitó la URL del Publicador.','ok');}
 
-  function lock(){state.locked=true;state.key='';try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){};$('unlockKey').value='';$('lockScreen').classList.remove('d-none');}
-  async function unlock(){const version=accessVersion;const key=text($('unlockKey').value);if(!key)return;const c=readCredentials();const api=state.api||c.api;if(!api){forgetCredentials();$('lockScreen').classList.add('d-none');return;}const btn=$('btnUnlock');btn.disabled=true;btn.textContent='Comprobando…';try{await probeAccess(api,key);if(version!==accessVersion)return;state.api=api;state.key=key;state.locked=false;$('unlockKey').value='';sessionStorage.setItem(SESSION_KEY,key);$('lockScreen').classList.add('d-none');btn.textContent='Desbloquear';btn.disabled=false;resetAutolock();}catch(e){btn.textContent='Clave incorrecta';btn.disabled=false;setTimeout(()=>btn.textContent='Desbloquear',1300);}}
+  function lock(){state.locked=true;closePublisherModal();state.key='';try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){};$('unlockKey').value='';$('lockScreen').classList.remove('d-none');$('unlockKey').focus();}
+  async function unlock(){if($('btnUnlock').disabled)return;const version=accessVersion;const key=text($('unlockKey').value);if(!key)return;const c=readCredentials();const api=state.api||c.api;if(!api){forgetCredentials();$('lockScreen').classList.add('d-none');return;}const btn=$('btnUnlock');btn.disabled=true;btn.textContent='Comprobando…';try{await probeAccess(api,key);if(version!==accessVersion)return;state.api=api;state.key=key;state.locked=false;$('unlockKey').value='';sessionStorage.setItem(SESSION_KEY,key);$('lockScreen').classList.add('d-none');btn.textContent='Desbloquear';btn.disabled=false;resetAutolock();}catch(e){btn.textContent='Clave incorrecta';btn.disabled=false;setTimeout(()=>btn.textContent='Desbloquear',1300);}}
   let lockTimer=null;function resetAutolock(){clearTimeout(lockTimer);if(!state.locked&&state.key)lockTimer=setTimeout(lock,AUTOLOCK_MS);}
 
   async function connect(){
+    if($('btnConnect').disabled)return;
     const api=text($('apiUrl').value),key=text($('adminKey').value),remember=$('rememberAccess').checked;
     if(!validApiUrl(api)){setNotice('La URL debe ser una implementación /exec oficial de Google Apps Script.','bad');return;}
     if(!key){setNotice('Escribe la clave privada del Admin.','bad');return;}
@@ -442,11 +515,12 @@
     $('btnRefresh').disabled=true;$('freshness').textContent='Actualizando…';setNotice('Cargando el panel…','info');
     state.repo=null;state.workflows=[];state.alerts=[];state.contentError='';state.analyticsErrors={};state.contentPending=true;state.repoPending=true;
     state.data7=null;state.data30=null;state.dataAll=null;state.content=null;state.audit=null;
+    setInventory(null);
     $('categoryList').textContent='Consultando…';$('pageListHome').textContent='Consultando…';$('contentQuality').textContent='';
     renderKpis();renderTrends();renderPending();renderAudit();$('funnel').textContent='Consultando…';
 
     // Contenido y estado del repositorio nunca deben depender de Analytics.
-    const contentP=loadContent().then(c=>{if(token!==state.loadToken)return;state.contentPending=false;state.content=c;state.audit=auditContent(c);renderContent();renderAudit();computeAlerts();renderAlerts();renderKpis();}).catch(()=>{if(token!==state.loadToken)return;state.contentPending=false;state.contentError='No disponible';$('categoryList').textContent='Inventario no disponible';$('contentQuality').textContent='';renderAudit();computeAlerts();renderAlerts();renderKpis();});
+    const contentP=loadContent().then(c=>{if(token!==state.loadToken)return;state.contentPending=false;state.content=c;state.audit=auditContent(c);renderContent();setInventory(c);renderAudit();computeAlerts();renderAlerts();renderKpis();}).catch(()=>{if(token!==state.loadToken)return;state.contentPending=false;state.contentError='No disponible';$('categoryList').textContent='Inventario no disponible';$('contentQuality').textContent='';renderAudit();computeAlerts();renderAlerts();renderKpis();});
     const repoP=Promise.all([loadRepo(),loadWorkflows()]).then(([r,w])=>{if(token!==state.loadToken)return;state.repoPending=false;state.repo=r;state.workflows=w;renderDeploy();computeAlerts();renderAlerts();renderKpis();}).catch(()=>{if(token!==state.loadToken)return;state.repoPending=false;state.repo={};renderDeploy();computeAlerts();renderAlerts();renderKpis();});
 
     // Los tres períodos son independientes. Antes se ejecutaban uno detrás de
@@ -486,6 +560,20 @@
   }
 
   function initEvents(){
+    if($('editorial')){
+      const resetReview=()=>{reviewPage=0;renderReview();};
+      $('editorialSection').addEventListener('change',resetReview);
+      $('editorialFilter').addEventListener('change',resetReview);
+      $('editorialQuery').addEventListener('input',resetReview);
+      $('editorialPrev').addEventListener('click',()=>{reviewPage--;renderReview();});
+      $('editorialNext').addEventListener('click',()=>{reviewPage++;renderReview();});
+    }
+    $('adminKey').addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&!e.isComposing&&!$('btnConnect').disabled){e.preventDefault();connect();}
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!state.locked&&!$('publisherModal').classList.contains('d-none'))closePublisherModal();
+    });
     $('btnConnect').addEventListener('click',connect);
     $('btnRefresh').addEventListener('click',()=>{cacheClear();loadAll(true);});
     $('btnClearCache').addEventListener('click',()=>{cacheClear();setNotice('Caché del Admin vaciada. La próxima actualización consultará Analytics otra vez.','ok');});
@@ -498,7 +586,7 @@
   }
 
   async function init(){
-    initEvents();state.publisherUrl=text(localStorage.getItem(STORE_PUBLISHER));
+    initEvents();state.publisherUrl=readPublisherUrl();
     const c=readCredentials();state.api=c.api;state.key=c.key;state.remember=c.remember;
     $('apiUrl').value=c.api;$('adminKey').value=c.key;$('rememberAccess').checked=c.remember;
     if(c.api&&c.key&&validApiUrl(c.api)){

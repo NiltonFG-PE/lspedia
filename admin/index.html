@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0f172a">
   <title>Inicio | LSPedia Admin</title>
   <link rel="icon" type="image/png" href="../img/favicon.png">
-  <link rel="stylesheet" href="admin-dashboard.css?v=20260919-1">
+  <link rel="stylesheet" href="admin-dashboard.css?v=20270101-5">
 </head>
 <body>
 <header class="topbar">
@@ -42,6 +42,7 @@
       <label><span>Clave privada</span><input id="adminKey" type="password" autocomplete="current-password" placeholder="Clave de administrador"></label>
       <button id="btnConnect" class="btn btn-primary" type="button">Entrar</button>
     </div>
+    <div id="accessNotice" role="status" aria-live="polite"></div>
     <label class="remember"><input id="rememberAccess" type="checkbox"><span><b>Recordar acceso en este dispositivo</b><small>Solo úsalo en un equipo personal.</small></span></label>
   </section>
 
@@ -65,7 +66,7 @@
       <article class="card kpi"><span class="kpi-icon">📚</span><div><span class="kpi-label">Inventario de palabras</span><strong id="kpiContent">—</strong><small id="kpiContentSub">Diccionario + Vocabulario</small></div></article>
     </section>
 
-    <div id="globalNotice" class="notice notice-info">Cargando primero los indicadores esenciales. Los análisis pesados aparecerán después.</div>
+    <div id="globalNotice" role="status" class="notice notice-info">Cargando primero los indicadores esenciales. Los análisis pesados aparecerán después.</div>
 
     <section class="section-block" id="alertas">
       <div class="section-head"><div><span class="section-kicker">PRIORIDAD</span><h2>🚨 Centro de alertas</h2><p>Solo lo que necesita atención, ordenado por importancia.</p></div></div>
@@ -89,6 +90,29 @@
         <article class="card panel"><div class="panel-head"><div><h3>Páginas más vistas · 30 días</h3><p>Rutas principales informadas por GA4.</p></div></div><div id="pageListHome" class="metric-list"></div></article>
       </div>
       <div id="contentQuality" class="quality-grid"></div>
+      <section class="card panel editorial" id="editorial" hidden>
+        <div class="panel-head"><div><h3>Fichas listas para publicar</h3>
+        <p>Requieren palabra, categoría e imagen. El diccionario también requiere definición. El video se revisa aparte.</p></div></div>
+        <div id="editorialTotals" class="quality-grid"></div>
+        <details>
+          <summary>Revisar fichas y pendientes</summary>
+          <div class="editorial-controls">
+            <label>Sección<select id="editorialSection"><option value="">Ambas secciones</option><option>Diccionario</option><option>Vocabulario</option></select></label>
+            <label>Estado<select id="editorialFilter">
+              <option value="pending">Pendientes de publicación</option><option value="imageOnly">Solo falta la imagen para publicar</option>
+              <option value="image">Sin imagen válida</option><option value="definition">Sin definición obligatoria</option>
+              <option value="video">Sin video registrado</option><option value="ready">Listas para publicar</option><option value="">Todas</option>
+            </select></label>
+            <label>Palabra o categoría<input id="editorialQuery" type="search" placeholder="Ej. animales"></label>
+          </div>
+          <p id="editorialCount" role="status"></p>
+          <ul id="editorialList"></ul>
+          <div class="editorial-pages">
+            <button type="button" class="btn btn-soft" id="editorialPrev">Anterior</button>
+            <button type="button" class="btn btn-soft" id="editorialNext">Siguiente</button>
+          </div>
+        </details>
+      </section>
     </section>
 
     <section class="section-block" id="embudo">
@@ -126,7 +150,7 @@
 
 <div id="publisherModal" class="modal d-none" role="dialog" aria-modal="true" aria-labelledby="publisherModalTitle">
   <div class="modal-card">
-    <div class="modal-head"><div><h2 id="publisherModalTitle">Conectar Publicador</h2><p>La URL se guarda solo en este navegador.</p></div><button id="btnClosePublisherModal" class="icon-btn" type="button">×</button></div>
+    <div class="modal-head"><div><h2 id="publisherModalTitle">Conectar Publicador</h2><p>La URL se guarda solo en este navegador.</p></div><button id="btnClosePublisherModal" aria-label="Cerrar configuración del Publicador" class="icon-btn" type="button">×</button></div>
     <label class="field"><span>URL privada completa del Publicador</span><input id="publisherUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec?modo=publicador&key=..."></label>
     <p class="modal-note">Cuando pulses “Crear” en una búsqueda, el Admin copiará la palabra y abrirá esta URL. No se publica la clave en GitHub.</p>
     <div class="modal-actions"><button id="btnSavePublisher" class="btn btn-primary" type="button">Guardar</button><button id="btnRemovePublisher" class="btn btn-danger-soft" type="button">Quitar URL</button></div>
@@ -134,10 +158,10 @@
 </div>
 
 <div id="lockScreen" class="lock-screen d-none" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-  <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Se bloqueó por seguridad. Vuelve a escribir tu clave para continuar.</p><input id="unlockKey" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><a href="#busquedas">Ir a Búsquedas</a></div>
+  <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Se bloqueó por seguridad. Vuelve a escribir tu clave para continuar.</p><input id="unlockKey" aria-label="Clave privada" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><a href="#busquedas">Ir a Búsquedas</a></div>
 </div>
 
-<script src="admin-dashboard.js?v=20261230-2"></script>
-<script src="admin-estadisticas-instantaneas.js?v=20260919-2"></script>
+<script src="admin-dashboard.js?v=20270101-5"></script>
+<script src="admin-estadisticas-instantaneas.js?v=20270101-4"></script>
 </body>
 </html>

@@ -31,7 +31,13 @@ const server = http.createServer((req, res) => {
                 return route.abort();
             });
             const page = await context.newPage();
-            page.on('pageerror', e => errores.push(e.message));
+            page.on('pageerror', e => errores.push(page.url().split('?')[0] + ' ' + e.message));
+            await page.addInitScript(() => window.addEventListener('error', e => {
+                console.error('Origen JS', e.filename.split('?')[0], e.lineno, e.colno);
+            }));
+            page.on('console', msg => {
+                if (msg.text().startsWith('Origen JS')) console.error(msg.text());
+            });
             return {context, page};
         }
         async function verificarIndicePublico(page, seccion) {
@@ -696,6 +702,39 @@ const server = http.createServer((req, res) => {
         console.log('PASS: el visor sin libro abre la biblioteca');
         await context.close();
 
+        for (const width of [360,1366]) {
+            const {context: ctx, page: panel} = await pagina({viewport:{width,height:800}});
+            await panel.goto(base + '/admin/');
+            await panel.waitForSelector('#lspHistorialStyles', {state:'attached'});
+            assert.equal(await panel.locator('.mobile-nav, .lsp-admin-mobile-nav').count(), 1);
+            await panel.click('#btnConnect');
+            const aviso = panel.locator('#accessNotice');
+            assert.ok(await aviso.isVisible());
+            assert.match(await aviso.innerText(), /URL/);
+            await panel.fill('#apiUrl', 'https://script.google.com/macros/s/demo/exec');
+            await panel.locator('#adminKey').press('Enter');
+            assert.match(await aviso.innerText(), /clave/);
+            await panel.click('#btnLock');
+            assert.equal(await panel.locator('#unlockKey').evaluate(el=>document.activeElement===el),true);
+
+            let intentos = 0;
+            await panel.route('**/prueba-recuperacion', r => r.fulfill({
+                contentType:'text/html',
+                body:'<script>window.LSPediaCore={}; window.veces=0</script><button id="btnMenuJuegoQuiz" onclick="veces++">Quiz</button><script src="/js/lazy-modules.js"></script>'
+            }));
+            await panel.route('**/js/quiz.js*', r => ++intentos === 1 ? r.abort() :
+                r.fulfill({contentType:'text/javascript',body:'window.QuizV2={};'}));
+            await panel.goto(base + '/prueba-recuperacion');
+            const juego = panel.locator('#btnMenuJuegoQuiz');
+            await juego.evaluate(b => b.click());
+            await panel.waitForSelector('#lsp-error-modulo');
+            await juego.evaluate(b => { b.click(); b.click(); });
+            await panel.waitForFunction(() => window.veces === 1);
+            assert.equal(intentos, 2);
+            assert.equal(await panel.locator('#lsp-error-modulo,[aria-busy=true]').count(), 0);
+            await ctx.close();
+            console.log('PASS: acceso y reintento de juego a ' + width + ' px');
+        }
         assert.deepEqual(errores, [], 'Errores JavaScript en la página');
     } finally {await browser.close();}
 })().catch(e => {console.error(e); process.exitCode=1;}).finally(() => server.close());
