@@ -31,7 +31,13 @@ const server = http.createServer((req, res) => {
                 return route.abort();
             });
             const page = await context.newPage();
-            page.on('pageerror', e => errores.push(e.message));
+            page.on('pageerror', e => errores.push(page.url().split('?')[0] + ' ' + e.message));
+            await page.addInitScript(() => window.addEventListener('error', e => {
+                console.error('Origen JS', e.filename.split('?')[0], e.lineno, e.colno);
+            }));
+            page.on('console', msg => {
+                if (msg.text().startsWith('Origen JS')) console.error(msg.text());
+            });
             return {context, page};
         }
         async function verificarIndicePublico(page, seccion) {
