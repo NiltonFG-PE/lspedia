@@ -737,12 +737,13 @@ const server = http.createServer((req, res) => {
             await panel.waitForFunction(()=>!document.querySelector('#editorialCount').textContent.includes('Consultando'));
             assert.equal(await panel.locator('#editorialList li').count()<=10,true);
             const shaDemo='a'.repeat(40);
-            await panel.route('https://api.github.com/repos/NiltonFG-PE/lspedia/commits?*',r=>r.fulfill({
+            await panel.route(url=>url.origin==='https://api.github.com'&&url.pathname==='/repos/NiltonFG-PE/lspedia/commits'&&url.searchParams.get('path')==='data/palabras.json',r=>r.fulfill({
                 json:[{sha:shaDemo,commit:{committer:{date:'2026-12-01T12:00:00Z'}}}]}));
             await panel.route('https://raw.githubusercontent.com/NiltonFG-PE/lspedia/'+shaDemo+'/data/palabras.json',r=>r.fulfill({
                 json:[{id:'test-anterior',palabra:'Ficha de prueba'}]}));
             await panel.click('#catalogLoad');
-            await panel.waitForSelector('#catalogVersion',{timeout:6000});
+            await panel.waitForFunction(()=>document.querySelector('#catalogStatus').textContent!=='Consultando versiones…',null,{timeout:8000});
+            assert.equal(await panel.locator('#catalogVersion').isVisible(),true,await panel.innerText('#catalogStatus'));
             await panel.click('#catalogCompare');
             await panel.waitForSelector('#catalogChanges details',{timeout:6000});
             const copy=panel.waitForEvent('download',{timeout:6000});
