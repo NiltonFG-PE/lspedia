@@ -156,9 +156,9 @@
     <link rel="stylesheet" href="css/fonts-poppins.css?v=20261113-1">
     <link href="vendor/bootstrap/5.3.7/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css?v=20261119-tablet-ios-2">
-    <link rel="stylesheet" href="css/quiz.css?v=20270101-1">
+    <link rel="stylesheet" href="css/quiz.css?v=20270101-7" id="estilosJuegos" media="print">
     <link rel="stylesheet" href="css/mejoras-producto.css?v=20261210-nav-1">
-    <link rel="stylesheet" href="css/buscador-enfoque.css?v=20261119-dic-1">
+    <link rel="stylesheet" href="css/buscador-enfoque.css?v=20270101-7">
     <link rel="stylesheet" href="css/miembros-acceso.css?v=20261009-4">
     <link rel="stylesheet" href="css/estilos-inline-extraidos.css?v=20261230-compacto">
     <link rel="stylesheet" href="css/correcciones-premium.css?v=20261210-nav-1">
@@ -306,7 +306,7 @@
         <div class="splash-logo-wrap">
             <span class="splash-estela splash-estela-1" aria-hidden="true"></span>
             <span class="splash-estela splash-estela-2" aria-hidden="true"></span>
-            <img src="img/lspedia.webp" alt="LSPedia" id="splashLogo">
+            <img src="img/lspedia.webp" alt="LSPedia" id="splashLogo" fetchpriority="high">
         </div>
 
         <div class="splash-barra-wrap" aria-hidden="true">
@@ -318,16 +318,8 @@
     </div>
 </div>
 <script>
-    // Se oculta cuando se cumplen DOS condiciones: (1) la página terminó de
-    // cargar sus recursos (window.load) y (2) script.js ya sabe si hay
-    // datos para mostrar o no (evento "lspedia:datosListos", disparado en
-    // cargarPalabrasJson tras cargar de la red, de la copia guardada, o
-    // tras agotar los reintentos). Antes el splash se ocultaba solo con
-    // window.load + un máximo fijo de 2s, SIN esperar a esos datos: en
-    // conexiones lentas eso hacía que el splash desapareciera antes de que
-    // "Seña del día" y "Categorías" tuvieran contenido, dejándolos vacíos
-    // (o mostrando el aviso de error) a la vista.
-    //
+    // Esperar el DOM, los datos y el destino, sin retrasar el acceso por
+    // videos, imágenes secundarias o servicios externos que sigan cargando.
     // Se mantiene un mínimo de 250ms (para que no sea un parpadeo si todo
     // carga muy rápido) y un máximo de seguridad más generoso que antes
     // (8s: cubre los reintentos automáticos de cargarPalabrasJson), para
@@ -369,7 +361,7 @@
             setTimeout(ocultarSplash, espera);
         }
 
-        window.addEventListener("load", () => { paginaCargada = true; intentarOcultar(); });
+        document.addEventListener("DOMContentLoaded", () => { paginaCargada = true; intentarOcultar(); }, {once:true});
         document.addEventListener("lspedia:datosListos", () => { datosListos = true; intentarOcultar(); });
         document.addEventListener("lspedia:destinoInicialListo", () => {
             destinoListo = true;
@@ -588,11 +580,11 @@
                         </div>
 
                         <div class="input-group input-group-lg shadow-sm" style="border-radius: 50px; border: 2px solid #ffc107; overflow: hidden; background-color: #fff;">
-                            <input id="buscar" type="text" class="form-control border-0 px-4 shadow-none text-secondary" placeholder="Buscar palabra y significado" style="font-size: 1.1rem; background: transparent;">
+                            <input id="buscar" enterkeyhint="search" autocomplete="off" aria-controls="sugerencias" aria-label="Buscar en el diccionario" type="text" class="form-control border-0 px-4 shadow-none text-secondary" placeholder="Buscar palabra y significado" style="font-size: 1.1rem; background: transparent;">
                             <button class="btn btn-limpiar-busqueda px-2 align-items-center justify-content-center" type="button" id="btnLimpiarBuscar" aria-label="Borrar búsqueda" title="Borrar búsqueda" style="display:none;">
                                 <span aria-hidden="true">✕</span>
                             </button>
-                            <button class="btn px-4 d-flex align-items-center justify-content-center" type="button" id="btnBuscar">
+                            <button class="btn px-4 d-flex align-items-center justify-content-center" type="button" id="btnBuscar" aria-label="Buscar en el diccionario">
                                 <span style="font-size: 1.3rem;">🔍</span>
                             </button>
                         </div>
@@ -657,8 +649,8 @@
             </div>
 
             <div class="col-lg-3 order-first order-lg-last d-flex justify-content-center align-items-start mb-3 mb-lg-0" id="colAvatarHero">
-                <video class="avatar-hero-img lsp-ios-alpha-video" autoplay muted loop playsinline disablepictureinpicture poster="img/avatar_sin_fondo.webp" aria-label="Personaje de LSPedia sosteniendo una lupa">
-                    <source src="img/avatar_lupa.webm" type="video/webm">
+                <video class="avatar-hero-img lsp-ios-alpha-video" preload="none" muted loop playsinline disablepictureinpicture poster="img/avatar_sin_fondo.webp" aria-label="Personaje de LSPedia sosteniendo una lupa">
+                    <source data-src="img/avatar_lupa.webm" type="video/webm">
                 </video>
                 <img id="avatarHeroFallback" class="avatar-hero-img" src="img/avatar_sin_fondo.webp" width="768" height="768" alt="Personaje de LSPedia sosteniendo una lupa" decoding="async">
             </div>
@@ -789,8 +781,9 @@
                     </div>
 
                     <div class="input-group input-group-lg shadow-sm" style="border-radius: 50px; border: 2px solid #0d6efd; overflow: hidden; background-color: #fff;">
-                        <input id="buscarCategorias" type="text" class="form-control border-0 px-4 shadow-none text-secondary" placeholder="Buscar palabra del vocabulario" style="font-size: 1.1rem; background: transparent;">
-                        <button class="btn px-4 d-flex align-items-center justify-content-center" type="button" id="btnBuscarCategorias" style="background-color: #0d6efd; color: #fff;">
+                        <input id="buscarCategorias" enterkeyhint="search" autocomplete="off" aria-controls="sugerenciasCategorias" aria-label="Buscar en vocabulario" type="text" class="form-control border-0 px-4 shadow-none text-secondary" placeholder="Buscar palabra del vocabulario" style="font-size: 1.1rem; background: transparent;">
+                        <button type="button" id="limpiarVocabulario" aria-label="Borrar búsqueda" hidden><span aria-hidden="true">×</span></button>
+                        <button class="btn px-4 d-flex align-items-center justify-content-center" type="button" id="btnBuscarCategorias" aria-label="Buscar en vocabulario" style="background-color: #0d6efd; color: #fff;">
                             <span style="font-size: 1.3rem;">🔍</span>
                         </button>
                     </div>
@@ -1319,6 +1312,10 @@
                             <div class="row g-2 mb-2" id="quizSelectorModo"></div>
                         </div>
 
+                        <label class="quiz-ritmo" id="quizRitmo">
+                            <input id="quizSinTiempo" type="checkbox" role="switch" aria-describedby="quizRitmoAyuda">
+                            <span><strong>Practicar sin reloj</strong><small id="quizRitmoAyuda">Repite la seña y avanza cuando quieras. Sin bono de rapidez.</small></span>
+                        </label>
                         <p class="text-center small mt-3 mb-0" id="quizTotalDisponibles"></p>
                         <button id="btnEmpezarQuiz" class="d-none" type="button" aria-hidden="true" tabindex="-1">Empezar</button>
                     </div>
@@ -1335,9 +1332,10 @@
                             <span class="fw-bold small text-muted" id="quizPuntaje">⭐ 0</span>
                             <button id="btnQuizMenuActivo" class="btn quiz-btn-menu btn-sm ms-auto" title="Volver al menú del juego">↩ Menú</button>
                         </div>
-                        <div class="quiz-progreso-wrap mb-2"><div class="quiz-progreso-barra" id="quizBarraProgreso" style="width:0%"></div></div>
+                        <div class="quiz-progreso-wrap mb-2"><div class="quiz-progreso-barra" id="quizBarraProgreso" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" style="width:0%"></div></div>
                         <div class="quiz-timer-wrap"><div class="quiz-timer-barra" id="quizBarraTiempo" style="width:100%"></div></div>
 
+                        <div id="quizAvisoRitmo" hidden>Sin reloj · Pulsa Siguiente para avanzar</div>
                         <div id="quizContenidoPregunta"></div>
 
                         <div id="quizFeedback" role="status" aria-live="polite" class="text-center small fw-bold mt-3"></div>
@@ -1358,6 +1356,7 @@
                             <span class="small fw-bold text-muted" id="quizMemoriaTiempo">⏱ 00:00</span>
                             <button id="btnQuizMenuMemoria" class="btn quiz-btn-menu btn-sm" title="Volver al menú del juego">↩ Menú</button>
                         </div>
+                        <div id="quizMemoriaEstado" role="status" aria-live="polite"></div>
                         <div class="quiz-memoria-grid" id="quizMemoriaGrid"></div>
                     </div>
                 </div>
@@ -1378,7 +1377,10 @@
                         </div>
 
                         <div class="text-start mb-3">
-                            <p class="text-uppercase small fw-bold text-muted mb-2">Revisión de respuestas</p>
+                            <div class="quiz-revision-cabecera">
+                                <h5 id="quizRevisionTitulo">Revisión de respuestas</h5>
+                                <button type="button" id="quizSoloErrores" aria-controls="quizRevisionLista" aria-pressed="false" hidden>Solo errores</button>
+                            </div>
                             <div id="quizRevisionLista"></div>
                         </div>
 
@@ -2075,7 +2077,7 @@
          lazy-modules.js ya intercepta clics antes que script.js, así que el
          orden lógico se mantiene aunque todos ejecuten tras el parseo del HTML. -->
     <script defer src="vendor/bootstrap/5.3.7/js/bootstrap.bundle.min.js"></script>
-    <script defer src="js/lazy-modules.js?v=20270101-3"></script>
+    <script defer src="js/lazy-modules.js?v=20270101-7"></script>
     <script defer src="js/lspedia-media.js?v=20261113-2"></script>
     <script defer src="js/lspedia-core.js?v=20261210-comunidad-2"></script>
     <script defer src="js/busqueda-core.js?v=20261007-preguntas-1"></script>
@@ -2085,7 +2087,7 @@
     <script defer src="js/script.js?v=20261230-indices"></script>
     <script defer src="js/ficha-navegacion-ui.js?v=20261119-1"></script>
     <script defer src="js/vocabulario-publico.js?v=20261007-1"></script>
-    <script defer src="js/buscador-predictivo.js?v=20261221-1"></script>
+    <script defer src="js/buscador-predictivo.js?v=20270101-7"></script>
     <script>
     if ("serviceWorker" in navigator && (!window.LSPediaSecurity || window.LSPediaSecurity.permitirPWA())) {
         window.addEventListener("load", async () => {

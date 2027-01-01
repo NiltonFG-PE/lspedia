@@ -52,6 +52,37 @@ const server = http.createServer((req, res) => {
             assert.equal(await page.locator('.footer-bottom .footer-link-licencia').getAttribute('href'), 'licencia.html');
         }
         const errores = [];
+        for (const width of [360,1366]) {
+            const {context,page} = await pagina({viewport:{width,height:800}, reducedMotion:'reduce'});
+            let liberar, pendiente=false;
+            const recurso = new Promise(r=>{liberar=r;});
+            await page.route('**/img/lspedia_poster_transparente.webp', async ruta=>{
+                pendiente=true;
+                await recurso;
+                await ruta.continue();
+            });
+            try {
+                await page.goto(base + '/?vista=vocabulario', {waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.LSPediaVocabularioPublico?.listo() && !document.querySelector('#splashScreen:not(.splash-oculto)'),null,{timeout:6000});
+                assert(pendiente);
+                assert.equal(await page.evaluate(()=>document.readyState),'interactive');
+                assert.equal(await page.locator('#estilosJuegos').getAttribute('media'),'all');
+                assert.equal(await page.locator('#colAvatarHero video source[src]').count(),0);
+            } finally { liberar(); }
+            await page.waitForLoadState('load');
+            const buscador = page.locator('#buscarCategorias');
+            await buscador.fill('barat',{timeout:5000});
+            await page.locator('#sugerenciasCategorias button').first().waitFor({state:'visible',timeout:5000});
+            await buscador.press('ArrowDown');
+            assert(await buscador.getAttribute('aria-activedescendant'));
+            await buscador.press('Escape');
+            assert(await page.locator('#sugerenciasCategorias').isHidden());
+            await page.locator('#limpiarVocabulario').click({timeout:5000});
+            assert.equal(await buscador.inputValue(),'');
+            assert(await buscador.evaluate(el=>el===document.activeElement));
+            await context.close();
+            console.log('PASS: carga con imagen pendiente, teclado y limpiar',width);
+        }
         let {context, page} = await pagina();
         let liberar;
         const bloqueo = new Promise(r => {liberar = r;});

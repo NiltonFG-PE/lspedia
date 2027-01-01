@@ -22,7 +22,7 @@ assert(fs.readFileSync('juegos/caras-gestos.html','utf8').includes('url=../?vist
    }
    // Aislar una ronda determinista de dos preguntas sin cargar YouTube.
    const source = fs.readFileSync('js/quiz.js','utf8');
-   await page.addScriptTag({content:source.replace('    function iniciar() {','    window.game={estado,enlazarEventos,iniciarPreguntas,iniciarModoMemoria}; function iniciar() {')});
+   await page.addScriptTag({content:source.replace('    function iniciar() {','    window.game={estado,enlazarEventos,iniciarPreguntas,iniciarModoMemoria,mostrarIntro}; function iniciar() {')});
    await page.evaluate(()=>{
     const g=window.game;
     g.enlazarEventos();
@@ -39,12 +39,28 @@ assert(fs.readFileSync('juegos/caras-gestos.html','utf8').includes('url=../?vist
    await next.click();
    await answer('Auto');
    await next.click();
+   const filtro = page.locator('#quizSoloErrores');
+   await filtro.click();
+   assert.equal(await page.locator('.quiz-revision-item:visible').count(),1);
+   assert.match(await page.locator('.quiz-revision-item.fail').innerText(),/Casa/);
+   await filtro.click();
+   assert.equal(await page.locator('.quiz-revision-item:visible').count(),2);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await page.locator('#btnQuizRepasar').click();
    assert.equal(await page.locator('#quizProgreso').innerText(),'Pregunta 1 de 1');
    await answer('Casa');
    await next.click();
    assert(await page.locator('#btnQuizRepasar').isHidden());
    assert.equal(await page.locator('#statPorcentaje').innerText(),'100%');
+   await page.evaluate(()=>game.mostrarIntro());
+   await page.locator('#quizSinTiempo').check();
+   await page.evaluate(()=>game.iniciarPreguntas());
+   assert(await page.locator('#quizBarraTiempo').isHidden());
+   await answer('Casa');
+   assert(await page.evaluate(()=>game.estado.temporizador.id===null && game.estado.avanceAutomatico.id===null));
+   assert.equal(await page.locator('#quizBarraProgreso').getAttribute('aria-valuenow'),'100');
+   assert.equal(await page.evaluate(()=>game.estado.ronda.puntaje),20);
+   await next.click();
    await page.evaluate(()=>{
     game.estado.banco.push({...game.estado.banco[0],palabra:'CASA'});
     game.iniciarModoMemoria();
@@ -53,6 +69,16 @@ assert(fs.readFileSync('juegos/caras-gestos.html','utf8').includes('url=../?vist
    assert.equal(await cards.count(),8);
    await cards.first().press('Enter');
    assert(await cards.first().evaluate(el=>el.classList.contains('volteada')));
+   await page.evaluate(()=>{
+    const primera=game.estado.memoria.primeraSeleccion.carta;
+    const otra=game.estado.memoria.cartas.find(x=>x.parejaId===primera.parejaId && x.id!==primera.id);
+    document.querySelector('.quiz-memoria-carta[data-id="'+otra.id+'"]').click();
+    window.QuizV2.salir();
+    game.iniciarModoMemoria();
+   });
+   await page.waitForTimeout(850);
+   assert.equal(await page.evaluate(()=>game.estado.memoria.aciertos),0);
+   assert.equal(await page.locator('.quiz-memoria-carta.volteada').count(),0);
    console.log(width,'OK');
    await page.close();
   }
