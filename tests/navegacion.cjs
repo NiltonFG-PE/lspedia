@@ -712,8 +712,10 @@ const server = http.createServer((req, res) => {
             assert.ok(await aviso.isVisible());
             assert.match(await aviso.innerText(), /URL/);
             await panel.fill('#apiUrl', 'https://script.google.com/macros/s/demo/exec');
-            await panel.click('#btnConnect');
+            await panel.locator('#adminKey').press('Enter');
             assert.match(await aviso.innerText(), /clave/);
+            await panel.click('#btnLock');
+            assert.equal(await panel.locator('#unlockKey').evaluate(el=>document.activeElement===el),true);
 
             let intentos = 0;
             await panel.route('**/prueba-recuperacion', r => r.fulfill({

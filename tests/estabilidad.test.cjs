@@ -86,3 +86,31 @@ test('Escape cancela predicciones pendientes y flecha arriba elige la última',a
     await new Promise(r=>setTimeout(r,10));
     assert.equal(calls,1);
 });
+
+test('Inventario separa requisitos de publicación, video opcional y filtros',()=>{
+    const elements={};
+    const document={getElementById:id=>elements[id]??={
+        value:'',textContent:'',insertAdjacentHTML(where,html){this.textContent+=html;}
+    }};
+    const ctx={document};
+    vm.runInNewContext(read('admin/admin-dashboard.js').replace('  init();',
+        '  Object.assign(globalThis,{setInventory,renderReview});'),ctx);
+    const item={palabra:'Árbol',categoria:'Plantas',imagen:'img/arbol.webp'};
+    ctx.setInventory({dic:[item,{...item,palabra:'<b>Flor</b>',imagen:'Dibujar flor',definicion:'Parte de una planta'}],voc:[item]});
+    assert.match(elements.editorialTotals.textContent,/0 de 2 listas/);
+    assert.match(elements.editorialTotals.textContent,/1 de 1 listas/);
+    elements.editorialFilter.value='imageOnly';
+    ctx.renderReview();
+    assert.match(elements.editorialList.innerHTML,/&lt;b&gt;Flor/);
+    assert.doesNotMatch(elements.editorialList.innerHTML,/Árbol/);
+    elements.editorialFilter.value='ready';
+    elements.editorialQuery.value='arbol';
+    ctx.renderReview();
+    assert.match(elements.editorialList.innerHTML,/Vocabulario/);
+    assert.match(elements.editorialList.innerHTML,/Sin video/);
+    elements.editorialSection.value='Diccionario';
+    ctx.renderReview();
+    assert.equal(elements.editorialList.innerHTML,'');
+    ctx.setInventory(null);
+    assert.equal(elements.editorial.hidden,true);
+});

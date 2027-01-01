@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0f172a">
   <title>Inicio | LSPedia Admin</title>
   <link rel="icon" type="image/png" href="../img/favicon.png">
-  <link rel="stylesheet" href="admin-dashboard.css?v=20260919-1">
+  <link rel="stylesheet" href="admin-dashboard.css?v=20270101-5">
 </head>
 <body>
 <header class="topbar">
@@ -90,6 +90,29 @@
         <article class="card panel"><div class="panel-head"><div><h3>Páginas más vistas · 30 días</h3><p>Rutas principales informadas por GA4.</p></div></div><div id="pageListHome" class="metric-list"></div></article>
       </div>
       <div id="contentQuality" class="quality-grid"></div>
+      <section class="card panel editorial" id="editorial" hidden>
+        <div class="panel-head"><div><h3>Fichas listas para publicar</h3>
+        <p>Requieren palabra, categoría e imagen. El diccionario también requiere definición. El video se revisa aparte.</p></div></div>
+        <div id="editorialTotals" class="quality-grid"></div>
+        <details>
+          <summary>Revisar fichas y pendientes</summary>
+          <div class="editorial-controls">
+            <label>Sección<select id="editorialSection"><option value="">Ambas secciones</option><option>Diccionario</option><option>Vocabulario</option></select></label>
+            <label>Estado<select id="editorialFilter">
+              <option value="pending">Pendientes de publicación</option><option value="imageOnly">Solo falta la imagen para publicar</option>
+              <option value="image">Sin imagen válida</option><option value="definition">Sin definición obligatoria</option>
+              <option value="video">Sin video registrado</option><option value="ready">Listas para publicar</option><option value="">Todas</option>
+            </select></label>
+            <label>Palabra o categoría<input id="editorialQuery" type="search" placeholder="Ej. animales"></label>
+          </div>
+          <p id="editorialCount" role="status"></p>
+          <ul id="editorialList"></ul>
+          <div class="editorial-pages">
+            <button type="button" class="btn btn-soft" id="editorialPrev">Anterior</button>
+            <button type="button" class="btn btn-soft" id="editorialNext">Siguiente</button>
+          </div>
+        </details>
+      </section>
     </section>
 
     <section class="section-block" id="embudo">
@@ -138,7 +161,7 @@
   <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Se bloqueó por seguridad. Vuelve a escribir tu clave para continuar.</p><input id="unlockKey" aria-label="Clave privada" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><a href="#busquedas">Ir a Búsquedas</a></div>
 </div>
 
-<script src="admin-dashboard.js?v=20270101-3"></script>
+<script src="admin-dashboard.js?v=20270101-5"></script>
 <script src="admin-estadisticas-instantaneas.js?v=20270101-4"></script>
 </body>
 </html>
