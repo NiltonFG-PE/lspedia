@@ -104,12 +104,14 @@
               <option value="image">Sin imagen válida</option><option value="definition">Sin definición obligatoria</option>
               <option value="video">Sin video registrado</option><option value="ready">Listas para publicar</option><option value="">Todas</option>
             </select></label>
-            <label>Palabra o categoría<input id="editorialQuery" type="search" placeholder="Ej. animales"></label>
+            <label>Palabra o categoría<input id="editorialQuery" type="search" placeholder="Ej. saludos adiós"></label>
           </div>
+          <button type="button" id="editorialClear" class="btn btn-soft">Ver todas las fichas</button>
           <p id="editorialCount" role="status"></p>
           <ul id="editorialList"></ul>
           <div class="editorial-pages">
             <button type="button" class="btn btn-soft" id="editorialPrev">Anterior</button>
+            <span id="editorialPage"></span>
             <button type="button" class="btn btn-soft" id="editorialNext">Siguiente</button>
           </div>
         </details>
@@ -187,7 +189,7 @@
   <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Escribe tu clave para continuar o vuelve al acceso para iniciar otra sesión.</p><input id="unlockKey" aria-label="Clave privada" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><p id="unlockMessage" role="status"></p><button id="leaveSession" class="btn btn-soft" type="button">Volver al acceso</button></div>
 </dialog>
 
-<script src="admin-dashboard.js?v=20270101-6"></script>
+<script src="admin-dashboard.js?v=20270101-8"></script>
 <script src="admin-estadisticas-instantaneas.js?v=20270101-6"></script>
 </body>
 </html>

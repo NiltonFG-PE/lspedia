@@ -206,7 +206,7 @@
         const inglesExacto=ingles.find(x=>x.norm===q);
         if(inglesExacto) return {score:9,tipo:'ingles',detalle:inglesExacto.original};
 
-        if(q.length>=4 && nombreMorf && nombreMorf===mapas.forma){
+        if(q.length>=4 && !nombre.startsWith(q) && nombreMorf && nombreMorf===mapas.forma){
             return {score:11,tipo:'morfologia',detalle:t('Forma singular/plural','Singular/plural form')};
         }
 
