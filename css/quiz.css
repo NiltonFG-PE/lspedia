@@ -1054,3 +1054,4 @@ html[data-lsp-tema="dark"] #seccionQuiz{--q-ink:#f7fbff;--q-detail:#c6d9ea;--q-b
 }
 @media(prefers-reduced-motion:reduce){#quizSinTiempo:before,#seccionQuiz .quiz-progreso-barra{transition:none}}
 @media(forced-colors:active){#quizSinTiempo{appearance:auto}}
+#seccionQuiz :is(.quiz-palabra-destacada,.quiz-palabra-vof,.quiz-opcion-btn){white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.35}

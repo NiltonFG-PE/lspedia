@@ -75,11 +75,15 @@ const server = http.createServer((req, res) => {
             await page.locator('#sugerenciasCategorias button').first().waitFor({state:'visible',timeout:5000});
             await buscador.press('ArrowDown');
             assert(await buscador.getAttribute('aria-activedescendant'));
-            await buscador.press('Escape');
-            assert(await page.locator('#sugerenciasCategorias').isHidden());
+            // En móvil, Escape cierra también el buscador superpuesto y restaura la vista.
             await page.locator('#limpiarVocabulario').click({timeout:5000});
             assert.equal(await buscador.inputValue(),'');
             assert(await buscador.evaluate(el=>el===document.activeElement));
+            assert(await page.locator('#limpiarVocabulario').isHidden());
+            await buscador.fill('barat');
+            await page.locator('#sugerenciasCategorias button').first().waitFor({state:'visible',timeout:5000});
+            await buscador.press('Escape');
+            await page.locator('#sugerenciasCategorias').waitFor({state:'hidden',timeout:5000});
             await context.close();
             console.log('PASS: carga con imagen pendiente, teclado y limpiar',width);
         }

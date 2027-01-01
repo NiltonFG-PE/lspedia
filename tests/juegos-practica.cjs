@@ -79,6 +79,28 @@ assert(fs.readFileSync('juegos/caras-gestos.html','utf8').includes('url=../?vist
    await page.waitForTimeout(850);
    assert.equal(await page.evaluate(()=>game.estado.memoria.aciertos),0);
    assert.equal(await page.locator('.quiz-memoria-carta.volteada').count(),0);
+   // Preguntas con nombres largos y una respuesta de la API posterior a la salida.
+   await page.evaluate(()=>{
+    window.QuizV2.salir();
+    window.asegurarApiYouTube=()=>{};
+    game.estado.banco.forEach((p,i)=>p.video='video'+i);
+    game.estado.banco[0].palabra='Una expresión de varias palabras con <ejemplo>';
+    game.estado.ronda.preguntas=[{...game.estado.banco[0],modoPregunta:'2'},{...game.estado.banco[1],modoPregunta:'3'}];
+    game.iniciarPreguntas();
+   });
+   assert.match(await page.locator('.quiz-palabra-destacada').innerText(),/<ejemplo>/);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await page.locator('.quiz-video-opcion[data-video="video1"]').click();
+   assert.equal(await page.locator('.quiz-video-opcion.correcta').getAttribute('data-video'),'video0');
+   await next.click();
+   assert(await page.locator('#btnQuizVerdadero').isVisible());
+   assert.equal(await page.evaluate(()=>{
+    let creados=0;
+    window.QuizV2.salir();
+    window.YT={Player:function(){creados++}};
+    window.onYouTubeIframeAPIReady();
+    return creados;
+   }),0);
    console.log(width,'OK');
    await page.close();
   }

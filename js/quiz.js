@@ -542,7 +542,7 @@ const QuizV2 = (function () {
             const boton = document.createElement("button");
             boton.className = "btn btn-outline-primary w-100 quiz-opcion-btn";
             boton.textContent = op.palabra;
-            boton.onclick = () => responder(boton, op.palabra === pregunta.palabra, pregunta.palabra, "[data-op-tipo='texto']");
+            boton.onclick = () => responder(boton, op.palabra === pregunta.palabra, pregunta.palabra);
             col.appendChild(boton);
             cont.appendChild(col);
         });
@@ -634,7 +634,7 @@ const QuizV2 = (function () {
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
                 const wrapActual = el("quizVideoWrap");
-                if (!data || !wrapActual || !data.width || !data.height) return;
+                if (!data || wrapActual !== wrap || !data.width || !data.height) return;
                 wrapActual.style.aspectRatio = `${data.width} / ${data.height}`;
             })
             .catch(() => { /* si falla la red, se mantiene el valor por defecto */ });
@@ -656,7 +656,7 @@ const QuizV2 = (function () {
             playerVars: { rel: 0, modestbranding: 1, playsinline: 1, autoplay: 1, mute: 1, loop: 1, playlist: videoId },
             events: {
                 onReady: (evento) => {
-                    if (!estadoVideo.player) return;
+                    if (!estadoVideo.player || evento.target !== estadoVideo.player) return;
                     estadoVideo.player.setPlaybackRate(estadoVideo.velocidades[estadoVideo.velocidadIndex]);
                     actualizarEtiquetaVelocidad();
                     enlazarControlesVideoQuiz();
@@ -664,6 +664,7 @@ const QuizV2 = (function () {
                     actualizarBotonPlayPauseQuiz();
                 },
                 onStateChange: (evento) => {
+                    if (evento.target !== estadoVideo.player) return;
                     actualizarBotonPlayPauseQuiz(evento);
                     // Respaldo por si "loop" de la API no repite el video en
                     // algún navegador: al terminar, se reinicia a mano.
@@ -677,6 +678,7 @@ const QuizV2 = (function () {
     }
 
     function destruirReproductorQuizVideo() {
+        estadoVideo.videoIdPendiente = null;
         if (estadoVideo.player && typeof estadoVideo.player.destroy === "function") {
             try { estadoVideo.player.destroy(); } catch (e) { /* ya estaba destruido */ }
         }
@@ -787,12 +789,13 @@ const QuizV2 = (function () {
         contenedor.innerHTML = `
             <div id="quizCuentaRegresiva" class="quiz-cuenta-regresiva d-none"></div>
             <div class="text-center mb-3">
-                <span class="badge bg-dark quiz-palabra-destacada px-4 py-2">${pregunta.palabra}</span>
+                <span class="badge bg-dark quiz-palabra-destacada px-4 py-2"></span>
                 <p class="text-muted small mt-2">¿Cuál video representa esta palabra?</p>
             </div>
             <div class="row g-2" id="quizOpcionesDinamicas"></div>
         `;
         const cont = contenedor.querySelector("#quizOpcionesDinamicas");
+        contenedor.querySelector(".quiz-palabra-destacada").textContent = pregunta.palabra;
         opciones.forEach((op) => {
             const col = document.createElement("div");
             col.className = "col-6";
@@ -800,7 +803,11 @@ const QuizV2 = (function () {
             div.type = "button";
             div.className = "quiz-video-opcion w-100 p-0";
             div.setAttribute("aria-label", "Opción " + (cont.childElementCount + 1));
-            div.innerHTML = `<img src="https://img.youtube.com/vi/${op.video}/hqdefault.jpg" alt="Opción de video">`;
+            const img = document.createElement("img");
+            img.alt = "Opción de video";
+            img.src = "https://img.youtube.com/vi/" + encodeURIComponent(op.video) + "/hqdefault.jpg";
+            div.appendChild(img);
+            div.dataset.video = op.video;
             div.onclick = () => responderVideo(div, op.palabra === pregunta.palabra, pregunta);
             col.appendChild(div);
             cont.appendChild(col);
@@ -814,7 +821,7 @@ const QuizV2 = (function () {
         if (!esCorrecta) {
             // resalta cuál era el correcto reproduciendo su miniatura marcada
             todos.forEach((d) => {
-                if (d.querySelector("img").src.indexOf(pregunta.video) > -1) d.classList.add("correcta");
+                if (d.dataset.video === pregunta.video) d.classList.add("correcta");
             });
         }
         finalizarPregunta(esCorrecta, pregunta.palabra, { ocultarTextoRespuesta: true });
@@ -846,12 +853,13 @@ const QuizV2 = (function () {
                 </div>
                 <button type="button" class="btn btn-sm btn-outline-danger rounded-circle quiz-video-btn" id="quizBtnMeGusta" title="Me gusta" aria-label="Me gusta">🤍</button>
             </div>
-            <p class="text-center fw-bold mb-3 quiz-pregunta-vof">¿Esta seña significa <span class="text-primary quiz-palabra-vof">"${palabraMostrada}"</span>?</p>
+            <p class="text-center fw-bold mb-3 quiz-pregunta-vof">¿Esta seña significa <span class="text-primary quiz-palabra-vof"></span>?</p>
             <div class="row g-2" id="quizOpcionesDinamicas">
                 <div class="col-6"><button class="btn btn-outline-success w-100 quiz-opcion-btn" id="btnQuizVerdadero">✅ Verdadero</button></div>
                 <div class="col-6"><button class="btn btn-outline-danger w-100 quiz-opcion-btn" id="btnQuizFalso">❌ Falso</button></div>
             </div>
         `;
+        contenedor.querySelector(".quiz-palabra-vof").textContent = '"' + palabraMostrada + '"';
         const btnV = contenedor.querySelector("#btnQuizVerdadero");
         const btnF = contenedor.querySelector("#btnQuizFalso");
         btnV.onclick = () => responder(btnV, esAfirmacionVerdadera, pregunta.palabra);
@@ -865,12 +873,7 @@ const QuizV2 = (function () {
     // ---------------------------------------------------------
     function responder(botonElegido, esCorrecta, palabraCorrecta) {
         const botones = document.querySelectorAll("#quizContenidoPregunta .quiz-opcion-btn");
-        botones.forEach((b) => {
-            b.disabled = true;
-            if (b.textContent.indexOf(palabraCorrecta) > -1 || b === botonElegido) {
-                // marca visualmente
-            }
-        });
+        botones.forEach(b => { b.disabled = true; });
         botonElegido.classList.add(esCorrecta ? "correcta" : "incorrecta");
         botonElegido.classList.replace("btn-outline-primary", esCorrecta ? "btn-success" : "btn-danger");
         if (!esCorrecta) {
@@ -906,6 +909,7 @@ const QuizV2 = (function () {
             tiempoUsado: tiempoUsado
         });
 
+        el("quizPuntaje").textContent = "⭐ " + estado.ronda.puntaje;
         const feedback = el("quizFeedback");
         feedback.dataset.resultado = esCorrecta ? "bien" : "repasar";
         if (esCorrecta) {
@@ -967,7 +971,7 @@ const QuizV2 = (function () {
                     // Modo Palabra→Video: si se acaba el tiempo sin elegir,
                     // igual se resalta cuál era la miniatura correcta.
                     document.querySelectorAll(".quiz-video-opcion").forEach((d) => {
-                        if (d.querySelector("img").src.indexOf(pregunta.video) > -1) d.classList.add("correcta");
+                        if (d.dataset.video === pregunta.video) d.classList.add("correcta");
                     });
                     finalizarPregunta(false, pregunta.palabra, { ocultarTextoRespuesta: true });
                 } else {
@@ -1044,6 +1048,7 @@ const QuizV2 = (function () {
     // MODO 4: MEMORIA (relacionar palabra con video)
     // ---------------------------------------------------------
     function iniciarModoMemoria() {
+        destruirReproductorQuizVideo();
         detenerCronoMemoria();
         detenerTemporizador();
         cancelarAvanceAutomatico();
@@ -1376,8 +1381,8 @@ const QuizV2 = (function () {
     }
 
     function volverAlMenu() {
-        const rondaEnCurso = estado.ronda.preguntas.length > 0 && estado.ronda.indice < estado.ronda.preguntas.length;
-        const memoriaEnCurso = estado.memoria.cartas.length > 0 && estado.memoria.aciertos < estado.memoria.cartas.length / 2;
+        const rondaEnCurso = !el("quizActivo").classList.contains("d-none") && estado.ronda.preguntas.length > 0 && estado.ronda.indice < estado.ronda.preguntas.length;
+        const memoriaEnCurso = !el("quizMemoria").classList.contains("d-none") && estado.memoria.cartas.length > 0 && estado.memoria.aciertos < estado.memoria.cartas.length / 2;
         if (rondaEnCurso || memoriaEnCurso) {
             mostrarConfirmacionVolverQuiz(ejecutarVolverAlMenuQuiz);
             return;
