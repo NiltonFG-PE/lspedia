@@ -22,7 +22,7 @@ assert(fs.readFileSync('juegos/caras-gestos.html','utf8').includes('url=../?vist
    }
    // Aislar una ronda determinista de dos preguntas sin cargar YouTube.
    const source = fs.readFileSync('js/quiz.js','utf8');
-   await page.addScriptTag({content:source.replace('    function iniciar() {','    window.game={estado,enlazarEventos,iniciarPreguntas}; function iniciar() {')});
+   await page.addScriptTag({content:source.replace('    function iniciar() {','    window.game={estado,enlazarEventos,iniciarPreguntas,iniciarModoMemoria}; function iniciar() {')});
    await page.evaluate(()=>{
     const g=window.game;
     g.enlazarEventos();
@@ -45,6 +45,14 @@ assert(fs.readFileSync('juegos/caras-gestos.html','utf8').includes('url=../?vist
    await next.click();
    assert(await page.locator('#btnQuizRepasar').isHidden());
    assert.equal(await page.locator('#statPorcentaje').innerText(),'100%');
+   await page.evaluate(()=>{
+    game.estado.banco.push({...game.estado.banco[0],palabra:'CASA'});
+    game.iniciarModoMemoria();
+   });
+   const cards = page.locator('button.quiz-memoria-carta');
+   assert.equal(await cards.count(),8);
+   await cards.first().press('Enter');
+   assert(await cards.first().evaluate(el=>el.classList.contains('volteada')));
    console.log(width,'OK');
    await page.close();
   }

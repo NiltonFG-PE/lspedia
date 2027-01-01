@@ -70,7 +70,13 @@ def entries(node, location=""):
                 vals = value if isinstance(value, list) else [value]
                 for v in vals:
                     if isinstance(v, str):
-                        yield pos, key.lower(), v.strip()
+                        parts = [v.strip()]
+                        # Las galerías locales se guardan en una celda separada por comas.
+                        # Una URL externa puede contener comas en su ruta o consulta.
+                        if key.lower() in {"imagen", "imagenes", "imagen2"} and re.match(r"^/?img/", parts[0]):
+                            parts = re.split(r",\s*(?=/?img/)", parts[0])
+                        for part in parts:
+                            yield pos, key.lower(), part.strip()
             else:
                 yield from entries(value, pos)
     elif isinstance(node, list):
@@ -175,3 +181,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -46,6 +46,17 @@ class MaintenanceTests(unittest.TestCase):
         self.assertEqual(m.media_status(self.root, "imagen", "ilustración de persona cansada"), "editorial_o_pendiente")
         self.assertEqual(m.media_status(self.root, "imagen", "https://example.org/a.png"), "externo_sin_verificar")
 
+    def test_gallery_checks_each_local_file(self):
+        (self.root / "img").mkdir()
+        (self.root / "img/uno.webp").write_bytes(b"ok")
+        external = "https://example.org/path,img/test.webp"
+        row = {"imagen": "img/uno.webp, img/dos.webp", "imagen2": external}
+        (self.root / m.PUBLICOS[0]).write_text(json.dumps([row]))
+        result = m.media_audit(self.root)
+        self.assertEqual(result["conteos"], {"local_valido": 1, "local_faltante_o_vacio": 1,
+                                             "externo_sin_verificar": 1})
+        self.assertEqual(result["hallazgos"][0]["ruta"], "img/dos.webp")
+
     def test_nested_fields(self):
         (self.root / m.PUBLICOS[0]).write_text(json.dumps([{"palabra":"a", "imagen":"img/missing.webp", "video":""}]))
         result = m.media_audit(self.root)
@@ -54,3 +65,4 @@ class MaintenanceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
