@@ -124,9 +124,16 @@ root.LSPediaTexto={fonts,clean,marks,merge,plain,from,slice,setText,trimmed,form
       if(def.clave==='licencia'){
         const note=document.createElement('div');note.className='note warning';note.textContent='Para solicitar autorización de uso o realizar una consulta sobre materiales de LSPedia, utiliza el correo de contacto del proyecto.';sec.appendChild(note);
       }
+      if(def.clave==='cookies'){
+        const aviso=document.createElement('div');
+        aviso.className='note';
+        aviso.innerHTML='<strong>Preferencias del diccionario y el vocabulario</strong><p>Al entrar, las estadísticas están desactivadas hasta que las autorices. Puedes aceptar todas, rechazar las opcionales o elegir estadísticas sin enviar términos de búsqueda. Seguir navegando no equivale a aceptar.</p><p>Guardamos la decisión en el almacenamiento local de este navegador por 180 días. Si autorizas las estadísticas, Google Analytics utiliza cookies _ga y _ga_* para distinguir visitas y sesiones. Configuramos una duración de 180 días. Google puede procesar datos fuera del Perú. Al retirar el permiso detenemos la medición y eliminamos esas cookies del sitio. La retirada no borra automáticamente datos ya enviados.</p><p>Tu progreso y preferencias locales se conservan por separado. Los videos y miniaturas de YouTube requieren conexiones con Google que pueden comunicar tu dirección IP. Los servicios externos aplican sus propias políticas.</p><a href="/#preferencias-privacidad">Revisar o retirar mi permiso</a> · <a href="https://policies.google.com/privacy?hl=es" rel="noopener" target="_blank">Privacidad de Google</a>';
+        sec.appendChild(aviso);
+      }
       content.appendChild(sec);
     });
     if(fullConfig)LSPediaTexto.apply(intro,'legal.intro',fullConfig,legal.intro);
+    if(['#datos','#cookies','#terminos'].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
     const actualizadoEl=document.getElementById('legalActualizado');
     if(actualizadoEl&&actualizado){try{const d=new Date(actualizado);if(!isNaN(d))actualizadoEl.textContent='Última actualización: '+new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'long',year:'numeric'}).format(d);}catch(e){}}
   }

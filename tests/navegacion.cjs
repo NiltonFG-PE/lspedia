@@ -52,6 +52,50 @@ const server = http.createServer((req, res) => {
             assert.equal(await page.locator('.footer-bottom .footer-link-licencia').getAttribute('href'), 'licencia.html');
         }
         const errores = [];
+        {
+            const ctx=await browser.newContext({viewport:{width:360,height:800},serviceWorkers:'block'});
+            const pag=await ctx.newPage();
+            const html=fs.readFileSync('index.html','utf8');
+            const aviso=html.slice(html.indexOf('    <!-- LSPEDIA_GA_ONLY_OFFICIAL'),html.indexOf('<title>'));
+            const ui=html.slice(html.indexOf('<style>\n.privCaja'),html.indexOf('    <div class="container py-4" id="contenidoPrincipalApp"'));
+            let solicitudes=0;
+            await ctx.route('**/*',ruta=>{
+                if(ruta.request().url()==='https://lspedia.site/')return ruta.fulfill({contentType:'text/html',body:'<!doctype html>'+aviso+ui+'<button data-priv="abrir" id="volver">Configurar privacidad</button>'});
+                if(ruta.request().url().includes('googletagmanager.com'))solicitudes++;
+                return ruta.abort();
+            });
+            pag.setDefaultTimeout(4000);
+            await pag.goto('https://lspedia.site/');
+            assert.equal(solicitudes,0);
+            assert(await pag.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+            await pag.click('#privAviso [data-priv=rechazar]');
+            await pag.reload();
+            assert(await pag.locator('#privAviso').isHidden());
+            assert.equal(solicitudes,0);
+            await pag.click('#volver');
+            await pag.check('#privVisitas');
+            const peticion=pag.waitForRequest('https://www.googletagmanager.com/**');
+            await pag.click('[data-priv=guardar]');
+            await peticion;
+            assert.equal(await pag.evaluate(()=>{
+                const n=window.dataLayer.length;
+                window.gtag('event','view_search_results',{search_term:'casa'});
+                return window.dataLayer.length-n;
+            }),0);
+            await pag.evaluate(()=>{document.cookie='_ga=demo; path=/';});
+            await pag.click('#volver');
+            await pag.click('#privPanel [data-priv=rechazar]');
+            assert(await pag.evaluate(()=>!document.cookie.includes('_ga=')&&!window.gtag));
+            await pag.reload();
+            assert.equal(solicitudes,1);
+            await ctx.clearCookies();
+            await pag.evaluate(()=>localStorage.clear());
+            await pag.reload();
+            await pag.click('[data-priv=todo]');
+            assert(await pag.evaluate(()=>typeof window.gtag==='function'));
+            await ctx.close();
+            console.log('PASS: privacidad, rechazo, selección, retirada y aceptación con GA simulado');
+        }
         for (const width of [360,1366]) {
             const {context,page} = await pagina({viewport:{width,height:800}, reducedMotion:'reduce'});
             let liberar, pendiente=false;
