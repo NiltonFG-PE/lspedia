@@ -705,6 +705,8 @@ const server = http.createServer((req, res) => {
         for (const width of [360,1366]) {
             const {context: ctx, page: panel} = await pagina({viewport:{width,height:800}});
             await panel.goto(base + '/admin/');
+            await panel.waitForSelector('#lspHistorialStyles', {state:'attached'});
+            assert.equal(await panel.locator('.mobile-nav, .lsp-admin-mobile-nav').count(), 1);
             await panel.click('#btnConnect');
             const aviso = panel.locator('#accessNotice');
             assert.ok(await aviso.isVisible());

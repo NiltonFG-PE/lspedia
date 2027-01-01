@@ -76,7 +76,7 @@
     if(state.diagnostico||state.diagLoading)return;
     state.diagLoading=true;
     try{
-      if(!window.LSPediaDiagnosticoBusquedas)await loadScript('busquedas-diagnostico.js?v=20260919-4','lspBusquedaDiagnosticoScript');
+      if(!window.LSPediaDiagnosticoBusquedas)await loadScript('busquedas-diagnostico.js?v=20270101-4','lspBusquedaDiagnosticoScript');
       const m=Date.now();
       const[d,v,a]=await Promise.all([
         fetch('../data/palabras.json?_='+m,{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]),

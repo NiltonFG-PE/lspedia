@@ -242,7 +242,7 @@
   function cargar(){
     if(document.querySelector('script[data-lspedia-historial-busquedas]'))return;
     const s=document.createElement('script');
-    s.src='busquedas-historial.js?v=20260914-2';
+    s.src='busquedas-historial.js?v=20270101-4';
     s.async=false;
     s.dataset.lspediaHistorialBusquedas='1';
     s.onload=function(){

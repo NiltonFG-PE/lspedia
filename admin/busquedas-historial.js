@@ -195,7 +195,7 @@
     document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',ev=>{if(!historial.length)return;ev.preventDefault();ev.stopImmediatePropagation();document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filtro=btn.dataset.filter||'all';render();},true));
     const busc=$('tableSearch');if(busc)busc.addEventListener('input',ev=>{if(!historial.length)return;ev.stopImmediatePropagation();consulta=busc.value;render();},true);
     const btnCsv=$('btnCsv');if(btnCsv)btnCsv.addEventListener('click',ev=>{if(!historial.length)return;ev.preventDefault();ev.stopImmediatePropagation();csv();},true);
-    const top=$('btnCopyTop');if(top)top.addEventListener('click',async ev=>{if(!historial.length)return;ev.preventDefault();ev.stopImmediatePropagation();const items=historial.filter(x=>!x.resuelta).slice(0,5),t=items.map((x,i)=>(i+1)+'. '+x.termino+' — '+x.busquedas+' búsqueda'+(x.busquedas===1?'':'s')).join('\n');if(!t)return;try{await navigator.clipboard.writeText(t);top.textContent='✓ Copiado';setTimeout(()=>top.textContent='Copiar top 5',1000);}catch(_e){}},true));
+    const top=$('btnCopyTop');if(top)top.addEventListener('click',async ev=>{if(!historial.length)return;ev.preventDefault();ev.stopImmediatePropagation();const items=historial.filter(x=>!x.resuelta).slice(0,5),t=items.map((x,i)=>(i+1)+'. '+x.termino+' — '+x.busquedas+' búsqueda'+(x.busquedas===1?'':'s')).join('\n');if(!t)return;try{await navigator.clipboard.writeText(t);top.textContent='✓ Copiado';setTimeout(()=>top.textContent='Copiar top 5',1000);}catch(_e){}},true);
   }
 
   async function actualizarHistorial(forzar){
@@ -248,7 +248,7 @@
   }
 
   function instalarNavMovil(){
-    if(document.querySelector('.lsp-admin-mobile-nav'))return;
+    if(document.querySelector('.mobile-nav, .lsp-admin-mobile-nav'))return;
     const n=document.createElement('nav');n.className='lsp-admin-mobile-nav';n.setAttribute('aria-label','Navegación móvil');
     n.innerHTML='<a href="./"><span>🏠</span>Inicio</a><a href="busquedas.html#busquedas"><span>🔎</span>Búsquedas</a><a href="busquedas.html#estadisticas"><span>📊</span>Estadísticas</a><a href="estado.html"><span>🩺</span>Estado</a>';
     document.body.appendChild(n);actualizarActivo(n);window.addEventListener('hashchange',()=>actualizarActivo(n));
