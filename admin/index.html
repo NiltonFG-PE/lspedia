@@ -42,6 +42,7 @@
       <label><span>Clave privada</span><input id="adminKey" type="password" autocomplete="current-password" placeholder="Clave de administrador"></label>
       <button id="btnConnect" class="btn btn-primary" type="button">Entrar</button>
     </div>
+    <div id="accessNotice" role="status" aria-live="polite"></div>
     <label class="remember"><input id="rememberAccess" type="checkbox"><span><b>Recordar acceso en este dispositivo</b><small>Solo úsalo en un equipo personal.</small></span></label>
   </section>
 
@@ -65,7 +66,7 @@
       <article class="card kpi"><span class="kpi-icon">📚</span><div><span class="kpi-label">Inventario de palabras</span><strong id="kpiContent">—</strong><small id="kpiContentSub">Diccionario + Vocabulario</small></div></article>
     </section>
 
-    <div id="globalNotice" class="notice notice-info">Cargando primero los indicadores esenciales. Los análisis pesados aparecerán después.</div>
+    <div id="globalNotice" role="status" class="notice notice-info">Cargando primero los indicadores esenciales. Los análisis pesados aparecerán después.</div>
 
     <section class="section-block" id="alertas">
       <div class="section-head"><div><span class="section-kicker">PRIORIDAD</span><h2>🚨 Centro de alertas</h2><p>Solo lo que necesita atención, ordenado por importancia.</p></div></div>
@@ -126,7 +127,7 @@
 
 <div id="publisherModal" class="modal d-none" role="dialog" aria-modal="true" aria-labelledby="publisherModalTitle">
   <div class="modal-card">
-    <div class="modal-head"><div><h2 id="publisherModalTitle">Conectar Publicador</h2><p>La URL se guarda solo en este navegador.</p></div><button id="btnClosePublisherModal" class="icon-btn" type="button">×</button></div>
+    <div class="modal-head"><div><h2 id="publisherModalTitle">Conectar Publicador</h2><p>La URL se guarda solo en este navegador.</p></div><button id="btnClosePublisherModal" aria-label="Cerrar configuración del Publicador" class="icon-btn" type="button">×</button></div>
     <label class="field"><span>URL privada completa del Publicador</span><input id="publisherUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec?modo=publicador&key=..."></label>
     <p class="modal-note">Cuando pulses “Crear” en una búsqueda, el Admin copiará la palabra y abrirá esta URL. No se publica la clave en GitHub.</p>
     <div class="modal-actions"><button id="btnSavePublisher" class="btn btn-primary" type="button">Guardar</button><button id="btnRemovePublisher" class="btn btn-danger-soft" type="button">Quitar URL</button></div>
@@ -134,10 +135,10 @@
 </div>
 
 <div id="lockScreen" class="lock-screen d-none" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-  <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Se bloqueó por seguridad. Vuelve a escribir tu clave para continuar.</p><input id="unlockKey" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><a href="#busquedas">Ir a Búsquedas</a></div>
+  <div class="lock-card"><div class="lock-icon">🔒</div><h2 id="lockTitle">LSPedia Admin bloqueado</h2><p>Se bloqueó por seguridad. Vuelve a escribir tu clave para continuar.</p><input id="unlockKey" aria-label="Clave privada" type="password" autocomplete="current-password" placeholder="Clave privada"><button id="btnUnlock" class="btn btn-primary" type="button">Desbloquear</button><a href="#busquedas">Ir a Búsquedas</a></div>
 </div>
 
-<script src="admin-dashboard.js?v=20261230-2"></script>
+<script src="admin-dashboard.js?v=20270101-3"></script>
 <script src="admin-estadisticas-instantaneas.js?v=20260919-2"></script>
 </body>
 </html>

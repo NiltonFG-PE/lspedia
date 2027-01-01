@@ -133,6 +133,7 @@
             link.dataset.lspediaLazy = '1';
             link.onload = () => resolve();
             link.onerror = () => {
+                link.remove();
                 console.warn('[LSPedia rendimiento] No se pudo cargar', url);
                 resolve();
             };
@@ -147,7 +148,13 @@
                 .find(script => String(script.src || '').includes(url.split('?')[0]));
             if (existente) {
                 if (globalEsperado && window[globalEsperado]) resolve();
-                else existente.addEventListener('load', () => resolve(), { once: true });
+                else {
+                    existente.addEventListener('load', resolve, { once: true });
+                    existente.addEventListener('error', () => {
+                        existente.remove();
+                        reject(new Error('No se pudo cargar ' + url));
+                    }, { once: true });
+                }
                 return;
             }
 
@@ -156,7 +163,10 @@
             script.async = true;
             script.dataset.lspediaLazy = '1';
             script.onload = () => resolve();
-            script.onerror = () => reject(new Error('No se pudo cargar ' + url));
+            script.onerror = () => {
+                script.remove();
+                reject(new Error('No se pudo cargar ' + url));
+            };
             document.head.appendChild(script);
         });
     }
@@ -255,6 +265,7 @@
             : null;
         if (!boton) return;
 
+        document.getElementById('lsp-error-modulo')?.remove();
         const necesarios = modulosParaBoton(boton.id).filter(nombre => !yaCargado(nombre));
         if (!necesarios.length) return;
 
@@ -262,14 +273,21 @@
         evento.stopPropagation();
         if (typeof evento.stopImmediatePropagation === 'function') evento.stopImmediatePropagation();
 
+        if (boton.getAttribute('aria-busy') === 'true') return;
         boton.setAttribute('aria-busy', 'true');
         try {
             await cargarVarios(necesarios);
             repeticionProgramatica = true;
             boton.click();
         } catch (_error) {
-            // El error ya quedó registrado. Dejamos el botón disponible para
-            // que un segundo intento pueda volver a descargar el módulo.
+            if (boton.isConnected) {
+                document.getElementById('lsp-error-modulo')?.remove();
+                const aviso = document.createElement('p');
+                aviso.id = 'lsp-error-modulo';
+                aviso.setAttribute('role', 'alert');
+                aviso.textContent = 'No se pudo cargar el recurso. Revisa tu conexión y vuelve a pulsar el botón.';
+                boton.after(aviso);
+            }
         } finally {
             repeticionProgramatica = false;
             boton.removeAttribute('aria-busy');

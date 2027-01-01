@@ -75,6 +75,7 @@
     state.api='';state.key='';state.data7=null;state.data30=null;state.dataAll=null;
     $('dashboard').classList.add('d-none');
     $('accessPanel').classList.remove('d-none');
+    if($('accessNotice'))$('accessNotice').textContent='';
     $('apiUrl').value='';$('adminKey').value='';$('rememberAccess').checked=false;
     $('accessStatus').textContent='Sin conectar';
   }
@@ -258,7 +259,7 @@
     return row?Number(row.eventos)||0:null;
   }
 
-  function setNotice(message,type){const e=$('globalNotice');e.textContent=message;e.className='notice '+(type==='bad'?'notice-bad':type==='warn'?'notice-warn':type==='ok'?'notice-ok':'notice-info');}
+  function setNotice(message,type){const e=$('accessNotice')&&!$('accessPanel').classList.contains('d-none')?$('accessNotice'):$('globalNotice');e.textContent=message;e.className='notice '+(type==='bad'?'notice-bad':type==='warn'?'notice-warn':type==='ok'?'notice-ok':'notice-info');}
 
   function renderKpis(){
     const d=state.data7||{},sum=d.resumen||{},missing=d.busquedasSinResultadoPorSeccion||{};
@@ -379,7 +380,7 @@
   }
 
   async function openPublisher(term){
-    state.publisherUrl=text(localStorage.getItem(STORE_PUBLISHER));
+    state.publisherUrl=readPublisherUrl();
     if(!state.publisherUrl){openPublisherModal();return;}
     if(term){try{await navigator.clipboard.writeText(term);}catch(_e){}}
     let url=state.publisherUrl;
@@ -388,9 +389,12 @@
     if(term)setNotice('“'+term+'” fue copiada. Se abrió el Publicador para que puedas crearla.','ok');
   }
 
-  function openPublisherModal(){state.publisherUrl=text(localStorage.getItem(STORE_PUBLISHER));$('publisherUrl').value=state.publisherUrl;$('publisherModal').classList.remove('d-none');}
+  function readPublisherUrl(){
+    try{return text(localStorage.getItem(STORE_PUBLISHER));}catch(_e){return '';}
+  }
+  function openPublisherModal(){state.publisherUrl=readPublisherUrl();$('publisherUrl').value=state.publisherUrl;$('publisherModal').classList.remove('d-none');}
   function closePublisherModal(){$('publisherModal').classList.add('d-none');}
-  function savePublisher(){const u=text($('publisherUrl').value);if(u&&!validApiUrl(u.split('?')[0])){alert('La URL debe ser una implementación /exec oficial de Google Apps Script.');return;}if(u)localStorage.setItem(STORE_PUBLISHER,u);else localStorage.removeItem(STORE_PUBLISHER);state.publisherUrl=u;closePublisherModal();setNotice(u?'URL privada del Publicador guardada solo en este navegador.':'Se quitó la URL del Publicador.','ok');}
+  function savePublisher(){const u=text($('publisherUrl').value);if(u&&!validApiUrl(u.split('?')[0])){alert('La URL debe ser una implementación /exec oficial de Google Apps Script.');return;}try{if(u)localStorage.setItem(STORE_PUBLISHER,u);else localStorage.removeItem(STORE_PUBLISHER);}catch(_e){alert('El navegador bloqueó el almacenamiento. No se guardaron los cambios.');return;}state.publisherUrl=u;closePublisherModal();setNotice(u?'URL privada del Publicador guardada solo en este navegador.':'Se quitó la URL del Publicador.','ok');}
 
   function lock(){state.locked=true;state.key='';try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){};$('unlockKey').value='';$('lockScreen').classList.remove('d-none');}
   async function unlock(){const version=accessVersion;const key=text($('unlockKey').value);if(!key)return;const c=readCredentials();const api=state.api||c.api;if(!api){forgetCredentials();$('lockScreen').classList.add('d-none');return;}const btn=$('btnUnlock');btn.disabled=true;btn.textContent='Comprobando…';try{await probeAccess(api,key);if(version!==accessVersion)return;state.api=api;state.key=key;state.locked=false;$('unlockKey').value='';sessionStorage.setItem(SESSION_KEY,key);$('lockScreen').classList.add('d-none');btn.textContent='Desbloquear';btn.disabled=false;resetAutolock();}catch(e){btn.textContent='Clave incorrecta';btn.disabled=false;setTimeout(()=>btn.textContent='Desbloquear',1300);}}
@@ -498,7 +502,7 @@
   }
 
   async function init(){
-    initEvents();state.publisherUrl=text(localStorage.getItem(STORE_PUBLISHER));
+    initEvents();state.publisherUrl=readPublisherUrl();
     const c=readCredentials();state.api=c.api;state.key=c.key;state.remember=c.remember;
     $('apiUrl').value=c.api;$('adminKey').value=c.key;$('rememberAccess').checked=c.remember;
     if(c.api&&c.key&&validApiUrl(c.api)){
