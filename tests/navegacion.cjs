@@ -736,6 +736,20 @@ const server = http.createServer((req, res) => {
             await panel.selectOption('#editorialFilter','requested');
             await panel.waitForFunction(()=>!document.querySelector('#editorialCount').textContent.includes('Consultando'));
             assert.equal(await panel.locator('#editorialList li').count()<=10,true);
+            const shaDemo='a'.repeat(40);
+            await panel.route('https://api.github.com/repos/NiltonFG-PE/lspedia/commits?*',r=>r.fulfill({
+                json:[{sha:shaDemo,commit:{committer:{date:'2026-12-01T12:00:00Z'}}}]}));
+            await panel.route('https://raw.githubusercontent.com/NiltonFG-PE/lspedia/'+shaDemo+'/data/palabras.json',r=>r.fulfill({
+                json:[{id:'test-anterior',palabra:'Ficha de prueba'}]}));
+            await panel.click('#catalogLoad');
+            await panel.waitForSelector('#catalogVersion',{timeout:6000});
+            await panel.click('#catalogCompare');
+            await panel.waitForSelector('#catalogChanges details',{timeout:6000});
+            const copy=panel.waitForEvent('download',{timeout:6000});
+            await panel.click('#catalogDownload');
+            assert.equal((await copy).suggestedFilename(),'palabras-aaaaaaaa.json');
+            await panel.selectOption('#catalogName','voc');
+            assert.equal(await panel.locator('#catalogDownload').isDisabled(),true);
             await panel.click('#btnAuditResources');
             await panel.waitForFunction(()=>document.querySelector('#mediaStatus').textContent.includes('imágenes únicas cargadas'),null,{timeout:45000});
             const audit=await panel.innerText('#mediaStatus');

@@ -144,3 +144,16 @@ test('Prioridad editorial por término, sin contar fichas ya publicables',()=>{
     assert.match(els.editorialList.innerHTML,/Árbol · 10 búsquedas.*Luna · 8 búsquedas/);
     assert.doesNotMatch(els.editorialList.innerHTML,/Sol/);
 });
+
+test('Comparación de copias por identificador, conservando acepciones y detectando datos ambiguos',()=>{
+    const ctx={};
+    vm.runInNewContext(read('admin/admin-dashboard.js').replace('  init();','  globalThis.compareCatalog=compareCatalog;'),ctx);
+    const before=[{id:'a',palabra:'Análisis'},{id:'b',palabra:'Análisis'},{id:'c',palabra:'Otro'}];
+    const now=[{palabra:'Análisis',id:'b'},{id:'a',palabra:'Análisis',imagen:'img/a.webp'},{id:'d',palabra:'Nuevo'}];
+    const d=ctx.compareCatalog(now,before,'id');
+    assert.equal(d.added.join(),'Nuevo');
+    assert.equal(d.removed.join(),'Otro');
+    assert.equal(d.changed.join(),'Análisis · imagen');
+    assert.throws(()=>ctx.compareCatalog(now,[before[0],before[0]],'id'));
+    assert.throws(()=>ctx.compareCatalog(now,[],'id'));
+});

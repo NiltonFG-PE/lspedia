@@ -65,6 +65,7 @@
     clearTimeout(lockTimer);
     cacheClear();
     stopAudit();
+    resetHistory?.();
     document.body?.classList.remove('admin-ready');
     $('lockScreen').close?.();
     setInventory(null);
@@ -173,7 +174,7 @@
   }
 
   function imageReal(v){const s=text(v).split(',')[0].trim();return /^(?:https?:\/\/|\/|\.\.?\/|img\/)/i.test(s)&&/\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#].*)?$/i.test(s);}
-  function videoReal(v){const s=text(v);return !!s&&(/youtu/i.test(s)||/^[A-Za-z0-9_-]{8,}$/.test(s));}
+  function videoReal(v){return validYoutube(text(v));}
   function wordOf(x){return text(x&&x.palabra);}
   function categoryOf(x){return text(x&&x.categoria)||'Sin categoría';}
   function definitionOf(x){return text(x&&(x.definicion||x.concepto||x.descripcion));}
@@ -425,6 +426,106 @@
     $('deployGrid').innerHTML='<article class="card deploy-card"><h3>develop</h3><strong class="deploy-sha">'+esc(devSha?devSha.slice(0,8):'—')+'</strong><p>Commit actual de trabajo.</p></article><article class="card deploy-card"><h3>main</h3><strong class="deploy-sha">'+esc(mainSha?mainSha.slice(0,8):'—')+'</strong><p class="'+(same?'good':'warn')+'">'+(!devSha||!mainSha?'No comprobado.':same?'Mismo commit.':'Ramas distintas; comprueba la publicación real.')+'</p></article><article class="card deploy-card"><h3>GitHub Pages</h3><strong style="font-size:14px">'+esc(source)+'</strong><p>Fuente de publicación detectada por GitHub.</p></article><article class="card deploy-card"><h3>PWA visible</h3><strong>'+esc(r.liveVersion)+'</strong><p>Versión detectada en el Service Worker servido por el sitio.</p></article><article class="card deploy-card"><h3>PWA develop</h3><strong>'+esc(r.devVersion)+'</strong><p class="'+(r.liveVersion===r.devVersion?'good':'warn')+'">'+(r.liveVersion===r.devVersion?'Coincide con la versión visible.':'La versión visible y develop no coinciden.')+'</p></article><article class="card deploy-card"><h3>Rama por defecto</h3><strong style="font-size:17px">'+esc(r.repo&&r.repo.default_branch||'—')+'</strong><p>Configuración del repositorio.</p></article>';
   }
 
+  // Solo se comparan versiones de los dos catálogos. No se envían claves ni datos de Analytics.
+  function compareCatalog(current,previous,id){
+    function index(rows){
+      if(!Array.isArray(rows)||!rows.length)throw new Error('El catálogo está vacío o no es una lista.');
+      const result=new Map();
+      for(const row of rows){
+        const key=text(row?.[id]);
+        if(!key||result.has(key)||typeof row.palabra!=='string')throw new Error('Hay fichas sin identificador, repetidas o de otro catálogo.');
+        result.set(key,row);
+      }
+      return result;
+    }
+    const now=index(current),old=index(previous);
+    const added=[],removed=[],changed=[];
+    for(const [key,row] of now){
+      if(!old.has(key)){added.push(row.palabra);continue;}
+      const before=old.get(key);
+      const fields=[...new Set([...Object.keys(before),...Object.keys(row)])].filter(f=>JSON.stringify(before[f])!==JSON.stringify(row[f]));
+      if(fields.length)changed.push(row.palabra+' · '+fields.join(', '));
+    }
+    for(const [key,row] of old)if(!now.has(key))removed.push(row.palabra);
+    return {added,removed,changed};
+  }
+
+  function installHistory(){
+    const catalog=$('catalogName'),versions=$('catalogVersion'),status=$('catalogStatus'),result=$('catalogChanges');
+    const list=$('catalogLoad'),compare=$('catalogCompare'),download=$('catalogDownload');
+    const config={dic:['palabras','id'],voc:['vocabulario','idQuiz']};
+    let selected=null,controller=null;
+    function reset(){
+      controller?.abort();controller=null;
+      versions.replaceChildren();versions.disabled=false;versions.hidden=true;
+      selected=null;list.disabled=false;compare.disabled=true;download.disabled=true;
+      result.replaceChildren();status.textContent='';
+    }
+    async function get(url,signal){
+      const timer=setTimeout(()=>{if(controller?.signal===signal)controller.abort();},16000);
+      try{
+        const r=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+        if(!r.ok)throw new Error('GitHub no respondió correctamente. Intenta más tarde.');
+        return await r.json();
+      }finally{clearTimeout(timer);}
+    }
+    catalog.addEventListener('change',reset);
+    versions.addEventListener('change',()=>{
+      result.replaceChildren();status.textContent='';selected=null;download.disabled=true;
+    });
+    list.addEventListener('click',async()=>{
+      reset();
+      const run=controller=new AbortController(),file=config[catalog.value][0];
+      status.textContent='Consultando versiones…';list.disabled=true;
+      try{
+        const items=await get('https://api.github.com/repos/'+REPO+'/commits?sha='+BRANCH_DEV+'&path=data/'+file+'.json&per_page=12',run.signal);
+        if(controller!==run)return;
+        for(const entry of items){
+          if(!/^[a-f0-9]{40}$/.test(entry.sha))continue;
+          const date=new Date(entry.commit.committer.date).toLocaleString('es-PE',{timeZone:'America/Lima',dateStyle:'medium',timeStyle:'short'});
+          versions.add(new Option(date+' · '+entry.sha.slice(0,8),entry.sha));
+        }
+        if(!versions.length)throw Error();
+        versions.hidden=false;compare.disabled=false;
+        status.textContent='Elige una versión para compararla con la web. Horario de Perú.';
+      }catch(_e){if(controller===run)status.textContent='No se pudo consultar el historial. Vuelve a intentarlo más tarde.';}
+      finally{if(controller===run)list.disabled=false;}
+    });
+    compare.addEventListener('click',async()=>{
+      const type=catalog.value,[file,id]=config[type],sha=versions.value;
+      if(!state.content){status.textContent='Espera a que cargue el inventario o actualiza el panel.';return;}
+      if(!/^[a-f0-9]{40}$/.test(sha))return;
+      const run=controller=new AbortController();
+      versions.disabled=true;compare.disabled=true;download.disabled=true;list.disabled=true;
+      result.replaceChildren();status.textContent='Comparando fichas…';
+      try{
+        const previous=await get('https://raw.githubusercontent.com/'+REPO+'/'+sha+'/data/'+file+'.json',run.signal);
+        if(controller!==run)return;
+        const {added,removed,changed}=compareCatalog(state.content[type],previous,id);
+        selected={file,sha,previous};
+        status.textContent='Cambios desde esa versión hasta la web actual · '+added.length+' nuevas, '+removed.length+' retiradas y '+changed.length+' modificadas.';
+        for(const [label,rows] of [['Nuevas',added],['Retiradas',removed],['Modificadas y campos que cambiaron',changed]]){
+          if(!rows.length)continue;
+          const group=document.createElement('details'),title=document.createElement('summary'),ul=document.createElement('ul');
+          title.textContent=label+' ('+rows.length+')';
+          for(const value of rows){const li=document.createElement('li');li.textContent=value;ul.appendChild(li);}
+          group.append(title,ul);result.appendChild(group);
+        }
+        download.disabled=false;
+      }catch(_e){if(controller===run)status.textContent='No se pudo leer o validar la versión. No se modificó el catálogo.';}
+      finally{if(controller===run){list.disabled=false;versions.disabled=false;compare.disabled=false;}}
+    });
+    download.addEventListener('click',()=>{
+      if(!selected||state.locked||!state.key)return;
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(selected.previous,null,2)],{type:'application/json'}));
+      link.download=selected.file+'-'+selected.sha.slice(0,8)+'.json';
+      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    });
+    return reset;
+  }
+  let resetHistory=null;
+
   let resourceRun=null;
   function stopAudit(){
     if(!resourceRun)return;
@@ -588,6 +689,7 @@
     accessVersion++;
     clearTimeout(lockTimer);
     stopAudit();
+    resetHistory?.();
     closePublisherModal();
     state.key='';state.remember=false;
     $('adminKey').value='';$('rememberAccess').checked=false;
@@ -597,6 +699,7 @@
     $('btnUnlock').textContent=wasConnected?'Desbloquear':'Volver al formulario';
     if(!wasConnected)$('accessStatus').textContent='Sin conectar';
     $('leaveSession').hidden=!wasConnected;
+    if(!wasConnected)$('unlockMessage').textContent='No hay una sesión abierta. Vuelve al formulario para ingresar.';
     try{localStorage.removeItem(STORE_ACCESS);}catch(_e){}
     try{sessionStorage.removeItem(SESSION_KEY);}catch(_e){}
     cacheClear();
@@ -641,7 +744,7 @@
     if(state.locked||!state.key)return;
     const now=Date.now();
     if(now-lastActivity>=AUTOLOCK_MS){lock();return;}
-    if(event&&event.isTrusted&&event.type!=='visibilitychange'&&event.type!=='pageshow')lastActivity=now;
+    if(event?.isTrusted&&['pointerdown','keydown','touchstart','wheel'].includes(event.type))lastActivity=now;
     lockTimer=setTimeout(lock,AUTOLOCK_MS-(now-lastActivity));
   }
 
@@ -697,6 +800,7 @@
     state.repo=null;state.workflows=[];state.alerts=[];state.contentError='';state.analyticsErrors={};state.contentPending=true;state.repoPending=true;
     state.data7=null;state.data30=null;state.dataAll=null;state.content=null;state.audit=null;
     stopAudit();
+    resetHistory?.();
     $('mediaStatus').textContent='Pulsa «Revisar recursos» para empezar.';
     $('mediaProgress').hidden=true;$('mediaDetails').hidden=true;
     setInventory(null);
@@ -758,9 +862,9 @@
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape'&&!state.locked&&!$('publisherModal').classList.contains('d-none'))closePublisherModal();
     });
+    resetHistory=installHistory();
     $('lockScreen').addEventListener('cancel',e=>e.preventDefault());
     $('leaveSession').addEventListener('click',()=>{
-      forgetCredentials();
       location.replace(location.pathname);
     });
     $('btnConnect').addEventListener('click',connect);
@@ -770,7 +874,7 @@
     $('btnLock').addEventListener('click',lock);$('btnUnlock').addEventListener('click',unlock);$('unlockKey').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
     $('btnPublisherSettings').addEventListener('click',openPublisherModal);$('btnOpenPublisher').addEventListener('click',()=>openPublisher(''));$('btnClosePublisherModal').addEventListener('click',closePublisherModal);$('btnSavePublisher').addEventListener('click',savePublisher);$('btnRemovePublisher').addEventListener('click',()=>{$('publisherUrl').value='';savePublisher();});$('publisherModal').addEventListener('click',e=>{if(e.target===$('publisherModal'))closePublisherModal();});
     $('btnAuditResources').addEventListener('click',testResources);
-    ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>window.addEventListener(ev,resetAutolock,{passive:true}));
+    ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>window.addEventListener(ev,resetAutolock,{passive:true}));
     window.addEventListener('pageshow',resetAutolock);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resetAutolock();});
   }
@@ -789,7 +893,7 @@
         if(version!==accessVersion)return;
         $('accessStatus').textContent='Conectado';
         $('accessPanel').classList.add('d-none');$('dashboard').classList.remove('d-none');
-      markConnected();
+        markConnected();
         $('btnConnect').disabled=false;$('btnConnect').textContent='Entrar';
         loadAll(false).catch(e=>{setNotice('El acceso es correcto, pero Analytics no pudo terminar de cargar: '+e.message,'bad');$('btnRefresh').disabled=false;});
       }catch(e){

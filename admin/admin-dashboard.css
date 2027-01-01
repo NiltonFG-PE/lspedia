@@ -51,3 +51,8 @@ body:not(.admin-ready) .lsp-view,body:not(.admin-ready) #dashboard{display:none!
 .media-check li{padding-bottom:8px}
 #btnAuditResources{min-height:44px}
 #leaveSession[hidden]{display:none}
+
+#versiones select{border:1px solid #95abbd;border-radius:10px;background:#fff;color:#173453;font-size:16px;padding:10px;min-width:0;width:100%}
+#versiones .btn{min-height:44px;white-space:normal}
+#versiones :focus-visible{outline:3px solid #1769a6;outline-offset:2px}
+#versiones button:disabled{opacity:.62;cursor:default}

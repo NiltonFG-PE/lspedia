@@ -132,6 +132,25 @@
       <div id="auditGrid" class="audit-grid"><div class="skeleton h130"></div><div class="skeleton h130"></div></div>
     </section>
 
+    <section class="section-block" id="versiones">
+      <div class="section-head"><div><span class="section-kicker">RESPALDOS</span><h2>Historial del catálogo</h2>
+      <p>Compara hasta 12 versiones recientes de GitHub con el inventario de la web. Puedes descargar una copia de las fichas sin cambiar lo publicado.</p></div></div>
+      <div class="card panel media-check">
+        <div class="editorial-controls">
+          <select aria-label="Catálogo del historial" id="catalogName"><option value="dic">Diccionario</option><option value="voc">Vocabulario</option></select>
+          <button type="button" class="btn btn-soft" id="catalogLoad">Consultar versiones</button>
+          <select aria-label="Versión guardada" id="catalogVersion" hidden></select>
+        </div>
+        <p id="catalogStatus" role="status"></p>
+        <div class="editorial-pages">
+          <button type="button" class="btn btn-soft" id="catalogCompare" disabled>Comparar con la web</button>
+          <button type="button" class="btn btn-soft" id="catalogDownload" disabled>Descargar copia JSON</button>
+        </div>
+        <div id="catalogChanges"></div>
+        <p>La copia incluye las rutas de imágenes y videos. Los archivos multimedia se guardan por separado.</p>
+      </div>
+    </section>
+
     <section class="section-block" id="deploy">
       <div class="section-head"><div><span class="section-kicker">PUBLICACIÓN</span><h2>🚀 Estado de deploy y PWA</h2><p>Compara las ramas y la versión visible del Service Worker.</p></div><a class="text-link" href="estado.html#seo">Estado e indexación →</a></div>
       <div id="deployGrid" class="deploy-grid"><div class="skeleton h130"></div><div class="skeleton h130"></div><div class="skeleton h130"></div></div>
