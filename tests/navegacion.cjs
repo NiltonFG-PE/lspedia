@@ -103,6 +103,13 @@ const server = http.createServer((req, res) => {
             await pag.reload();
             await pag.click('[data-priv=todo]');
             assert(await pag.evaluate(()=>typeof window.gtag==='function'));
+            assert.equal(await pag.evaluate(()=>{
+                const inicio=window.dataLayer.length;
+                for(const search_term of ['12345678','mi nombre es Ana','ejemplo@ejemplo.com','https://example.com','casa']){
+                    window.gtag('event','view_search_results',{search_term});
+                }
+                return window.dataLayer.slice(inicio).map(x=>x[2].search_term).join(',');
+            }),'casa');
             await ctx.close();
             console.log('PASS: privacidad, rechazo, selección, retirada y aceptación con GA simulado');
         }
@@ -125,6 +132,8 @@ const server = http.createServer((req, res) => {
             } finally { liberar(); }
             await page.waitForLoadState('load');
             const buscador = page.locator('#buscarCategorias');
+            assert.equal(await page.locator('#privFormulario').getAttribute('src'),null);
+            assert(await page.locator('#privAbrirFormulario').count());
             await buscador.fill('barat',{timeout:5000});
             await page.locator('#sugerenciasCategorias button').first().waitFor({state:'visible',timeout:5000});
             await buscador.press('ArrowDown');
