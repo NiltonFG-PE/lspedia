@@ -60,7 +60,7 @@ const server = http.createServer((req, res) => {
             const ui=html.slice(html.indexOf('<style>\n.privCaja'),html.indexOf('    <div class="container py-4" id="contenidoPrincipalApp"'));
             let solicitudes=0;
             await ctx.route('**/*',ruta=>{
-                if(ruta.request().url()==='https://lspedia.site/')return ruta.fulfill({contentType:'text/html',body:'<!doctype html>'+aviso+ui+'<button data-priv="abrir" id="volver">Configurar privacidad</button>'});
+                if(ruta.request().url()==='https://lspedia.site/')return ruta.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8">'+aviso+ui+'<button data-priv="abrir" id="volver">Configurar privacidad</button>'});
                 if(ruta.request().url().includes('googletagmanager.com'))solicitudes++;
                 return ruta.abort();
             });
@@ -77,6 +77,7 @@ const server = http.createServer((req, res) => {
                 }));
             }
             await pag.setViewportSize({width:360,height:800});
+            assert((await pag.innerText('#privAviso')).includes('En LSPedia respetamos tu privacidad. Puedes aceptar o rechazar las cookies opcionales. Estas nos ayudan a conocer qué palabras buscas y mejorar la página. Si las rechazas, podrás seguir utilizando el diccionario y los juegos. Puedes cambiar tu decisión cuando quieras.'));
             await pag.click('#privAviso [data-priv=rechazar]');
             await pag.reload();
             assert(await pag.locator('#privAviso').isHidden());
@@ -820,6 +821,9 @@ const server = http.createServer((req, res) => {
             await panel.click('#btnConnect');
             await panel.waitForSelector('#editorial',{timeout:10000});
             assert.equal(await panel.inputValue('#adminKey'),'');
+            await panel.waitForSelector('#trendGrid .trend-badge',{state:'attached',timeout:10000});
+            assert.match(await panel.innerText('#trendGrid'),/Sin base previa/);
+            assert.doesNotMatch(await panel.innerText('#trendGrid'),/999%/);
             await panel.click('#editorial summary');
             await panel.selectOption('#editorialFilter','requested');
             await panel.waitForFunction(()=>!document.querySelector('#editorialCount').textContent.includes('Consultando'));
