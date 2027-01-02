@@ -132,16 +132,9 @@ const server = http.createServer((req, res) => {
             } finally { liberar(); }
             await page.waitForLoadState('load');
             const buscador = page.locator('#buscarCategorias');
-            assert.equal(await page.locator('#modalSugerencia iframe').count(),0);
-            assert.match(await page.locator('#privCorreo').getAttribute('href'),/^mailto:/);
-            await page.evaluate(()=>{
-                const input=document.querySelector('#privPalabra');
-                input.value='seña & prueba';
-                input.dispatchEvent(new Event('input'));
-            });
-            assert((await page.locator('#privCorreo').getAttribute('href')).endsWith(encodeURIComponent('seña & prueba')));
-            await page.locator('#modalSugerencia').dispatchEvent('hidden.bs.modal');
-            assert.equal(await page.inputValue('#privPalabra'),'');
+            const formulario=page.locator('#modalSugerencia iframe');
+            assert.equal(await formulario.getAttribute('src'),'https://docs.google.com/forms/d/e/1FAIpQLSfTXQ9r5pzkDgPmoIq-mY8vHSNBaU4zeJWyjYxrqltvvuI4KQ/viewform?embedded=true');
+            assert.equal(await formulario.getAttribute('referrerpolicy'),'no-referrer');
             await buscador.fill('barat',{timeout:5000});
             await page.locator('#sugerenciasCategorias button').first().waitFor({state:'visible',timeout:5000});
             await buscador.press('ArrowDown');
