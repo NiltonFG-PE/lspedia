@@ -124,6 +124,12 @@ root.LSPediaTexto={fonts,clean,marks,merge,plain,from,slice,setText,trimmed,form
       if(def.clave==='licencia'){
         const note=document.createElement('div');note.className='note warning';note.textContent='Para solicitar autorización de uso o realizar una consulta sobre materiales de LSPedia, utiliza el correo de contacto del proyecto.';sec.appendChild(note);
       }
+      if(def.clave==='formularios'){
+        const canal=document.createElement('p');
+        canal.className='note';
+        canal.textContent='En la web, la sugerencia de palabras se prepara en tu dispositivo. Solo se envía si confirmas el envío desde tu correo. Recibimos tu dirección, el nombre que muestre tu cuenta y el mensaje para evaluar tu propuesta y responderte. No solicitamos tu condición auditiva. El uso de Gmail puede implicar tratamiento fuera del Perú. Puedes utilizar el diccionario sin enviar sugerencias.';
+        sec.prepend(canal);
+      }
       if(def.clave==='cookies'){
         const aviso=document.createElement('div');
         aviso.className='note';
@@ -133,7 +139,7 @@ root.LSPediaTexto={fonts,clean,marks,merge,plain,from,slice,setText,trimmed,form
       content.appendChild(sec);
     });
     if(fullConfig)LSPediaTexto.apply(intro,'legal.intro',fullConfig,legal.intro);
-    if(['#datos','#cookies','#terminos'].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    if(['#datos','#cookies','#terminos','#formularios','#arco'].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
     const actualizadoEl=document.getElementById('legalActualizado');
     if(actualizadoEl&&actualizado){try{const d=new Date(actualizado);if(!isNaN(d))actualizadoEl.textContent='Última actualización: '+new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'long',year:'numeric'}).format(d);}catch(e){}}
   }
