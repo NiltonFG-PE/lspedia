@@ -132,8 +132,16 @@ const server = http.createServer((req, res) => {
             } finally { liberar(); }
             await page.waitForLoadState('load');
             const buscador = page.locator('#buscarCategorias');
-            assert.equal(await page.locator('#privFormulario').getAttribute('src'),null);
-            assert(await page.locator('#privAbrirFormulario').count());
+            assert.equal(await page.locator('#modalSugerencia iframe').count(),0);
+            assert.match(await page.locator('#privCorreo').getAttribute('href'),/^mailto:/);
+            await page.evaluate(()=>{
+                const input=document.querySelector('#privPalabra');
+                input.value='seña & prueba';
+                input.dispatchEvent(new Event('input'));
+            });
+            assert((await page.locator('#privCorreo').getAttribute('href')).endsWith(encodeURIComponent('seña & prueba')));
+            await page.locator('#modalSugerencia').dispatchEvent('hidden.bs.modal');
+            assert.equal(await page.inputValue('#privPalabra'),'');
             await buscador.fill('barat',{timeout:5000});
             await page.locator('#sugerenciasCategorias button').first().waitFor({state:'visible',timeout:5000});
             await buscador.press('ArrowDown');

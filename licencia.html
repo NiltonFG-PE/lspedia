@@ -124,6 +124,12 @@ root.LSPediaTexto={fonts,clean,marks,merge,plain,from,slice,setText,trimmed,form
       if(def.clave==='licencia'){
         const note=document.createElement('div');note.className='note warning';note.textContent='Para solicitar autorización de uso o realizar una consulta sobre materiales de LSPedia, utiliza el correo de contacto del proyecto.';sec.appendChild(note);
       }
+      if(def.clave==='formularios'){
+        const canal=document.createElement('p');
+        canal.className='note';
+        canal.textContent='En la web, la sugerencia de palabras se prepara en tu dispositivo. Solo se envía si confirmas el envío desde tu correo. Recibimos tu dirección, el nombre que muestre tu cuenta y el mensaje para evaluar tu propuesta y responderte. No solicitamos tu condición auditiva. El uso de Gmail puede implicar tratamiento fuera del Perú. Puedes utilizar el diccionario sin enviar sugerencias.';
+        sec.prepend(canal);
+      }
       if(def.clave==='cookies'){
         const aviso=document.createElement('div');
         aviso.className='note';

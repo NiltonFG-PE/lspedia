@@ -98,14 +98,17 @@
         document.addEventListener('DOMContentLoaded',()=>{
             const panel=el('privPanel'), visitas=el('privVisitas'), consultas=el('privConsultas');
             el('privAviso').hidden=!!permiso;
-            const abrirFormulario=el('privAbrirFormulario');
-            if(abrirFormulario)abrirFormulario.addEventListener('click',()=>{
-                const marco=el('privFormulario');
-                if(!marco.hasAttribute('src'))marco.src=marco.dataset.src;
-                marco.hidden=false;
-                abrirFormulario.hidden=true;
-                marco.focus();
-            });
+            const palabra=el('privPalabra'), enlace=el('privCorreo');
+            if(palabra&&enlace){
+                const base=enlace.href;
+                palabra.addEventListener('input',()=>{
+                    enlace.href=base+'&body='+encodeURIComponent(palabra.value.trim());
+                });
+                el('modalSugerencia').addEventListener('hidden.bs.modal',()=>{
+                    palabra.value='';
+                    enlace.href=base;
+                });
+            }
             const aviso=el('privAviso');
             if('ResizeObserver' in window){
                 new ResizeObserver(()=>{
@@ -2104,13 +2107,14 @@ body.lsp-search-overlay-active #privAviso{visibility:hidden}
                 </div>
                 <div class="modal-body p-0">
                     <div class="p-3">
-                        <p class="fw-bold mb-2">Antes de enviar una sugerencia</p>
-                        <p class="small">Participar es opcional. Usamos la propuesta para revisar el diccionario y tus datos de contacto para responderte. Puedes seguir usando LSPedia sin enviar nada.</p>
-                        <p class="small">Si eres menor de edad, pide a tu madre, padre o tutor que haga la sugerencia por ti. Evita incluir documentos, direcciones, datos de salud o información de otras personas.</p>
-                        <p class="small">Al abrir el formulario te conectarás con Google Forms. Google puede procesar datos fuera del Perú. <a href="/licencia.html#formularios" target="_blank" rel="noopener noreferrer">Uso de datos y derechos</a> · <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Privacidad de Google</a></p>
-                        <button type="button" class="btn btn-primary rounded-pill" id="privAbrirFormulario">Abrir formulario de Google</button>
+                        <label class="fw-bold mb-2" for="privPalabra">¿Qué palabra quieres agregar?</label>
+                        <input id="privPalabra" class="form-control mb-2" type="text" maxlength="60" autocomplete="off" placeholder="Escribe solo la palabra o expresión" aria-describedby="privConsejo">
+                        <p class="small" id="privConsejo">No incluyas nombres, documentos, datos de salud, fotos ni videos. Si eres menor, pide a tu madre, padre o tutor que envíe la sugerencia.</p>
+                        <p class="small">Participar es opcional. Al abrir tu correo podrás revisar el mensaje antes de enviarlo. Si lo envías, LSPedia recibirá tu dirección y el nombre que muestre tu cuenta para revisar la propuesta y responderte. Gmail puede procesar datos fuera del Perú.</p>
+                        <p class="small"><a href="/licencia.html#formularios" target="_blank" rel="noopener noreferrer">Uso de datos y derechos</a></p>
+                        <a class="btn btn-primary rounded-pill" id="privCorreo" href="mailto:proyectolspedia@gmail.com?subject=Sugerencia%20para%20LSPedia">Abrir mi correo</a>
+                        <p class="small mt-2 text-break">También puedes escribir a proyectolspedia@gmail.com</p>
                     </div>
-                    <iframe hidden id="privFormulario" referrerpolicy="no-referrer" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfTXQ9r5pzkDgPmoIq-mY8vHSNBaU4zeJWyjYxrqltvvuI4KQ/viewform?embedded=true" width="100%" height="450" frameborder="0" marginheight="0" marginwidth="0" title="Formulario para sugerir una nueva palabra">Cargando…</iframe>
                 </div>
             </div>
         </div>
