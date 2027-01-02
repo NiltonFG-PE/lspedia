@@ -68,6 +68,15 @@ const server = http.createServer((req, res) => {
             await pag.goto('https://lspedia.site/');
             assert.equal(solicitudes,0);
             assert(await pag.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+            for(const width of [360,1366,568]){
+                await pag.setViewportSize({width,height:width===568?320:800});
+                assert(await pag.locator('#privAviso').evaluate(el=>{
+                    const r=el.getBoundingClientRect(),css=getComputedStyle(el);
+                    return css.position==='fixed' && css.boxShadow!=='none' && r.left>=0 && r.right<=innerWidth &&
+                        innerHeight-r.bottom>=10 && innerHeight-r.bottom<=18 && r.height<=innerHeight/2;
+                }));
+            }
+            await pag.setViewportSize({width:360,height:800});
             await pag.click('#privAviso [data-priv=rechazar]');
             await pag.reload();
             assert(await pag.locator('#privAviso').isHidden());
