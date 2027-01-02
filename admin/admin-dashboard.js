@@ -304,13 +304,13 @@
   function trendItems(d7,d30){
     const a=aggregateMissing(d7),b=aggregateMissing(d30),rows=[];
     a.forEach((x,k)=>{
-      const total30=(b.get(k)&&b.get(k).busquedas)||x.busquedas;
+      const total30=b.get(k)?.busquedas ?? null;
       const prev23=Math.max(0,total30-x.busquedas);
       const expected7=(prev23/23)*7;
-      const growth=expected7>0?((x.busquedas-expected7)/expected7)*100:(x.busquedas>1?999:0);
+      const growth=expected7>0?((x.busquedas-expected7)/expected7)*100:null;
       rows.push({...x,total30,growth,expected7});
     });
-    return rows.filter(x=>x.busquedas>=1).sort((p,q)=>q.growth-p.growth||q.busquedas-p.busquedas).slice(0,6);
+    return rows.filter(x=>x.busquedas>=1).sort((p,q)=>(q.growth??-Infinity)-(p.growth??-Infinity)||q.busquedas-p.busquedas).slice(0,6);
   }
 
   function firstSeenMap(){try{return JSON.parse(localStorage.getItem(STORE_FIRST_SEEN)||'{}')||{};}catch(_e){return {};}}
@@ -379,10 +379,15 @@
 
   function renderTrends(){
     const e=$('trendGrid');
+    if(state.analyticsErrors['30'])return;
+    if(state.analyticsErrors['7']){
+      e.innerHTML='<div class="notice notice-warn" style="grid-column:1/-1">Faltan los datos de 7 días. Actualiza el panel para volver a intentarlo.</div>';
+      return;
+    }
     if(!state.data7||!state.data30){e.innerHTML='<div class="skeleton h130"></div><div class="skeleton h130"></div><div class="skeleton h130"></div>';return;}
     const rows=trendItems(state.data7,state.data30);
     if(!rows.length){e.innerHTML='<div class="alert-empty" style="grid-column:1/-1">No hay suficiente actividad reciente para calcular tendencias.</div>';return;}
-    e.innerHTML=rows.map((x,i)=>'<article class="card trend-card"><div class="trend-top"><div><div class="trend-rank">#'+(i+1)+'</div><div class="trend-word" title="'+esc(x.termino)+'">'+esc(x.termino)+'</div></div><span class="trend-badge '+(x.growth<0?'down':'')+'">'+(x.growth>=0?'↑ ':'↓ ')+pct(Math.abs(x.growth))+'</span></div><div class="trend-meta"><b>'+fmt(x.busquedas)+'</b> búsquedas en 7 días · '+esc([...x.secciones].join(' / ')||'—')+'</div><div class="trend-actions"><button type="button" data-copy-term="'+encodeURIComponent(x.termino)+'">Copiar</button><button type="button" data-create-term="'+encodeURIComponent(x.termino)+'">➕ Crear</button></div></article>').join('');
+    e.innerHTML=rows.map((x,i)=>'<article class="card trend-card"><div class="trend-top"><div><div class="trend-rank">#'+(i+1)+'</div><div class="trend-word" title="'+esc(x.termino)+'">'+esc(x.termino)+'</div></div><span class="trend-badge '+(x.growth<0?'down':'')+'">'+(x.growth===null?(x.total30===x.busquedas?'Sin base previa':'Sin comparación'):x.growth===0?'Sin cambio':(x.growth>0?'↑ ':'↓ ')+pct(Math.abs(x.growth)))+'</span></div><div class="trend-meta"><b>'+fmt(x.busquedas)+'</b> búsquedas en 7 días · '+esc([...x.secciones].join(' / ')||'—')+'</div><div class="trend-actions"><button type="button" data-copy-term="'+encodeURIComponent(x.termino)+'">Copiar</button><button type="button" data-create-term="'+encodeURIComponent(x.termino)+'">➕ Crear</button></div></article>').join('');
     wireTermButtons(e);
   }
 
@@ -817,10 +822,10 @@
     // otro: si 7 días tardaba/fallaba, 30 días y el historial nunca aparecían.
     // En paralelo, cada bloque se muestra apenas su consulta termina.
     const p7=analytics('7',force).then(d=>{
-      if(token!==state.loadToken)return;state.data7=d;renderKpis();computeAlerts();renderAlerts();
+      if(token!==state.loadToken)return;state.data7=d;renderTrends();renderKpis();computeAlerts();renderAlerts();
     }).catch(e=>{
       if(token!==state.loadToken)return;
-      state.analyticsErrors['7']=true;renderKpis();setNotice('No se pudieron cargar los indicadores de 7 días: '+e.message,'warn');
+      state.analyticsErrors['7']=true;renderTrends();renderKpis();setNotice('No se pudieron cargar los indicadores de 7 días: '+e.message,'warn');
     });
     const p30=analytics('30',force).then(d=>{
       if(token!==state.loadToken)return;state.data30=d;renderTrends();renderContent();renderFunnel();
