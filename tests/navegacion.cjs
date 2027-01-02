@@ -60,7 +60,7 @@ const server = http.createServer((req, res) => {
             const ui=html.slice(html.indexOf('<style>\n.privCaja'),html.indexOf('    <div class="container py-4" id="contenidoPrincipalApp"'));
             let solicitudes=0;
             await ctx.route('**/*',ruta=>{
-                if(ruta.request().url()==='https://lspedia.site/')return ruta.fulfill({contentType:'text/html',body:'<!doctype html>'+aviso+ui+'<button data-priv="abrir" id="volver">Configurar privacidad</button>'});
+                if(ruta.request().url()==='https://lspedia.site/')return ruta.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8">'+aviso+ui+'<button data-priv="abrir" id="volver">Configurar privacidad</button>'});
                 if(ruta.request().url().includes('googletagmanager.com'))solicitudes++;
                 return ruta.abort();
             });
